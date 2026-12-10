@@ -5,7 +5,7 @@ import { describe, expect, test, vi } from "vitest";
 vi.mock("../src/componenten/Lichaam3D", () => ({
   Lichaam3D: ({ onKlik, geselecteerd }: { onKlik: (z: string) => void; geselecteerd: Set<string> }) => (
     <div data-testid="lichaam" data-geselecteerd={[...geselecteerd].sort().join("|")}>
-      {["Coracobrachialis muscle.l", "Acromial part of deltoid muscle.r", "Brachialis muscle.l"].map((z) => (
+      {["Temporalis muscle.l", "Acromial part of deltoid muscle.r", "Brachialis muscle.l"].map((z) => (
         <button key={z} onClick={() => onKlik(z)}>3D: {z}</button>
       ))}
     </div>
@@ -62,11 +62,11 @@ describe("App", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "3D: Brachialis muscle.l" }));
     expect(screen.getByRole("heading", { level: 2, name: "Musculus brachialis" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "3D: Coracobrachialis muscle.l" }));
+    fireEvent.click(screen.getByRole("button", { name: "3D: Temporalis muscle.l" }));
     expect(screen.getByText("Nog niet uitgewerkt")).toBeInTheDocument();
     expect(screen.queryByLabelText("Hoek")).toBeNull();
     expect(document.querySelector('[data-uitgelicht="true"]')).toBeNull();
-    expect(screen.getByTestId("lichaam").dataset.geselecteerd).toBe("Coracobrachialis muscle");
+    expect(screen.getByTestId("lichaam").dataset.geselecteerd).toBe("Temporalis muscle");
     expect(within(lijst()).getAllByRole("button").every((b) => b.getAttribute("aria-pressed") === "false")).toBe(true);
   });
 });

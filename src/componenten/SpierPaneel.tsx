@@ -1,4 +1,4 @@
-import { basisNaam, getBeweging, getSpier, rigSpierId, rollenVan, type Selectie } from "../data";
+import { basisNaam, getBeweging, getSpier, naamVoorMesh, rigSpierId, rollenVan, type Selectie } from "../data";
 import { BewegingSpeler } from "./BewegingSpeler";
 
 type Props = {
@@ -20,11 +20,14 @@ export function SpierPaneel({ selectie, actieveBeweging, actiefDeel, onKiesBeweg
 
   const spier = selectie.soort === "spier" ? getSpier(selectie.spierId) : undefined;
   if (!spier || spier.status === "alleen-naam") {
-    const naam = spier ? spier.latijn : selectie.soort === "onbekend" ? basisNaam(selectie.zaNaam) : "";
+    const mesh = !spier && selectie.soort === "onbekend" ? naamVoorMesh(selectie.zaNaam) : undefined;
+    const engels = !spier && selectie.soort === "onbekend" ? basisNaam(selectie.zaNaam) : undefined;
+    const naam = spier ? spier.latijn : (mesh?.latijn ?? engels ?? "");
     return (
       <div className="p-5">
         <h2 className="text-xl font-semibold text-stone-900">{naam}</h2>
         {spier && <p className="text-stone-600">{spier.nederlands}</p>}
+        {mesh && <p className="text-sm text-stone-500">{mesh.engels}</p>}
         <p className="mt-3 inline-block rounded bg-stone-100 px-2 py-1 text-sm text-stone-600">Nog niet uitgewerkt</p>
       </div>
     );

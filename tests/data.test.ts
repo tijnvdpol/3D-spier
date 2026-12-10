@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import meshNamen from "../src/data/meshNamen.json";
+import { latijnseNamen } from "../src/data/namen";
 import {
   alleBewegingen,
   alleSpieren,
@@ -9,6 +10,7 @@ import {
   getBeweging,
   getSpier,
   meshesVoorSpier,
+  naamVoorMesh,
   rigSpierId,
   rollenVan,
   spierVoorMesh,
@@ -27,7 +29,7 @@ describe("namen", () => {
     expect(spierVoorMesh("Brachialis muscle.r")?.id).toBe("brachialis");
     expect(spierVoorMesh("Clavicular part of deltoid muscle.r")?.id).toBe("deltoideus");
     expect(spierVoorMesh("Long head of triceps brachii.l")?.id).toBe("triceps-brachii");
-    expect(spierVoorMesh("Coracobrachialis muscle.l")).toBeUndefined();
+    expect(spierVoorMesh("Temporalis muscle.l")).toBeUndefined();
   });
 
   test("deelIdVoorMesh vindt het deel, of niets bij de spier zelf", () => {
@@ -35,7 +37,7 @@ describe("namen", () => {
     expect(deelIdVoorMesh("Acromial part of deltoid muscle.r")).toBe("middelste");
     expect(deelIdVoorMesh("Long head of triceps brachii.r")).toBe("lange-kop");
     expect(deelIdVoorMesh("Lateral head of triceps brachii.r")).toBeUndefined();
-    expect(deelIdVoorMesh("Coracobrachialis muscle.l")).toBeUndefined();
+    expect(deelIdVoorMesh("Temporalis muscle.l")).toBeUndefined();
   });
 
   test("elke meshId bestaat in het model", () => {
@@ -128,5 +130,35 @@ describe("inhoud", () => {
   test("rigSpierId", () => {
     expect(rigSpierId("biceps-brachii")).toBe("biceps-brachii");
     expect(rigSpierId("deltoideus", "voorste")).toBe("deltoideus#voorste");
+  });
+});
+
+describe("latijnse namen", () => {
+  const spierBasisnamen = new Set(
+    (meshNamen as { naam: string; systeem: string }[]).filter((m) => m.systeem === "spier").map((m) => basisNaam(m.naam)),
+  );
+
+  test("precies één naam per spier-basisnaam", () => {
+    expect(new Set(Object.keys(latijnseNamen))).toEqual(spierBasisnamen);
+  });
+
+  test("elke naam is Latijn en geen Engels", () => {
+    for (const [sleutel, latijn] of Object.entries(latijnseNamen)) {
+      expect(latijn, sleutel).toMatch(/^[A-Z(]/);
+      expect(latijn, sleutel).not.toContain(" muscle");
+    }
+  });
+
+  test("steekproeven", () => {
+    expect(latijnseNamen["Temporalis muscle"]).toBe("Musculus temporalis");
+    expect(latijnseNamen["Clavicular part of deltoid muscle"]).toBe("Pars clavicularis musculi deltoidei");
+    expect(latijnseNamen["Diaphragm"]).toBe("Diaphragma");
+    expect(latijnseNamen["Rotatores"]).toBe("Musculi rotatores");
+    expect(latijnseNamen["(Adductor minimus)"]).toBe("Musculus adductor minimus");
+  });
+
+  test("naamVoorMesh", () => {
+    expect(naamVoorMesh("Temporalis muscle.l")).toEqual({ latijn: "Musculus temporalis", engels: "Temporalis muscle" });
+    expect(naamVoorMesh("Onbekend ding.l")).toBeUndefined();
   });
 });

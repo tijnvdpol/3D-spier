@@ -1,4 +1,5 @@
 import { bewegingen } from "./bewegingen";
+import { latijnseNamen } from "./namen";
 import { armSpieren } from "./spieren/arm";
 import type { Beweging, Spier, SpierRol } from "./types";
 
@@ -12,6 +13,13 @@ export const getBeweging = (id: string) => alleBewegingen.find((b) => b.id === i
 
 /** "Brachialis muscle.l" → "Brachialis muscle". Strip .l, .r, .g en .NNN aan het eind. */
 export const basisNaam = (zaNaam: string) => zaNaam.replace(/\.(l|r|g|\d{3})$/, "");
+
+/** Latijnse naam (TA) en Engelse Z-Anatomy-naam voor een mesh, of undefined als de basisnaam niet in de tabel staat. */
+export function naamVoorMesh(zaNaam: string): { latijn: string; engels: string } | undefined {
+  const engels = basisNaam(zaNaam);
+  const latijn = latijnseNamen[engels];
+  return latijn ? { latijn, engels } : undefined;
+}
 
 export function spierVoorMesh(zaNaam: string): Spier | undefined {
   const basis = basisNaam(zaNaam);

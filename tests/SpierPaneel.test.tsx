@@ -35,8 +35,9 @@ describe("SpierPaneel", () => {
   });
 
   test("onbekende spier: alleen de naam en 'Nog niet uitgewerkt', geen speler", () => {
-    render(<SpierPaneel selectie={{ soort: "onbekend", zaNaam: "Coracobrachialis muscle.l" }} actieveBeweging={null} onKiesBeweging={() => {}} />);
-    expect(screen.getByRole("heading", { level: 2, name: "Coracobrachialis muscle" })).toBeInTheDocument();
+    render(<SpierPaneel selectie={{ soort: "onbekend", zaNaam: "Temporalis muscle.l" }} actieveBeweging={null} onKiesBeweging={() => {}} />);
+    expect(screen.getByRole("heading", { level: 2, name: "Musculus temporalis" })).toBeInTheDocument();
+    expect(screen.getByText("Temporalis muscle")).toBeInTheDocument();
     expect(screen.getByText("Nog niet uitgewerkt")).toBeInTheDocument();
     expect(screen.queryByLabelText("Hoek")).toBeNull();
   });
