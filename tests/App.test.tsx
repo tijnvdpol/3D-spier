@@ -34,7 +34,7 @@ describe("App", () => {
     expect(screen.getByRole("img")).toHaveAccessibleName(/^Onderarm van voren/);
 
     kiesInLijst(/^Musculus triceps brachii/);
-    expect(within(bewegingen()).getAllByRole("button", { name: /elleboog strekken/ })[0]).toHaveAttribute("aria-pressed", "true");
+    expect(within(bewegingen()).getByRole("button", { name: /elleboog strekken/ })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByLabelText("Hoek")).toHaveValue("140");
     expect(document.querySelector('[data-spier="biceps-brachii"][data-uitgelicht="true"]')).toBeNull();
     expect(uitgelicht()).toEqual(["triceps-brachii"]);
@@ -46,7 +46,7 @@ describe("App", () => {
   test("deltoideus: 'arm zijwaarts heffen' licht het middelste deel uit", () => {
     render(<App />);
     kiesInLijst(/^Musculus deltoideus/);
-    fireEvent.click(within(bewegingen()).getByRole("button", { name: /arm zijwaarts heffen/ }));
+    fireEvent.click(within(bewegingen()).getByRole("button", { name: /arm zijwaarts heffen.*middelste deel/ }));
     expect(uitgelicht()).toEqual(["deltoideus#middelste"]);
   });
 

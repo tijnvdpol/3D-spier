@@ -1,13 +1,14 @@
 import type { Spier } from "../types";
 
-// Status "concept": inhoud geschreven en gecontroleerd tegen Kenhub, maar nog niet nagelezen door Tijn.
+// Status "gecontroleerd": inhoud nagelezen op 10 december 2026 tegen bronnen naast Kenhub
+// (TeachMeAnatomy, StatPearls, Radiopaedia, Elsevier, UW Muscle Atlas, EMG-onderzoek).
 export const armSpieren: Spier[] = [
   {
     id: "biceps-brachii",
     latijn: "Musculus biceps brachii",
     nederlands: "tweehoofdige armspier",
     regio: "arm",
-    status: "concept",
+    status: "gecontroleerd",
     diepte: 1,
     meshIds: ["Long head of biceps brachii", "Short head of biceps brachii"],
     vorm: "spoelvormig, twee koppen",
@@ -17,7 +18,7 @@ export const armSpieren: Spier[] = [
     aanhechting:
       "Tuberositas radii, de knobbel aan de bovenkant van het spaakbeen, en via een peesplaat (aponeurosis bicipitalis) in de fascie van de onderarm.",
     uitleg:
-      "De biceps loopt over de voorkant van schouder én elleboog en hecht aan op het spaakbeen. Daardoor buigt hij de elleboog, en draait hij de onderarm naar buiten: bij een naar binnen gedraaide onderarm ligt zijn pees om het spaakbeen gewikkeld en trekt hij die rol terug. Omdat beide koppen op het schouderblad beginnen, helpt hij ook de arm naar voren te heffen.",
+      "De biceps loopt over de voorkant van schouder én elleboog en hecht aan op het spaakbeen. Daardoor buigt hij de elleboog, en draait hij de onderarm naar buiten: bij een naar binnen gedraaide onderarm ligt zijn pees om het spaakbeen gewikkeld en trekt hij die rol terug. Omdat beide koppen op het schouderblad beginnen, helpt hij ook de arm naar voren te heffen. Bij het naar buiten draaien krijgt hij hulp van de m. supinator, een kleine diepe spier in de onderarm.",
     rollen: [
       { beweging: "elleboog-flexie", rol: "hoofdbeweger", voorwaarde: "het sterkst met de handpalm naar boven" },
       { beweging: "onderarm-supinatie", rol: "hoofdbeweger", voorwaarde: "vooral krachtig met gebogen elleboog" },
@@ -29,14 +30,17 @@ export const armSpieren: Spier[] = [
       "Chin-up (optrekken met onderhandse greep)",
       "Concentration curl",
     ],
-    bronnen: ["https://www.kenhub.com/en/library/anatomy/biceps-brachii-muscle"],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/biceps-brachii-muscle",
+      "https://teachmeanatomy.info/upper-limb/muscles/upper-arm/",
+    ],
   },
   {
     id: "brachialis",
     latijn: "Musculus brachialis",
     nederlands: "opperarmspier",
     regio: "arm",
-    status: "concept",
+    status: "gecontroleerd",
     diepte: 3,
     meshIds: ["Brachialis muscle"],
     vorm: "breed en plat",
@@ -44,7 +48,7 @@ export const armSpieren: Spier[] = [
     oorsprong: "Voorkant van de onderste helft van het opperarmbeen (humerus).",
     aanhechting: "Tuberositas ulnae en processus coronoideus aan de voorkant van de ellepijp (ulna).",
     uitleg:
-      "De brachialis ligt onder de biceps en hecht aan op de ellepijp, niet op het spaakbeen. De ellepijp draait niet mee als je de onderarm draait, dus de brachialis buigt de elleboog even sterk met de handpalm omhoog, omlaag of opzij. Daarom is hij de enige zuivere buiger van de elleboog: hij doet niets anders.",
+      "De brachialis ligt onder de biceps en hecht aan op de ellepijp, niet op het spaakbeen. De ellepijp draait niet mee als je de onderarm draait, dus de brachialis buigt de elleboog even sterk met de handpalm omhoog, omlaag of opzij. Daarom geldt hij als het werkpaard onder de elleboogbuigers: hij doet niets anders dan buigen.",
     rollen: [{ beweging: "elleboog-flexie", rol: "hoofdbeweger", voorwaarde: "werkt in elke stand van de onderarm" }],
     oefeningen: [
       "Reverse curl (handpalm omlaag)",
@@ -52,14 +56,18 @@ export const armSpieren: Spier[] = [
       "Preacher curl",
       "Chin-up",
     ],
-    bronnen: ["https://www.kenhub.com/en/library/anatomy/brachialis-muscle"],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/brachialis-muscle",
+      "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/brachialis-muscle/18221",
+      "https://rad.washington.edu/?p=3702",
+    ],
   },
   {
     id: "brachioradialis",
     latijn: "Musculus brachioradialis",
     nederlands: "opperarmspaakbeenspier",
     regio: "arm",
-    status: "concept",
+    status: "gecontroleerd",
     diepte: 2,
     meshIds: ["Brachioradialis muscle"],
     vorm: "lang en spoelvormig",
@@ -67,7 +75,7 @@ export const armSpieren: Spier[] = [
     oorsprong: "Bovenste twee derde van de laterale rand (crista supracondylaris lateralis) van het opperarmbeen, boven de elleboog.",
     aanhechting: "Onderkant van het spaakbeen, net boven de processus styloideus bij de pols.",
     uitleg:
-      "De brachioradialis loopt aan de duimkant van boven de elleboog tot aan de pols. Omdat hij zo ver van de elleboog aanhecht, heeft hij een lange hefboom: hij buigt de elleboog vooral krachtig als de duim naar boven wijst. Hij trekt de onderarm daarbij naar die middenstand toe.",
+      "De brachioradialis loopt aan de duimkant van boven de elleboog tot aan de pols. Hij hecht ver van de elleboog aan, waardoor hij vooral meehelpt als de elleboog al deels gebogen is. Hij werkt het sterkst met de duim naar boven, en trekt de onderarm vanuit elke draaistand naar die middenstand toe.",
     rollen: [
       {
         beweging: "elleboog-flexie",
@@ -81,14 +89,18 @@ export const armSpieren: Spier[] = [
       "Zottman curl",
       "Hammer curl aan de kabel met touw",
     ],
-    bronnen: ["https://www.kenhub.com/en/library/anatomy/brachioradialis-muscle"],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/brachioradialis-muscle",
+      "https://www.ncbi.nlm.nih.gov/books/NBK526110/",
+      "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/brachioradialis-muscle/23633",
+    ],
   },
   {
     id: "triceps-brachii",
     latijn: "Musculus triceps brachii",
     nederlands: "driehoofdige armspier",
     regio: "arm",
-    status: "concept",
+    status: "gecontroleerd",
     diepte: 1,
     meshIds: ["Lateral head of triceps brachii", "Medial head of triceps brachii"],
     vorm: "drie koppen met één gezamenlijke pees",
@@ -104,10 +116,8 @@ export const armSpieren: Spier[] = [
         id: "lange-kop",
         naam: "lange kop",
         meshIds: ["Long head of triceps brachii"],
-        rollen: [
-          { beweging: "elleboog-extensie", rol: "hoofdbeweger" },
-          { beweging: "schouder-retroflexie", rol: "helper" },
-        ],
+        // Elleboog strekken staat bij de hele spier (alle drie de koppen); hier alleen wat de lange kop extra doet.
+        rollen: [{ beweging: "schouder-retroflexie", rol: "helper" }],
       },
     ],
     oefeningen: [
@@ -116,14 +126,18 @@ export const armSpieren: Spier[] = [
       "Bankdrukken met smalle greep",
       "Overhead triceps extension (rekt en traint vooral de lange kop)",
     ],
-    bronnen: ["https://www.kenhub.com/en/library/anatomy/triceps-brachii-muscle"],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/triceps-brachii-muscle",
+      "https://www.ncbi.nlm.nih.gov/books/NBK536996/",
+      "https://radiopaedia.org/articles/triceps-brachii",
+    ],
   },
   {
     id: "deltoideus",
     latijn: "Musculus deltoideus",
     nederlands: "deltaspier",
     regio: "arm",
-    status: "concept",
+    status: "gecontroleerd",
     diepte: 0,
     meshIds: [],
     vorm: "driehoekig, drie delen",
@@ -132,7 +146,7 @@ export const armSpieren: Spier[] = [
       "Voorste deel: buitenste derde van het sleutelbeen. Middelste deel: acromion (schouderdak). Achterste deel: spina scapulae (schouderbladkam).",
     aanhechting: "Tuberositas deltoidea, halverwege de buitenkant van het opperarmbeen.",
     uitleg:
-      "De deltaspier ligt als een kap over het schoudergewricht en alle drie de delen komen samen op het opperarmbeen. Elk deel trekt de arm naar zijn eigen oorsprong toe: het voorste deel naar voren, het middelste deel zijwaarts omhoog en het achterste deel naar achteren. Bij zijwaarts heffen houden het voorste en achterste deel de arm in de juiste baan.",
+      "De deltaspier ligt als een kap over het schoudergewricht en alle drie de delen komen samen op het opperarmbeen. Elk deel trekt de arm naar zijn eigen oorsprong toe: het voorste deel naar voren, het middelste deel zijwaarts omhoog en het achterste deel naar achteren. Bij zijwaarts heffen helpt het voorste deel mee, en samen met het achterste deel houdt het de arm in de juiste baan.",
     rollen: [],
     delen: [
       {
@@ -141,6 +155,7 @@ export const armSpieren: Spier[] = [
         meshIds: ["Clavicular part of deltoid muscle"],
         rollen: [
           { beweging: "schouder-anteflexie", rol: "hoofdbeweger" },
+          { beweging: "schouder-abductie", rol: "helper" },
         ],
       },
       {
@@ -151,7 +166,7 @@ export const armSpieren: Spier[] = [
           {
             beweging: "schouder-abductie",
             rol: "hoofdbeweger",
-            voorwaarde: "vanaf ongeveer 15°; de eerste graden komen van de supraspinatus",
+            voorwaarde: "samen met de supraspinatus (rotatorenmanchet), vanaf het begin van de beweging",
           },
         ],
       },
@@ -168,6 +183,13 @@ export const armSpieren: Spier[] = [
       "Front raise (voorste deel)",
       "Reverse fly of face pull (achterste deel)",
     ],
-    bronnen: ["https://www.kenhub.com/en/library/anatomy/the-deltoid-muscle"],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/the-deltoid-muscle",
+      "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK537148/",
+      "https://acuresearchbank.acu.edu.au/item/87zw0/does-supraspinatus-initiate-shoulder-abduction",
+      "https://pubmed.ncbi.nlm.nih.gov/7552678/",
+      "https://assets.cureus.com/uploads/original_article/pdf/206668/20250307-274595-3yycqf.pdf",
+    ],
   },
 ];

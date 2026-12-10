@@ -8,7 +8,7 @@ describe("SpierPaneel", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Musculus biceps brachii" })).toBeInTheDocument();
     expect(screen.getByText("tweehoofdige armspier")).toBeInTheDocument();
     expect(screen.getByText(/2 gewrichten/)).toBeInTheDocument();
-    expect(screen.getByText("nog niet gecontroleerd")).toBeInTheDocument();
+    expect(screen.queryByText("nog niet gecontroleerd")).toBeNull();
     expect(screen.getByLabelText("Hoek")).toBeInTheDocument();
     const lijst = screen.getByRole("list", { name: "Bewegingen" });
     expect(within(lijst).getAllByRole("button")).toHaveLength(3);
@@ -18,10 +18,10 @@ describe("SpierPaneel", () => {
     expect(screen.getByText("Bronnen").closest("details")).toBeInTheDocument();
   });
 
-  test("de volgorde volgt de spec: naam, label, speler, bewegingen, oorsprong, oefeningen, bronnen", () => {
+  test("de volgorde volgt de spec: naam, speler, bewegingen, oorsprong, oefeningen, bronnen", () => {
     const { container } = render(<SpierPaneel selectie={{ soort: "spier", spierId: "biceps-brachii" }} actieveBeweging="elleboog-flexie" onKiesBeweging={() => {}} />);
     const tekst = container.textContent!;
-    const pos = ["Musculus biceps brachii", "nog niet gecontroleerd", "doen ook mee", "Bewegingen", "Oorsprong", "Aanhechting", "Oefeningen", "Bronnen"].map((t) => tekst.indexOf(t));
+    const pos = ["Musculus biceps brachii", "doen ook mee", "Bewegingen", "Oorsprong", "Aanhechting", "Oefeningen", "Bronnen"].map((t) => tekst.indexOf(t));
     expect(pos.every((p) => p >= 0)).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
   });

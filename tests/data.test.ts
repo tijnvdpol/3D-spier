@@ -72,17 +72,18 @@ describe("inhoud", () => {
       expect(deelnemers(b.id).some((d) => d.rol === "hoofdbeweger"), b.id).toBe(true);
   });
 
-  test("uitgewerkte spieren hebben alle velden en minstens één bron-URL", () => {
+  test("uitgewerkte spieren hebben alle velden en een tweede bron naast Kenhub", () => {
     expect(alleSpieren.map((s) => s.id)).toEqual([
       "biceps-brachii", "brachialis", "brachioradialis", "triceps-brachii", "deltoideus",
     ]);
     for (const s of alleSpieren) {
-      expect(s.status).toBe("concept");
+      expect(s.status).toBe("gecontroleerd");
       expect(s.latijn).toMatch(/^Musculus /);
       for (const veld of [s.nederlands, s.vorm, s.oorsprong, s.aanhechting, s.uitleg]) expect(veld?.length).toBeGreaterThan(3);
       expect(s.gewrichten).toBeGreaterThanOrEqual(1);
       expect(s.oefeningen.length).toBeGreaterThanOrEqual(3);
-      expect(s.bronnen[0]).toMatch(/^https:\/\//);
+      for (const b of s.bronnen) expect(b).toMatch(/^https:\/\//);
+      expect(s.bronnen.filter((b) => !b.includes("kenhub.com")).length, s.id).toBeGreaterThanOrEqual(1);
     }
   });
 
@@ -100,6 +101,7 @@ describe("inhoud", () => {
     expect(deelnemers("schouder-abductie").map((d) => [d.spier.id, d.rol, d.deelId])).toEqual(
       expect.arrayContaining([
         ["deltoideus", "hoofdbeweger", "middelste"],
+        ["deltoideus", "helper", "voorste"],
       ]),
     );
     expect(deelnemers("schouder-retroflexie").map((d) => [d.spier.id, d.rol, d.deelId])).toEqual([
@@ -114,7 +116,6 @@ describe("inhoud", () => {
     expect(t[0].deelId).toBeUndefined();
     expect(t.map((r) => [r.beweging, r.deelId])).toEqual([
       ["elleboog-extensie", undefined],
-      ["elleboog-extensie", "lange-kop"],
       ["schouder-retroflexie", "lange-kop"],
     ]);
     expect(t[1].deelNaam).toBeTruthy();
