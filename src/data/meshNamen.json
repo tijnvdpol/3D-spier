@@ -1,0 +1,3058 @@
+[
+ {
+  "naam": "(Abdominal part of pectoralis major muscle).l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "(Abdominal part of pectoralis major muscle).r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "(Adductor minimus).l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "(Adductor minimus).r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "(Opponens digiti minimi muscle of foot).l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "(Opponens digiti minimi muscle of foot).r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor digiti minimi of foot.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor digiti minimi of foot.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor digiti minimi of hand.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor digiti minimi of hand.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor hallucis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor hallucis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor pollicis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor pollicis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor pollicis longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Abductor pollicis longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Acromial part of deltoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Acromial part of deltoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Adductor brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Adductor brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Adductor longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Adductor longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Adductor magnus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Adductor magnus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Anconeus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Anconeus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Anterior belly of digastric muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Anterior belly of digastric muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Anterior cells of ethmoid bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Anterior cells of ethmoid bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ary-epiglottic part of oblique arytenoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Ary-epiglottic part of oblique arytenoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Arytenoid cartilage.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Arytenoid cartilage.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ascending part of trapezius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Ascending part of trapezius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Atlas (C1)",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Axis (C2)",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Body of sternum",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Brachialis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Brachialis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Brachioradialis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Brachioradialis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Bucinator.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Bucinator.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Calcaneal tendon.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Calcaneal tendon.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Calcaneus.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Calcaneus.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Capitate bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Capitate bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Clavicle.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Clavicle.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Clavicular head of pectoralis major muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Clavicular head of pectoralis major muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Clavicular part of deltoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Clavicular part of deltoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Coccygeus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Coccygeus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Coccyx",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Common tendinous ring.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Common tendinous ring.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Coracobrachialis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Coracobrachialis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Corniculate cartilage.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Corniculate cartilage.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Corrugator supercilii.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Corrugator supercilii.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Costal cartilage of eighth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of eighth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of fifth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of fifth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of first rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of first rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of fourth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of fourth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of ninth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of ninth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of second rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of second rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of seventh rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of seventh rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of sixth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of sixth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of tenth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of tenth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of third rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Costal cartilage of third rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Cricoid cartilage",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Cuboid bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Cuboid bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Deep head of flexor pollicis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Deep head of flexor pollicis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Deep head of pronator teres.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Deep head of pronator teres.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Deep part of masseter.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Deep part of masseter.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Depressor anguli oris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Depressor anguli oris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Depressor labii inferioris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Depressor labii inferioris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Depressor septi nasi.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Depressor septi nasi.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Descending part of trapezius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Descending part of trapezius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Diaphragm",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Distal phalanx of fifth finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of fifth finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of fifth finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of fifth finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of first finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of first finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of first finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of first finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of fourth finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of fourth finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of fourth finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of fourth finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of second finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of second finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of second finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of second finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of third finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of third finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of third finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Distal phalanx of third finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Dorsal interossei muscles of foot.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Dorsal interossei muscles of foot.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Dorsal interossei muscles of hand.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Dorsal interossei muscles of hand.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Dorsal parts of lateral intertransversarii lumborum muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Dorsal parts of lateral intertransversarii lumborum muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Eighth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Eighth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Eleventh rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Eleventh rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ethmoid bone",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Extensor carpi radialis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor carpi radialis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor carpi radialis longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor carpi radialis longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digiti minimi.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digiti minimi.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digitorum brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digitorum brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digitorum longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digitorum longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digitorum.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor digitorum.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor hallucis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor hallucis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor hallucis longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor hallucis longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor indicis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor indicis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor pollicis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor pollicis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor pollicis longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Extensor pollicis longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External abdominal oblique muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External abdominal oblique muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External anal sphincter.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External anal sphincter.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External intercostal muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External intercostal muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External part of thyro-arytenoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "External part of thyro-arytenoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Femur.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Femur.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fibula.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fibula.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fibularis brevis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Fibularis brevis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Fibularis longus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Fibularis longus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Fibularis tertius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Fibularis tertius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Fifth metacarpal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fifth metacarpal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fifth metatarsal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fifth metatarsal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fifth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fifth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "First metacarpal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "First metacarpal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "First metatarsal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "First metatarsal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "First rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "First rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Flexor carpi radialis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor carpi radialis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digiti minimi of foot.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digiti minimi of foot.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digiti minimi of hand.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digiti minimi of hand.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digitorum brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digitorum brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digitorum longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digitorum longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digitorum profundus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor digitorum profundus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor hallucis longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor hallucis longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor pollicis longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Flexor pollicis longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Fourth metacarpal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fourth metacarpal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fourth metatarsal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fourth metatarsal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fourth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Fourth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Frontal bone",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Frontalis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Frontalis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Genioglossus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Genioglossus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Geniohyoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Geniohyoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gluteus maximus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gluteus maximus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gluteus medius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gluteus medius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gluteus minimus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gluteus minimus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gracilis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Gracilis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Hamate bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Hamate bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Hip bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Hip bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Humeral head of extensor carpi ulnaris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Humeral head of extensor carpi ulnaris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Humeral head of flexor carpi ulnaris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Humeral head of flexor carpi ulnaris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Humero-ulnar head of flexor digitorum superficialis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Humero-ulnar head of flexor digitorum superficialis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Humerus.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Humerus.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Hyoglossus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Hyoglossus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Hyoid bone",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Iliacus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliacus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliococcygeus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliococcygeus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliocostalis colli muscle",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliocostalis colli muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliocostalis lumborum muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliocostalis lumborum muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliocostalis thoracis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliocostalis thoracis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliopectineal arch.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliopectineal arch.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliotibial tract.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Iliotibial tract.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Incus.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Incus.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Inferior gemellus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior gemellus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior head of lateral pterygoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior head of lateral pterygoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior nasal concha bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Inferior nasal concha bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Inferior oblique muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior oblique muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior pharyngeal constrictor.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior pharyngeal constrictor.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior rectus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior rectus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior tarsus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inferior tarsus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Infraspinatus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Infraspinatus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inguinal ligament.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Inguinal ligament.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Innermost intercostal muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Innermost intercostal muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Intermediate cuneiform bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Intermediate cuneiform bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Intermediate tendon of digastric muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Intermediate tendon of digastric muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Internal abdominal oblique muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Internal abdominal oblique muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Internal intercostal muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Internal intercostal muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Interspinales colli muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Interspinales colli muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Interspinales lumborum muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Interspinales lumborum muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Interspinales thoracis muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Interspinales thoracis muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lacrimal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lacrimal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lateral crico-arytenoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral crico-arytenoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral cuneiform bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lateral cuneiform bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lateral head of flexor hallucis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral head of flexor hallucis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral head of gastrocnemius.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral head of gastrocnemius.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral head of triceps brachii.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral head of triceps brachii.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral process of nasal septal cartilage.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lateral process of nasal septal cartilage.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lateral rectus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lateral rectus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Latissimus dorsi muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Latissimus dorsi muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator anguli oris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator anguli oris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator labii superioris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator labii superioris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator nasolabialis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator nasolabialis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator palpebrae superioris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator palpebrae superioris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator scapulae.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levator scapulae.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levatores breves costarum.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levatores breves costarum.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levatores longi costarum.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Levatores longi costarum.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Linea alba",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Long head of biceps brachii.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Long head of biceps brachii.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Long head of biceps femoris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Long head of biceps femoris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Long head of triceps brachii.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Long head of triceps brachii.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longissimus capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longissimus capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longissimus colli muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longissimus colli muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longissimus thoracis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longissimus thoracis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longus capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longus capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longus colli muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Longus colli muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lower canine.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower canine.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower first molar tooth.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower first molar tooth.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower first premolar.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower first premolar.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower lateral incisor.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower lateral incisor.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower medial incisor.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower medial incisor.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower second molar tooth.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower second molar tooth.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower second premolar.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lower second premolar.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lumbrical muscles of foot.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lumbrical muscles of foot.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lumbrical muscles of hand.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lumbrical muscles of hand.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Lunate bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Lunate bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Major alar cartilage.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Major alar cartilage.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Malleus.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Malleus.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Mandible",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Manubrium of sternum",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Maxilla.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Maxilla.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Medial cuneiform bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Medial cuneiform bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Medial head of flexor hallucis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial head of flexor hallucis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial head of gastrocnemius.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial head of gastrocnemius.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial head of triceps brachii.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial head of triceps brachii.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial pterygoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial pterygoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial rectus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Medial rectus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Mentalis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Mentalis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Middle cells of ethmoid bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle cells of ethmoid bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fifth finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fifth finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fifth finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fifth finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fourth finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fourth finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fourth finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of fourth finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of second finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of second finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of second finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of second finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of third finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of third finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of third finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle phalanx of third finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Middle pharyngeal constrictor.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Middle pharyngeal constrictor.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Multifidus colli muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Multifidus colli muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Multifidus lumborum muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Multifidus lumborum muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Multifidus thoracis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Multifidus thoracis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Mylohyoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Mylohyoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Nasal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Nasal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Nasal septal cartilage",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Nasalis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Nasalis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Navicular bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Navicular bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ninth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ninth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Oblique head of adductor hallucis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Oblique head of adductor hallucis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Oblique head of adductor pollicis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Oblique head of adductor pollicis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Oblique part of cricothyroid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Oblique part of cricothyroid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obliquus inferior capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obliquus inferior capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obliquus superior capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obliquus superior capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obturator externus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obturator externus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obturator internus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Obturator internus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Occipital bone",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Occipitalis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Occipitalis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Omohyoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Omohyoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Opponens digiti minimi muscle of hand.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Opponens digiti minimi muscle of hand.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Opponens pollicis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Opponens pollicis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Orbicularis oris muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Orbicularis oris muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Orbital part of orbicularis oculi.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Orbital part of orbicularis oculi.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palatine bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Palatine bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Palatopharyngeus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palatopharyngeus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palmar interossei muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palmar interossei muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palmaris longus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palmaris longus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palpebral part of orbicularis oculi.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Palpebral part of orbicularis oculi.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Parietal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Parietal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Patella.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Patella.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Pectineus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pectineus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pectoralis minor muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pectoralis minor muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Piriformis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Piriformis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pisiform bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Pisiform bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Plantar interossei muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Plantar interossei muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Plantaris muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Plantaris muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Platysma.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Platysma.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Popliteus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Popliteus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Posterior belly of digastric muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Posterior belly of digastric muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Posterior cells of ethmoid bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Posterior cells of ethmoid bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Posterior crico-arytenoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Posterior crico-arytenoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Procerus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Procerus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pronator quadratus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pronator quadratus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Proximal phalanx of fifth finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of fifth finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of fifth finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of fifth finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of first finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of first finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of first finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of first finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of fourth finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of fourth finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of fourth finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of fourth finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of second finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of second finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of second finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of second finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of third finger of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of third finger of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of third finger of hand.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Proximal phalanx of third finger of hand.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Psoas major.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Psoas major.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pubo-analis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pubo-analis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pubococcygeus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pubococcygeus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pyramidalis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Pyramidalis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Quadratus femoris muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Quadratus femoris muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Quadratus lumborum muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Quadratus lumborum muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Quadratus plantae muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Quadratus plantae muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Radial head of flexor digitorum superficialis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Radial head of flexor digitorum superficialis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Radius.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Radius.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Rectus abdominis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus abdominis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus anterior capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus anterior capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus femoris muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus femoris muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus lateralis capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus lateralis capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus posterior major capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus posterior major capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus posterior minor capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rectus posterior minor capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rhomboid major muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rhomboid major muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rhomboid minor muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rhomboid minor muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Risorius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Risorius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rotatores.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Rotatores.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sacrum",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Sartorius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sartorius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scalenus anterior muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scalenus anterior muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scalenus medius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scalenus medius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scalenus posterior muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scalenus posterior muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scaphoid bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Scaphoid bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Scapula.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Scapula.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Scapular spinal part of deltoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Scapular spinal part of deltoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Second metacarpal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Second metacarpal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Second metatarsal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Second metatarsal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Second rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Second rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Semimembranosus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Semimembranosus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Semispinalis colli muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Semispinalis colli muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Semispinalis thoracis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Semispinalis thoracis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Semitendinosus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Semitendinosus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Serratus anterior muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Serratus anterior muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Serratus posterior inferior muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Serratus posterior inferior muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Serratus posterior superior muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Serratus posterior superior muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sesamoid bones of foot.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Sesamoid bones of foot.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Seventh rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Seventh rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Short head of biceps brachii.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Short head of biceps brachii.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Short head of biceps femoris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Short head of biceps femoris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sinus of frontal bone",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Sinus of sphenoid bone",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Sixth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Sixth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Soleus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Soleus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sphenoid bone",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Spinalis capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Spinalis capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Spinalis colli muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Spinalis colli muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Spinalis thoracis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Spinalis thoracis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Splenius capitis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Splenius capitis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Splenius colli muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Splenius colli muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Stapes.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Stapes.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Sternocleidomastoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sternocleidomastoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sternocostal head of pectoralis major muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sternocostal head of pectoralis major muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sternohyoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sternohyoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sternothyroid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Sternothyroid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Straight part of cricothyroid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Straight part of cricothyroid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Stylohyoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Stylohyoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Stylopharyngeus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Stylopharyngeus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Subclavius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Subclavius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Subscapularis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Subscapularis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial head of flexor pollicis brevis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial head of flexor pollicis brevis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial head of pronator teres.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial head of pronator teres.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial part of masseter.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial part of masseter.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial transverse metacarpal ligament.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial transverse metacarpal ligament.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial transverse metatarsal ligament.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superficial transverse metatarsal ligament.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior gemellus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior gemellus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior head of lateral pterygoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior head of lateral pterygoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior oblique muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior oblique muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior pharyngeal constrictor.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior pharyngeal constrictor.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior rectus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior rectus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior tarsus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Superior tarsus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Supinator.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Supinator.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Supraspinatus muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Supraspinatus muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Talus.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Talus.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Temporal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Temporal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Temporalis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Temporalis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Temporoparietalis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Temporoparietalis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tendinous arch of levator ani.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tendinous arch of levator ani.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tendon of extensor digitorum longus.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tendon of extensor digitorum longus.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tenth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Tenth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Teres major muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Teres major muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Teres minor muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Teres minor muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Third metacarpal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Third metacarpal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Third metatarsal bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Third metatarsal bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Third rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Third rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Thyro-epiglottic part of thyro-arytenoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Thyro-epiglottic part of thyro-arytenoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Thyrohyoid muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Thyrohyoid muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Thyroid cartilage",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Tibia.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Tibia.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Tibialis anterior muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tibialis anterior muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tibialis posterior muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Tibialis posterior muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transverse arytenoid muscle",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transverse head of adductor hallucis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transverse head of adductor hallucis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transverse head of adductor pollicis.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transverse head of adductor pollicis.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transverse part of trapezius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transverse part of trapezius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transversus abdominis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transversus abdominis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transversus thoracis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Transversus thoracis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Trapezium bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Trapezium bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Trapezoid bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Trapezoid bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Triquetrum bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Triquetrum bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Trochlea of superior oblique muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Trochlea of superior oblique muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Twelfth rib.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Twelfth rib.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ulna.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ulna.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Ulnar head of extensor carpi ulnaris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Ulnar head of extensor carpi ulnaris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Ulnar head of flexor carpi ulnaris.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Ulnar head of flexor carpi ulnaris.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Upper canine.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper canine.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper first molar tooth.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper first molar tooth.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper first premolar.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper first premolar.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper lateral incisor.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper lateral incisor.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper medial incisor.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper medial incisor.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper second molar tooth.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper second molar tooth.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper second premolar.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Upper second premolar.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vastus intermedius muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Vastus intermedius muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Vastus lateralis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Vastus lateralis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Vastus medialis muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Vastus medialis muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Ventral parts of lateral intertransversarii lumborum muscles.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Ventral parts of lateral intertransversarii lumborum muscles.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Vertebra C3",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra C4",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra C5",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra C6",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra C7",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra L1",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra L2",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra L3",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra L4",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra L5",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T1",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T10",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T11",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T12",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T2",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T3",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T4",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T5",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T6",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T7",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T8",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vertebra T9",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Vomer",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Xiphoid process",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Zygomatic bone.l",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Zygomatic bone.r",
+  "systeem": "bot"
+ },
+ {
+  "naam": "Zygomaticus major muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Zygomaticus major muscle.r",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Zygomaticus minor muscle.l",
+  "systeem": "spier"
+ },
+ {
+  "naam": "Zygomaticus minor muscle.r",
+  "systeem": "spier"
+ }
+]
