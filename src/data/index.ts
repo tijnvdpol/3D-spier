@@ -1,11 +1,26 @@
 import { bewegingen } from "./bewegingen";
 import { latijnseNamen } from "./namen";
 import { armSpieren } from "./spieren/arm";
-import type { Beweging, Spier, SpierRol } from "./types";
+import { schouderSpieren } from "./spieren/schouder";
+import type { Beweging, Regio, Spier, SpierRol } from "./types";
 
-export type { Beweging, Selectie, Spier, SpierDeel, SpierRol, SpierStatus, RigId } from "./types";
+export type { Aanzicht, Beweging, Regio, Selectie, Spier, SpierDeel, SpierRol, SpierStatus, RigId } from "./types";
 
-export const alleSpieren: Spier[] = [...armSpieren];
+export const alleSpieren: Spier[] = [...armSpieren, ...schouderSpieren];
+
+/** De regio's in de volgorde van de spierlijst. */
+export const regios: Array<{ id: Regio; naam: string }> = [
+  { id: "schouder", naam: "Schouder, borst en bovenrug" },
+  { id: "arm", naam: "Arm" },
+  { id: "romp", naam: "Romp" },
+  { id: "heup", naam: "Heup" },
+  { id: "bovenbeen", naam: "Bovenbeen" },
+  { id: "onderbeen", naam: "Onderbeen" },
+];
+
+/** De uitgewerkte spieren van een regio, oppervlakkig eerst (stabiel gesorteerd op diepte). */
+export const spierenInRegio = (regio: Regio): Spier[] =>
+  alleSpieren.filter((s) => s.regio === regio).sort((a, b) => a.diepte - b.diepte);
 export const alleBewegingen: Beweging[] = bewegingen;
 
 export const getSpier = (id: string) => alleSpieren.find((s) => s.id === id);

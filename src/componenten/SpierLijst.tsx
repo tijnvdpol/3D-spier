@@ -1,6 +1,7 @@
-import { alleSpieren } from "../data";
+import { spierenInRegio } from "../data";
 
-const gesorteerd = [...alleSpieren].sort((a, b) => a.diepte - b.diepte);
+// Tot taak 6 (regio's in de lijst) toont de lijst alleen de arm.
+const gesorteerd = spierenInRegio("arm");
 
 export function SpierLijst({ geselecteerdId, onKies }: { geselecteerdId: string | null; onKies: (spierId: string) => void }) {
   return (

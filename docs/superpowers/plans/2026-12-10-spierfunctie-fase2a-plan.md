@@ -173,13 +173,13 @@ Fase-1-spieren krijgen ook bijnamen: deltoideus "delts", biceps "biceps", tricep
 |---|---|
 | elleboog-flexie | *pronator-teres: helper* |
 | onderarm-supinatie | *supinator: hoofdbeweger* (voorwaarde: "het sterkst met gestrekte elleboog of bij langzaam draaien zonder weerstand") |
-| schouder-anteflexie | *pectoralis-major#clavicularis: helper*, *coracobrachialis: helper* |
+| schouder-anteflexie | *pectoralis-major#clavicularis: hoofdbeweger* (was helper; Kenhub noemt deltoideus voorste deel en pars clavicularis de "prime flexors"), *coracobrachialis: helper* |
 | schouder-retroflexie | *latissimus-dorsi: hoofdbeweger*, *teres-major: helper* |
-| schouder-abductie | *supraspinatus: helper* (voorwaarde: "over het hele bereik, samen met de deltoideus") |
+| schouder-abductie | *supraspinatus: helper* (voorwaarde: "vooral aan het begin van de beweging, samen met de deltoideus"; was "over het hele bereik", maar Kenhub, TeachMeAnatomy, UW en Wikipedia noemen vooral de eerste 15°, daarna hulp tot ±90°) |
 | onderarm-pronatie | pronator-teres: hoofdbeweger |
 | schouder-adductie | pectoralis-major#sternocostalis: hoofd, latissimus-dorsi: hoofd, teres-major: helper, coracobrachialis: helper |
 | schouder-exorotatie | infraspinatus: hoofd, teres-minor: hoofd, deltoideus#achterste: helper |
-| schouder-endorotatie | subscapularis: hoofd, pectoralis-major#clavicularis: helper, pectoralis-major#sternocostalis: helper, latissimus-dorsi: helper, teres-major: helper, deltoideus#voorste: helper |
+| schouder-endorotatie | subscapularis: hoofd, pectoralis-major#clavicularis: helper, pectoralis-major#sternocostalis: helper, latissimus-dorsi: helper, teres-major: hoofd (was helper; Kenhub: "primarily performed by the subscapularis and teres major"), deltoideus#voorste: helper |
 | schouder-horizontale-adductie | pectoralis-major#clavicularis: hoofd, pectoralis-major#sternocostalis: hoofd, deltoideus#voorste: helper, coracobrachialis: helper |
 | schouder-horizontale-abductie | deltoideus#achterste: hoofd, infraspinatus: helper, teres-minor: helper |
 | schouderblad-elevatie | trapezius#descendens: hoofd, levator-scapulae: hoofd, rhomboidei: helper |
@@ -193,7 +193,7 @@ Per nieuwe spier vult de bouwer in het Nederlands in: `vorm`, `gewrichten`, `oor
 - [ ] **Stap 1: schrijf de falende tests** in `data.test.ts`. Vervang de twee tests die nu de volledige lijst vastleggen ("de zes bewegingen van fase 1", "uitgewerkte spieren hebben alle velden…"):
   - `alleBewegingen.slice(0, 6)` is ongewijzigd. `alleBewegingen.slice(6).map(b => [b.id, b.rig, b.bereik])` is gelijk aan de tabel hierboven.
   - `spierenInRegio("schouder").map(s => s.id)` bevat, gesorteerd, de 12 schouder-id's. `spierenInRegio("arm")` bevat de 5 van fase 1 en de 3 nieuwe.
-  - Voor elke uitgewerkte spier: de status is niet `alleen-naam`, `latijn` matcht `/^Musculi? /`, er is een `aanzicht`, de velden zijn gevuld, er zijn ≥ 3 oefeningen, ≥ 2 bronnen, en ≥ 1 bron zonder `kenhub.com`. De vijf spieren van fase 1 hebben nog steeds `gecontroleerd`.
+  - Voor elke uitgewerkte spier: de status is niet `alleen-naam`, `latijn` matcht `/^Muscul(us|i) /`, er is een `aanzicht`, de velden zijn gevuld, er zijn ≥ 3 oefeningen, ≥ 2 bronnen, en ≥ 1 bron zonder `kenhub.com`. De vijf spieren van fase 1 hebben nog steeds `gecontroleerd`.
   - Rollencontract: per beweging uit de tabel geldt dat `deelnemers(id).map(d => `${rigSpierId(d.spier.id, d.deelId)}:${d.rol}`).sort()` gelijk is aan de verwachte lijst. Voor de bestaande bewegingen is dat de fase-1-lijst plus de cursieve toevoegingen.
   - `regios.map(r => r.id)` is gelijk aan `["schouder","arm","romp","heup","bovenbeen","onderbeen"]`.
   - De test "elke meshId bestaat in het model" bestaat al. Die dekt nu ook de nieuwe spieren.

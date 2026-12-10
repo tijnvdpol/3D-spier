@@ -1,6 +1,6 @@
 import type { Spier } from "../types";
 
-// Status "gecontroleerd": inhoud nagelezen op 10 december 2026 tegen bronnen naast Kenhub
+// Fase 1 (de eerste vijf spieren), status "gecontroleerd": inhoud nagelezen op 10 december 2026 tegen bronnen naast Kenhub
 // (TeachMeAnatomy, StatPearls, Radiopaedia, Elsevier, UW Muscle Atlas, EMG-onderzoek).
 export const armSpieren: Spier[] = [
   {
@@ -10,6 +10,8 @@ export const armSpieren: Spier[] = [
     regio: "arm",
     status: "gecontroleerd",
     diepte: 1,
+    aanzicht: "voor",
+    bijnamen: ["biceps"],
     meshIds: ["Long head of biceps brachii", "Short head of biceps brachii"],
     vorm: "spoelvormig, twee koppen",
     gewrichten: 2,
@@ -42,6 +44,7 @@ export const armSpieren: Spier[] = [
     regio: "arm",
     status: "gecontroleerd",
     diepte: 3,
+    aanzicht: "voor",
     meshIds: ["Brachialis muscle"],
     vorm: "breed en plat",
     gewrichten: 1,
@@ -69,6 +72,7 @@ export const armSpieren: Spier[] = [
     regio: "arm",
     status: "gecontroleerd",
     diepte: 2,
+    aanzicht: "voor",
     meshIds: ["Brachioradialis muscle"],
     vorm: "lang en spoelvormig",
     gewrichten: 1,
@@ -102,6 +106,8 @@ export const armSpieren: Spier[] = [
     regio: "arm",
     status: "gecontroleerd",
     diepte: 1,
+    aanzicht: "achter",
+    bijnamen: ["triceps"],
     meshIds: ["Lateral head of triceps brachii", "Medial head of triceps brachii"],
     vorm: "drie koppen met één gezamenlijke pees",
     gewrichten: 2,
@@ -139,6 +145,8 @@ export const armSpieren: Spier[] = [
     regio: "arm",
     status: "gecontroleerd",
     diepte: 0,
+    aanzicht: "zij",
+    bijnamen: ["delts"],
     meshIds: [],
     vorm: "driehoekig, drie delen",
     gewrichten: 1,
@@ -156,6 +164,8 @@ export const armSpieren: Spier[] = [
         rollen: [
           { beweging: "schouder-anteflexie", rol: "hoofdbeweger" },
           { beweging: "schouder-abductie", rol: "helper" },
+          { beweging: "schouder-endorotatie", rol: "helper" },
+          { beweging: "schouder-horizontale-adductie", rol: "helper" },
         ],
       },
       {
@@ -174,7 +184,11 @@ export const armSpieren: Spier[] = [
         id: "achterste",
         naam: "achterste deel (pars spinalis)",
         meshIds: ["Scapular spinal part of deltoid muscle"],
-        rollen: [{ beweging: "schouder-retroflexie", rol: "hoofdbeweger" }],
+        rollen: [
+          { beweging: "schouder-retroflexie", rol: "hoofdbeweger" },
+          { beweging: "schouder-exorotatie", rol: "helper" },
+          { beweging: "schouder-horizontale-abductie", rol: "hoofdbeweger" },
+        ],
       },
     ],
     oefeningen: [
@@ -190,6 +204,107 @@ export const armSpieren: Spier[] = [
       "https://acuresearchbank.acu.edu.au/item/87zw0/does-supraspinatus-initiate-shoulder-abduction",
       "https://pubmed.ncbi.nlm.nih.gov/7552678/",
       "https://assets.cureus.com/uploads/original_article/pdf/206668/20250307-274595-3yycqf.pdf",
+    ],
+  },
+  // Fase 2a, status "concept": nagelezen tegen Kenhub, TeachMeAnatomy, de UW Muscle Atlas en Wikipedia.
+  // Wacht op controle door Tijn.
+  {
+    id: "coracobrachialis",
+    latijn: "Musculus coracobrachialis",
+    nederlands: "ravenbek-armspier",
+    regio: "arm",
+    status: "concept",
+    diepte: 3,
+    aanzicht: "voor",
+    meshIds: ["Coracobrachialis muscle"],
+    vorm: "lang en smal",
+    gewrichten: 1,
+    oorsprong: "Punt van de processus coracoideus (ravenbeksuitsteeksel) van het schouderblad, samen met de korte kop van de biceps.",
+    aanhechting: "Binnenkant (mediale zijde) van het opperarmbeen, ongeveer halverwege de schacht.",
+    uitleg:
+      "De coracobrachialis loopt vanaf het ravenbeksuitsteeksel, vóór het schoudergewricht, schuin naar de binnenkant van het opperarmbeen. Daardoor trekt hij de arm een beetje naar voren en naar de romp toe. Het is een kleine, zwakke spier: hij helpt de grote spieren bij arm heffen en arm naar binnen trekken, en houdt de arm in de baan als die zijwaarts of naar achteren is gebracht.",
+    rollen: [
+      { beweging: "schouder-anteflexie", rol: "helper" },
+      { beweging: "schouder-adductie", rol: "helper" },
+      { beweging: "schouder-horizontale-adductie", rol: "helper" },
+    ],
+    oefeningen: [
+      "Cable fly of dumbbell fly (arm voor de borst langs naar binnen)",
+      "Bankdrukken",
+      "Front raise",
+    ],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/coracobrachialis-muscle",
+      "https://teachmeanatomy.info/upper-limb/muscles/upper-arm/",
+      "https://en.wikipedia.org/wiki/Coracobrachialis_muscle",
+      "https://rad.uw.edu/muscle-atlas/coracobrachialis",
+    ],
+  },
+  {
+    id: "pronator-teres",
+    latijn: "Musculus pronator teres",
+    nederlands: "ronde binnenwaartse draaier",
+    regio: "arm",
+    status: "concept",
+    diepte: 2,
+    aanzicht: "voor",
+    meshIds: ["Superficial head of pronator teres", "Deep head of pronator teres"],
+    vorm: "rolrond, twee koppen",
+    gewrichten: 1,
+    oorsprong:
+      "Kop aan de opperarmzijde: de mediale epicondylus (binnenste elleboogknobbel) van het opperarmbeen en de rand erboven. Kop aan de ellepijpzijde: de processus coronoideus van de ellepijp.",
+    aanhechting: "Midden van de buitenkant (laterale zijde) van het spaakbeen.",
+    uitleg:
+      "De pronator teres loopt schuin over de voorkant van de onderarm, van de binnenkant van de elleboog naar het midden van het spaakbeen. Als hij korter wordt, rolt hij het spaakbeen over de ellepijp heen en draait de handpalm omlaag. Omdat hij ook over de elleboog loopt, helpt hij een beetje bij het buigen. Diep bij de pols helpt de m. pronator quadratus, een kleine vierkante spier die hier niet apart is uitgewerkt.",
+    rollen: [
+      { beweging: "elleboog-flexie", rol: "helper" },
+      { beweging: "onderarm-pronatie", rol: "hoofdbeweger" },
+    ],
+    oefeningen: [
+      "Pronatie met een hamer of een aan één kant verzwaarde dumbbell, elleboog op de bank",
+      "Pronatie aan de kabel",
+      "Reverse curl (handpalm omlaag)",
+    ],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/pronator-teres-muscle",
+      "https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/",
+      "https://en.wikipedia.org/wiki/Pronator_teres_muscle",
+      "https://rad.uw.edu/muscle-atlas/pronator-teres",
+    ],
+  },
+  {
+    id: "supinator",
+    latijn: "Musculus supinator",
+    nederlands: "buitenwaartse draaier",
+    regio: "arm",
+    status: "concept",
+    diepte: 4,
+    aanzicht: "voor",
+    meshIds: ["Supinator"],
+    vorm: "breed en plat, om het spaakbeen gewikkeld",
+    gewrichten: 1,
+    oorsprong:
+      "Laterale epicondylus (buitenste elleboogknobbel) van het opperarmbeen, de banden aan de buitenkant van de elleboog (lig. collaterale radiale en lig. anulare) en de crista supinatoria van de ellepijp.",
+    aanhechting: "Buiten-, achter- en voorkant van het bovenste derde van het spaakbeen.",
+    uitleg:
+      "De supinator ligt diep in de onderarm en is als een band om de bovenkant van het spaakbeen gewikkeld. Als hij korter wordt, rolt hij het spaakbeen terug en draait de handpalm omhoog. Bij langzaam draaien zonder weerstand doet hij dat vrijwel alleen; bij snel of zwaar draaien met gebogen elleboog neemt de biceps het meeste werk over. Met een gestrekte elleboog kan de biceps nauwelijks draaien en is de supinator de belangrijkste.",
+    rollen: [
+      {
+        beweging: "onderarm-supinatie",
+        rol: "hoofdbeweger",
+        voorwaarde: "het sterkst met gestrekte elleboog of bij langzaam draaien zonder weerstand",
+      },
+    ],
+    oefeningen: [
+      "Supinatie met een hamer of een aan één kant verzwaarde dumbbell",
+      "Supinatie aan de kabel",
+      "Schroevendraaier-beweging met een stok of elastiek",
+    ],
+    bronnen: [
+      "https://www.kenhub.com/en/library/anatomy/supinator-muscle",
+      "https://teachmeanatomy.info/upper-limb/muscles/posterior-forearm/",
+      "https://en.wikipedia.org/wiki/Supinator_muscle",
+      "https://rad.uw.edu/muscle-atlas/supinator",
     ],
   },
 ];

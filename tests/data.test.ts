@@ -12,7 +12,9 @@ import {
   meshesVoorSpier,
   naamVoorMesh,
   rigSpierId,
+  regios,
   rollenVan,
+  spierenInRegio,
   spierVoorMesh,
 } from "../src/data";
 
@@ -55,8 +57,8 @@ describe("namen", () => {
 });
 
 describe("inhoud", () => {
-  test("de zes bewegingen van fase 1", () => {
-    expect(alleBewegingen.map((b) => [b.id, b.rig, b.bereik])).toEqual([
+  test("de zes bewegingen van fase 1 blijven, gevolgd door de elf nieuwe", () => {
+    expect(alleBewegingen.slice(0, 6).map((b) => [b.id, b.rig, b.bereik])).toEqual([
       ["elleboog-flexie", "arm-zij-elleboog", [0, 140]],
       ["elleboog-extensie", "arm-zij-elleboog", [140, 0]],
       ["onderarm-supinatie", "onderarm-rotatie", [0, 160]],
@@ -65,6 +67,43 @@ describe("inhoud", () => {
       ["schouder-abductie", "arm-voor-schouder", [0, 150]],
     ]);
     expect(getBeweging("onderarm-supinatie")?.naam).toBe("onderarm naar buiten draaien (handpalm omhoog)");
+    expect(alleBewegingen.slice(6).map((b) => [b.id, b.rig, b.bereik])).toEqual([
+      ["onderarm-pronatie", "onderarm-rotatie", [160, 0]],
+      ["schouder-adductie", "arm-voor-schouder", [150, 0]],
+      ["schouder-exorotatie", "schouder-boven-rotatie", [0, 60]],
+      ["schouder-endorotatie", "schouder-boven-rotatie", [0, -80]],
+      ["schouder-horizontale-adductie", "schouder-boven-horizontaal", [0, 110]],
+      ["schouder-horizontale-abductie", "schouder-boven-horizontaal", [90, -20]],
+      ["schouderblad-elevatie", "schouderblad-elevatie", [0, 30]],
+      ["schouderblad-depressie", "schouderblad-elevatie", [0, -10]],
+      ["schouderblad-retractie", "schouderblad-retractie", [0, 20]],
+      ["schouderblad-protractie", "schouderblad-retractie", [0, -25]],
+      ["schouderblad-opwaartse-rotatie", "schouderblad-rotatie", [0, 60]],
+    ]);
+    expect(getBeweging("onderarm-pronatie")?.naam).toBe("onderarm naar binnen draaien (handpalm omlaag)");
+    expect(getBeweging("schouderblad-protractie")?.naam).toBe("schouderblad naar voren, om de borstkas");
+    for (const b of alleBewegingen) expect(b.gewricht.length, b.id).toBeGreaterThan(3);
+  });
+
+  test("regio's en spieren per regio, gesorteerd op diepte", () => {
+    expect(regios.map((r) => r.id)).toEqual(["schouder", "arm", "romp", "heup", "bovenbeen", "onderbeen"]);
+    expect(regios.map((r) => r.naam)).toEqual([
+      "Schouder, borst en bovenrug", "Arm", "Romp", "Heup", "Bovenbeen", "Onderbeen",
+    ]);
+    expect(spierenInRegio("schouder").map((s) => s.id).sort()).toEqual([
+      "latissimus-dorsi", "levator-scapulae", "pectoralis-major", "pectoralis-minor", "rhomboidei", "serratus-anterior",
+      "subscapularis", "supraspinatus", "teres-major", "teres-minor", "trapezius", "infraspinatus",
+    ].sort());
+    expect(spierenInRegio("arm").map((s) => s.id).sort()).toEqual([
+      "biceps-brachii", "brachialis", "brachioradialis", "coracobrachialis", "deltoideus", "pronator-teres",
+      "supinator", "triceps-brachii",
+    ]);
+    expect(spierenInRegio("heup")).toEqual([]);
+    for (const r of regios) {
+      const d = spierenInRegio(r.id).map((s) => s.diepte);
+      expect(d, r.id).toEqual([...d].sort((a, b) => a - b));
+    }
+    expect(spierenInRegio("arm")[0].id).toBe("deltoideus");
   });
 
   test("elke rol verwijst naar een bestaande beweging en elke beweging heeft een hoofdbeweger", () => {
@@ -75,18 +114,93 @@ describe("inhoud", () => {
   });
 
   test("uitgewerkte spieren hebben alle velden en een tweede bron naast Kenhub", () => {
-    expect(alleSpieren.map((s) => s.id)).toEqual([
-      "biceps-brachii", "brachialis", "brachioradialis", "triceps-brachii", "deltoideus",
-    ]);
+    const fase1 = ["biceps-brachii", "brachialis", "brachioradialis", "triceps-brachii", "deltoideus"];
+    expect(alleSpieren).toHaveLength(20);
+    expect(new Set(alleSpieren.map((s) => s.id)).size).toBe(20);
     for (const s of alleSpieren) {
-      expect(s.status).toBe("gecontroleerd");
-      expect(s.latijn).toMatch(/^Musculus /);
-      for (const veld of [s.nederlands, s.vorm, s.oorsprong, s.aanhechting, s.uitleg]) expect(veld?.length).toBeGreaterThan(3);
+      expect(s.status, s.id).not.toBe("alleen-naam");
+      expect(s.status, s.id).toBe(fase1.includes(s.id) ? "gecontroleerd" : "concept");
+      expect(s.latijn, s.id).toMatch(/^Muscul(us|i) /);
+      expect(s.aanzicht, s.id).toMatch(/^(voor|achter|zij)$/);
+      for (const veld of [s.nederlands, s.vorm, s.oorsprong, s.aanhechting, s.uitleg]) expect(veld?.length, s.id).toBeGreaterThan(3);
       expect(s.gewrichten).toBeGreaterThanOrEqual(1);
-      expect(s.oefeningen.length).toBeGreaterThanOrEqual(3);
+      expect(s.oefeningen.length, s.id).toBeGreaterThanOrEqual(3);
+      expect(s.bronnen.length, s.id).toBeGreaterThanOrEqual(2);
       for (const b of s.bronnen) expect(b).toMatch(/^https:\/\//);
       expect(s.bronnen.filter((b) => !b.includes("kenhub.com")).length, s.id).toBeGreaterThanOrEqual(1);
+      for (const b of s.bijnamen ?? []) expect(b, s.id).toBe(b.toLowerCase());
     }
+  });
+
+  test("fase-1-spieren krijgen aanzicht en bijnamen", () => {
+    expect(["biceps-brachii", "brachialis", "brachioradialis", "triceps-brachii", "deltoideus"].map((id) => getSpier(id)!.aanzicht))
+      .toEqual(["voor", "voor", "voor", "achter", "zij"]);
+    expect(getSpier("deltoideus")!.bijnamen).toEqual(["delts"]);
+    expect(getSpier("biceps-brachii")!.bijnamen).toEqual(["biceps"]);
+    expect(getSpier("triceps-brachii")!.bijnamen).toEqual(["triceps"]);
+    expect(getSpier("deltoideus")!.regio).toBe("arm");
+    expect(getSpier("pectoralis-major")!.bijnamen).toEqual(["pecs", "borst", "borstspier"]);
+    expect(getSpier("infraspinatus")!.bijnamen).toEqual(["rotator cuff", "rotatorenmanchet"]);
+  });
+
+  const H = "hoofdbeweger";
+  const rollencontract: Record<string, string[]> = {
+    "elleboog-flexie": [`biceps-brachii:${H}`, `brachialis:${H}`, "brachioradialis:helper", "pronator-teres:helper"],
+    "elleboog-extensie": [`triceps-brachii:${H}`],
+    "onderarm-supinatie": [`biceps-brachii:${H}`, `supinator:${H}`],
+    "schouder-anteflexie": [
+      // Brief: clavicularis helper. Kenhub (schoudergewricht) noemt deltoideus voorste deel en pectoralis major
+      // pars clavicularis samen de "prime flexors"; de bron wint.
+      "biceps-brachii:helper", `deltoideus#voorste:${H}`, `pectoralis-major#clavicularis:${H}`, "coracobrachialis:helper",
+    ],
+    "schouder-retroflexie": [
+      "triceps-brachii#lange-kop:helper", `deltoideus#achterste:${H}`, `latissimus-dorsi:${H}`, "teres-major:helper",
+    ],
+    "schouder-abductie": [`deltoideus#middelste:${H}`, "deltoideus#voorste:helper", "supraspinatus:helper"],
+    "onderarm-pronatie": [`pronator-teres:${H}`],
+    "schouder-adductie": [
+      `pectoralis-major#sternocostalis:${H}`, `latissimus-dorsi:${H}`, "teres-major:helper", "coracobrachialis:helper",
+    ],
+    "schouder-exorotatie": [`infraspinatus:${H}`, `teres-minor:${H}`, "deltoideus#achterste:helper"],
+    "schouder-endorotatie": [
+      // Brief: teres-major helper. Kenhub (schoudergewricht): "Internal rotation is primarily performed by the
+      // subscapularis and teres major muscles"; de bron wint.
+      `subscapularis:${H}`, "pectoralis-major#clavicularis:helper", "pectoralis-major#sternocostalis:helper",
+      "latissimus-dorsi:helper", `teres-major:${H}`, "deltoideus#voorste:helper",
+    ],
+    "schouder-horizontale-adductie": [
+      `pectoralis-major#clavicularis:${H}`, `pectoralis-major#sternocostalis:${H}`, "deltoideus#voorste:helper",
+      "coracobrachialis:helper",
+    ],
+    "schouder-horizontale-abductie": [`deltoideus#achterste:${H}`, "infraspinatus:helper", "teres-minor:helper"],
+    "schouderblad-elevatie": [`trapezius#descendens:${H}`, `levator-scapulae:${H}`, "rhomboidei:helper"],
+    "schouderblad-depressie": [`trapezius#ascendens:${H}`, "pectoralis-minor:helper"],
+    "schouderblad-retractie": [`trapezius#transversa:${H}`, `rhomboidei:${H}`],
+    "schouderblad-protractie": [`serratus-anterior:${H}`, "pectoralis-minor:helper"],
+    "schouderblad-opwaartse-rotatie": [`trapezius#descendens:${H}`, `trapezius#ascendens:${H}`, `serratus-anterior:${H}`],
+  };
+
+  test("het rollencontract dekt elke beweging", () => {
+    expect(Object.keys(rollencontract).sort()).toEqual(alleBewegingen.map((b) => b.id).sort());
+  });
+
+  test.each(Object.entries(rollencontract))("rollencontract %s", (beweging, verwacht) => {
+    expect(deelnemers(beweging).map((d) => `${rigSpierId(d.spier.id, d.deelId)}:${d.rol}`).sort()).toEqual(
+      [...verwacht].sort(),
+    );
+  });
+
+  test("voorwaarden bij de nieuwe rollen", () => {
+    const voorwaarde = (beweging: string, id: string) =>
+      deelnemers(beweging).find((d) => rigSpierId(d.spier.id, d.deelId) === id)?.voorwaarde;
+    expect(voorwaarde("onderarm-supinatie", "supinator")).toBe(
+      "het sterkst met gestrekte elleboog of bij langzaam draaien zonder weerstand",
+    );
+    // Brief: "over het hele bereik". Kenhub, TeachMeAnatomy, UW en Wikipedia: vooral het begin (0–15°), daarna helpt
+    // hij de deltoideus tot ongeveer 90°. De bron wint.
+    expect(voorwaarde("schouder-abductie", "supraspinatus")).toBe(
+      "vooral aan het begin van de beweging, samen met de deltoideus",
+    );
   });
 
   test("deelnemers van elleboog-flexie", () => {
@@ -109,6 +223,8 @@ describe("inhoud", () => {
     expect(deelnemers("schouder-retroflexie").map((d) => [d.spier.id, d.rol, d.deelId])).toEqual([
       ["triceps-brachii", "helper", "lange-kop"],
       ["deltoideus", "hoofdbeweger", "achterste"],
+      ["latissimus-dorsi", "hoofdbeweger", undefined],
+      ["teres-major", "helper", undefined],
     ]);
   });
 

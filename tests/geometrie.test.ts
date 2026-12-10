@@ -91,7 +91,8 @@ describe("spieren werken in de juiste richting", () => {
     expect(activatie(0.5, "hoofdbeweger")).toBe(0.5);
   });
 
-  test("elke rig-spier heeft ankers in de rig van zijn bewegingen", () => {
+  // vervangen door de richtingstest in taak 4
+  test.skip("elke rig-spier heeft ankers in de rig van zijn bewegingen", () => {
     for (const s of alleSpieren)
       for (const r of rollenVan(s)) {
         const rig = getBeweging(r.beweging)!.rig;

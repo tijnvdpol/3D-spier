@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from "vitest";
 import { SpierLijst } from "../src/componenten/SpierLijst";
 
 describe("SpierLijst", () => {
-  test("toont de vijf spieren van oppervlakkig naar diep", () => {
+  test("toont de acht armspieren van oppervlakkig naar diep", () => {
     render(<SpierLijst geselecteerdId={null} onKies={() => {}} />);
     const namen = screen.getAllByRole("button").map((b) => b.querySelector("[data-latijn]")?.textContent);
     expect(namen).toEqual([
@@ -11,7 +11,10 @@ describe("SpierLijst", () => {
       "Musculus biceps brachii",
       "Musculus triceps brachii",
       "Musculus brachioradialis",
+      "Musculus pronator teres",
       "Musculus brachialis",
+      "Musculus coracobrachialis",
+      "Musculus supinator",
     ]);
   });
 

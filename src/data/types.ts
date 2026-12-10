@@ -2,9 +2,21 @@ export type SpierStatus = "alleen-naam" | "concept" | "gecontroleerd";
 
 export type MeshSysteem = "spier" | "bot" | "overig";
 
-export type RigId = "arm-zij-elleboog" | "arm-zij-schouder" | "arm-voor-schouder" | "onderarm-rotatie";
+export type RigId =
+  | "arm-zij-elleboog"
+  | "arm-zij-schouder"
+  | "arm-voor-schouder"
+  | "onderarm-rotatie"
+  | "schouder-boven-rotatie"
+  | "schouder-boven-horizontaal"
+  | "schouderblad-elevatie"
+  | "schouderblad-retractie"
+  | "schouderblad-rotatie";
 
-export type Regio = "arm";
+export type Regio = "arm" | "schouder" | "romp" | "heup" | "bovenbeen" | "onderbeen";
+
+/** De kant waar de camera vandaan kijkt als de spier gekozen wordt. */
+export type Aanzicht = "voor" | "achter" | "zij";
 
 export type Beweging = {
   id: string;
@@ -49,6 +61,10 @@ export type Spier = {
   bronnen: string[];
   /** Volgorde in de spierlijst: lager = oppervlakkiger. */
   diepte: number;
+  /** Verplicht voor uitgewerkte spieren. */
+  aanzicht?: Aanzicht;
+  /** Sportschoolnamen, in kleine letters (voor het zoeken). */
+  bijnamen?: string[];
 };
 
 export type Selectie = { soort: "spier"; spierId: string } | { soort: "onbekend"; zaNaam: string } | null;
