@@ -2,14 +2,27 @@
  * Latijnse (Terminologia Anatomica) namen voor alle spier-meshes in lichaam.glb.
  * Sleutel: Z-Anatomy-basisnaam (zonder .l/.r/.g/.NNN), waarde: TA-naam.
  *
- * Bronnen: Terminologia Anatomica (TA98/TA2) zoals weergegeven op Wikipedia
- * (en.wikipedia.org, lijsten "List of muscles of the human body" en de pagina's per spier)
- * en Kenhub (kenhub.com). Keuzes bij afwijkende Z-Anatomy-namen:
- * - "Superficial/Deep head of pronator teres" volgen TA: caput humerale / caput ulnare.
- * - "Levator nasolabialis" heeft in TA de vorm "Musculus levator labii superioris alaeque nasi".
- * - Voor de intertransversarii lumborum zijn de TA-delen "pars dorsalis/ventralis" als meervoud gebruikt.
- * - Occipitalis en frontalis zijn de venters van de musculus occipitofrontalis.
- * - Regio-aanduidingen colli/cervicis volgen TA: "cervicis".
+ * Herkomst en controle (eerlijk overzicht):
+ * - Het merendeel is uit kennis van TA98/TA2 geschreven, zonder opzoeking per naam.
+ * - Gecontroleerd met en.wikipedia.org (pagina's: List_of_muscles_of_the_human_body,
+ *   Levator_labii_superioris_alaeque_nasi_muscle, Intertransversarii, Levator_ani, Muscles_of_the_larynx,
+ *   Thyroarytenoid_muscle, Digastric_muscle, Occipitofrontalis_muscle, Pronator_teres_muscle, Pterygoid_muscles):
+ *   - "Levator nasolabialis": geen eigen TA-term. De Wikipedia-infobox noemt als Latijn "m. levator nasolabialis,
+ *     musculus levator labii superioris alaeque nasi" (TA98 A04.1.03.032) en de spierlijst zet beide als synoniem
+ *     (oorsprong processus frontalis maxillae, aanhechting neusvleugel en bovenlip). "Levator labii superioris"
+ *     is een aparte sleutel. Dus: "Musculus levator labii superioris alaeque nasi".
+ *   - Puboanalis en pubococcygeus staan als delen van de levator ani in de spierlijst/Levator_ani.
+ *   - Thyroarytenoideus: Wikipedia bevestigt "musculus thyroarytenoideus" en de thyroepiglottische portie.
+ *   - Occipitofrontalis heeft een venter frontalis en een venter occipitalis; de digastricus een venter anterior
+ *     en posterior; de pronator teres een caput humerale en ulnare.
+ * - NIET te verifieren gevonden (blijft onzeker):
+ *   - Intertransversarii laterales lumborum "Partes dorsales/ventrales" (meervoud): Wikipedia kent alleen
+ *     laterales/mediales (TA98 A04.3.02.401), geen dorsale/ventrale delen. Gekozen vorm volgt de Z-Anatomy-indeling.
+ *   - "Pars externa musculi thyroarytenoidei" voor Z-Anatomy's "External part of thyro-arytenoid muscle".
+ *   - "Caput ulnare" en "Caput humerale" voor Z-Anatomy's deep resp. superficial head van de pronator teres.
+ *   - Oogspieren met toevoeging "bulbi" (TA gebruikt in sommige lijsten alleen "Musculus rectus superior").
+ *   - Kenhub-pagina's waren niet bereikbaar (404); Kenhub is dus niet als bron gebruikt.
+ * - Colli volgt TA als "cervicis".
  */
 export const latijnseNamen: Record<string, string> = {
   "(Abdominal part of pectoralis major muscle)": "Pars abdominalis musculi pectoralis majoris",
