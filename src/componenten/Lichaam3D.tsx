@@ -89,7 +89,7 @@ export function Lichaam3D({ geselecteerd, onKlik }: Props) {
   return (
     <div className="relative h-full w-full">
       <Canvas
-        camera={{ position: [-0.95, 1.45, 1.05], fov: 35, near: 0.01, far: 20 }}
+        camera={{ position: [-1.1, 1.5, 1.3], fov: 35, near: 0.01, far: 20 }}
         dpr={[1, 2]}
         className="h-full w-full touch-none"
       >
@@ -102,7 +102,7 @@ export function Lichaam3D({ geselecteerd, onKlik }: Props) {
           <Model geselecteerd={geselecteerd} onKlik={onKlik} />
           <Geladen onGeladen={klaar} />
         </Suspense>
-        <OrbitControls target={[-0.2, 1.2, 0]} enableDamping minDistance={0.3} maxDistance={4} />
+        <OrbitControls target={[-0.17, 1.2, 0]} enableDamping minDistance={0.3} maxDistance={4} />
       </Canvas>
       {!geladen && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
