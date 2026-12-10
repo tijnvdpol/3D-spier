@@ -65,7 +65,7 @@ docs/inhoud/2026-12-xx-inhoudscontrole-schouder.md   # NIEUW (taak 8)
 
 ---
 
-### Taak 1: Pezen en banden als systeem "overig"
+### Task 1: Pezen en banden als systeem "overig"
 
 **Bestanden:**
 - Wijzig: `scripts/convert-model.mjs`, `src/componenten/treffer.ts`, `src/componenten/kleuren.ts`, `src/data/types.ts`
@@ -89,7 +89,7 @@ docs/inhoud/2026-12-xx-inhoudscontrole-schouder.md   # NIEUW (taak 8)
 
 ---
 
-### Taak 2: Latijnse namen voor alle spieren
+### Task 2: Latijnse namen voor alle spieren
 
 **Bestanden:**
 - Maak: `src/data/namen.ts`
@@ -111,7 +111,7 @@ docs/inhoud/2026-12-xx-inhoudscontrole-schouder.md   # NIEUW (taak 8)
 
 ---
 
-### Taak 3: Data en inhoud: 11 bewegingen en 15 spieren
+### Task 3: Data en inhoud: 11 bewegingen en 15 spieren
 
 **Bestanden:**
 - Maak: `src/data/spieren/schouder.ts`
@@ -205,7 +205,7 @@ Per nieuwe spier vult de bouwer in het Nederlands in: `vorm`, `gewrichten`, `oor
 
 ---
 
-### Taak 4: Geometrie en ankers voor alle rigs (puur, zonder SVG)
+### Task 4: Geometrie en ankers voor alle rigs (puur, zonder SVG)
 
 **Bestanden:**
 - Maak: `src/rigs/lengte.ts`
@@ -277,7 +277,7 @@ test.each(gevallen)("%s: %s wordt korter", (bewegingId, id) => {
 
 ---
 
-### Taak 5: De nieuwe rigs tekenen en in de speler zetten
+### Task 5: De nieuwe rigs tekenen en in de speler zetten
 
 **Bestanden:**
 - Maak: `src/rigs/SchouderBovenRig.tsx`, `src/rigs/SchouderbladRig.tsx`, `src/rigs/RigVoor.tsx`
@@ -301,7 +301,7 @@ test.each(gevallen)("%s: %s wordt korter", (bewegingId, id) => {
 
 ---
 
-### Taak 6: Spierlijst per regio en zoeken
+### Task 6: Spierlijst per regio en zoeken
 
 **Bestanden:**
 - Maak: `src/data/zoeken.ts`, `src/componenten/SpierZoeker.tsx`
@@ -337,7 +337,7 @@ test.each(gevallen)("%s: %s wordt korter", (bewegingId, id) => {
 
 ---
 
-### Taak 7: Doorzichtig maken en camera naar de spier
+### Task 7: Doorzichtig maken en camera naar de spier
 
 **Bestanden:**
 - Maak: `src/componenten/camera.ts`
@@ -385,7 +385,7 @@ test.each(gevallen)("%s: %s wordt korter", (bewegingId, id) => {
 
 ---
 
-### Taak 8: Beamer, offline, inhoudscontrole, demo en publicatie
+### Task 8: Beamer, offline, inhoudscontrole, demo en publicatie
 
 **Bestanden:**
 - Maak: `docs/inhoud/2026-12-xx-inhoudscontrole-schouder.md` (vul de datum in)
