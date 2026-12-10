@@ -27,6 +27,17 @@ const BRONNEN = [
 // Fascia's, slijmbeurzen, peesscheden e.d. liggen óver de spieren en zouden klikken onderscheppen.
 // Tussenspierschotten (septum) liggen tussen de armspieren aan de oppervlakte: ook weg.
 const WEG = /fascia|bursa|sheath|aponeurosis|retinaculum|septum/i;
+// Pezen en banden uit de spieren-FBX: systeem "overig" (botkleurig, klik gaat erdoorheen).
+const OVERIG = new RegExp(
+  "^(" +
+    [
+      "Linea alba", "Iliotibial tract", "Inguinal ligament", "Calcaneal tendon", "Tendon of extensor digitorum longus",
+      "Superior tarsus", "Inferior tarsus", "Common tendinous ring", "Trochlea of superior oblique muscle",
+      "Intermediate tendon of digastric muscle", "Iliopectineal arch", "Tendinous arch of levator ani",
+      "Superficial transverse metacarpal ligament", "Superficial transverse metatarsal ligament",
+    ].join("|") +
+    ")(\\.(l|r))?$",
+);
 // Alleen echte onderdelen houden: achtervoegsel .l / .r of geen achtervoegsel.
 // Het skelet bevat daarnaast annotatielagen die over de botten heen liggen:
 // .j/.i/.t (labelankers), .o*/.e* (spieraanhechtingsvlakken). Die gaan eruit.
@@ -44,6 +55,7 @@ async function laad({ fbx, systeem }, tmp) {
 
   const root = doc.getRoot();
   const materiaal = doc.createMaterial(systeem).setBaseColorFactor(systeem === "spier" ? [0.71, 0.32, 0.29, 1] : [0.91, 0.89, 0.83, 1]);
+  const botMateriaal = systeem === "spier" ? doc.createMaterial("overig").setBaseColorFactor([0.91, 0.89, 0.83, 1]) : materiaal;
   let weg = 0;
   for (const node of root.listNodes()) {
     const naam = node.getName();
@@ -53,8 +65,9 @@ async function laad({ fbx, systeem }, tmp) {
       weg++;
       continue;
     }
-    node.setExtras({ zaNaam: naam, systeem });
-    for (const prim of mesh.listPrimitives()) prim.setMaterial(materiaal);
+    const nodeSysteem = systeem === "spier" && OVERIG.test(naam) ? "overig" : systeem;
+    node.setExtras({ zaNaam: naam, systeem: nodeSysteem });
+    for (const prim of mesh.listPrimitives()) prim.setMaterial(nodeSysteem === "spier" ? materiaal : botMateriaal);
   }
   console.log(`${systeem}: ${root.listNodes().length} onderdelen over, ${weg} nodes verwijderd`);
   return doc;

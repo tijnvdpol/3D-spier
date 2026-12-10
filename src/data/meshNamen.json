@@ -181,11 +181,11 @@
  },
  {
   "naam": "Calcaneal tendon.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Calcaneal tendon.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Calcaneus.l",
@@ -241,11 +241,11 @@
  },
  {
   "naam": "Common tendinous ring.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Common tendinous ring.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Coracobrachialis muscle.l",
@@ -1005,19 +1005,19 @@
  },
  {
   "naam": "Iliopectineal arch.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Iliopectineal arch.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Iliotibial tract.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Iliotibial tract.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Incus.l",
@@ -1077,11 +1077,11 @@
  },
  {
   "naam": "Inferior tarsus.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Inferior tarsus.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Infraspinatus muscle.l",
@@ -1093,11 +1093,11 @@
  },
  {
   "naam": "Inguinal ligament.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Inguinal ligament.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Innermost intercostal muscles.l",
@@ -1117,11 +1117,11 @@
  },
  {
   "naam": "Intermediate tendon of digastric muscle.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Intermediate tendon of digastric muscle.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Internal abdominal oblique muscle.l",
@@ -1293,7 +1293,7 @@
  },
  {
   "naam": "Linea alba",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Long head of biceps brachii.l",
@@ -2521,19 +2521,19 @@
  },
  {
   "naam": "Superficial transverse metacarpal ligament.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Superficial transverse metacarpal ligament.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Superficial transverse metatarsal ligament.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Superficial transverse metatarsal ligament.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Superior gemellus muscle.l",
@@ -2577,11 +2577,11 @@
  },
  {
   "naam": "Superior tarsus.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Superior tarsus.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Supinator.l",
@@ -2633,19 +2633,19 @@
  },
  {
   "naam": "Tendinous arch of levator ani.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Tendinous arch of levator ani.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Tendon of extensor digitorum longus.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Tendon of extensor digitorum longus.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Tenth rib.l",
@@ -2809,11 +2809,11 @@
  },
  {
   "naam": "Trochlea of superior oblique muscle.l",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Trochlea of superior oblique muscle.r",
-  "systeem": "spier"
+  "systeem": "overig"
  },
  {
   "naam": "Twelfth rib.l",

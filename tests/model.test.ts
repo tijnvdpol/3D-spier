@@ -3,6 +3,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { NodeIO } from "@gltf-transform/core";
 import { EXTMeshoptCompression, KHRMeshQuantization } from "@gltf-transform/extensions";
 import { MeshoptDecoder } from "meshoptimizer";
+import { basisNaam } from "../src/data";
 import { describe, expect, test } from "vitest";
 
 const GLB = "public/models/lichaam.glb";
@@ -51,11 +52,22 @@ describe("modelpijplijn", () => {
     expect((await zaNamen()).filter((n) => /fascia|bursa|sheath|aponeurosis/i.test(n))).toEqual([]);
   });
 
+  test("pezen en banden hebben systeem overig", async () => {
+    const nodes = await leesNodes();
+    for (const naam of ["Iliotibial tract.l", "Iliotibial tract.r", "Linea alba", "Calcaneal tendon.r"])
+      expect(nodes.find((n) => n.naam === naam)?.systeem, naam).toBe("overig");
+  });
+
+  test("precies 231 unieke spieren", async () => {
+    const nodes = await leesNodes();
+    expect(new Set(nodes.filter((n) => n.systeem === "spier").map((n) => basisNaam(n.naam))).size).toBe(231);
+  });
+
   test("elke mesh heeft een systeem en meshNamen.json komt overeen met de GLB", async () => {
     const nodes = await leesNodes();
     for (const n of nodes) {
       expect(n.naam).not.toBe("");
-      expect(["spier", "bot"]).toContain(n.systeem);
+      expect(["spier", "bot", "overig"]).toContain(n.systeem);
     }
     const json = JSON.parse(readFileSync("src/data/meshNamen.json", "utf8")) as { naam: string; systeem: string }[];
     expect(new Set(json.map((m) => m.naam)).size).toBe(json.length);

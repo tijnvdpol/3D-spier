@@ -20,4 +20,9 @@ describe("kleurVoorMesh", () => {
     expect(kleurVoorMesh(biceps, leeg)).toEqual({ kleur: "#B5524A", dekking: 1 });
     expect(kleurVoorMesh(biceps, brachialis)).toEqual({ kleur: "#B5524A", dekking: 0.35 });
   });
+
+  test("pezen en banden zijn botkleurig en dekkend, ook bij een selectie", () => {
+    expect(kleurVoorMesh({ zaNaam: "Linea alba", systeem: "overig" }, leeg)).toEqual({ kleur: "#E8E2D4", dekking: 1 });
+    expect(kleurVoorMesh({ zaNaam: "Linea alba", systeem: "overig" }, brachialis)).toEqual({ kleur: "#E8E2D4", dekking: 1 });
+  });
 });

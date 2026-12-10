@@ -1,5 +1,7 @@
 export type SpierStatus = "alleen-naam" | "concept" | "gecontroleerd";
 
+export type MeshSysteem = "spier" | "bot" | "overig";
+
 export type RigId = "arm-zij-elleboog" | "arm-zij-schouder" | "arm-voor-schouder" | "onderarm-rotatie";
 
 export type Regio = "arm";

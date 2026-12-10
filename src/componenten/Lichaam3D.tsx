@@ -27,7 +27,7 @@ function Model({ geselecteerd, onKlik }: Props) {
       // Idempotent: StrictMode roept useMemo twee keer aan, en useGLTF deelt de scene tussen mounts.
       let mat = o.material as MeshStandardMaterial;
       if (!(mat instanceof MeshStandardMaterial && mat.userData.eigen)) {
-        mat = new MeshStandardMaterial({ roughness: info.systeem === "bot" ? 0.8 : 0.6, metalness: 0 });
+        mat = new MeshStandardMaterial({ roughness: info.systeem === "spier" ? 0.6 : 0.8, metalness: 0 });
         mat.userData.eigen = true;
         o.material = mat;
       }

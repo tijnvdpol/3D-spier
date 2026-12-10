@@ -2,7 +2,7 @@ import { Group, Mesh } from "three";
 import { describe, expect, test } from "vitest";
 import { spierUitTreffers } from "../src/componenten/treffer";
 
-const deel = (zaNaam: string, systeem: "spier" | "bot", meerdereprimitieven = false) => {
+const deel = (zaNaam: string, systeem: "spier" | "bot" | "overig", meerdereprimitieven = false) => {
   if (!meerdereprimitieven) {
     const m = new Mesh();
     m.userData = { zaNaam, systeem };
@@ -28,5 +28,25 @@ describe("spierUitTreffers", () => {
 
   test("klik op de lege achtergrond selecteert niets", () => {
     expect(spierUitTreffers([])).toBeUndefined();
+  });
+
+  test("pezen en banden worden overgeslagen: de spier erachter wordt gekozen", () => {
+    expect(
+      spierUitTreffers([{ object: deel("Iliotibial tract.r", "overig") }, { object: deel("Vastus lateralis muscle.r", "spier") }]),
+    ).toBe("Vastus lateralis muscle.r");
+  });
+
+  test("overig en dan bot geeft niets, ook niet de spier daarachter", () => {
+    expect(
+      spierUitTreffers([
+        { object: deel("Iliotibial tract.r", "overig") },
+        { object: deel("Femur.r", "bot") },
+        { object: deel("Vastus lateralis muscle.r", "spier") },
+      ]),
+    ).toBeUndefined();
+  });
+
+  test("alleen overig geeft niets", () => {
+    expect(spierUitTreffers([{ object: deel("Linea alba", "overig") }])).toBeUndefined();
   });
 });
