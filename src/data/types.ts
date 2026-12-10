@@ -1,0 +1,52 @@
+export type SpierStatus = "alleen-naam" | "concept" | "gecontroleerd";
+
+export type RigId = "arm-zij-elleboog" | "arm-zij-schouder" | "arm-voor-schouder" | "onderarm-rotatie";
+
+export type Regio = "arm";
+
+export type Beweging = {
+  id: string;
+  naam: string;
+  /** Het gewricht waarin de beweging plaatsvindt. */
+  gewricht: string;
+  rig: RigId;
+  /** [start, eind] in graden. De animatie loopt van start naar eind en terug. */
+  bereik: [number, number];
+};
+
+export type SpierRol = {
+  beweging: string;
+  rol: "hoofdbeweger" | "helper";
+  voorwaarde?: string;
+};
+
+export type SpierDeel = {
+  id: string;
+  naam: string;
+  /** Basisnamen (zonder .l/.r/.g/.NNN) van de Z-Anatomy-meshes. */
+  meshIds: string[];
+  rollen: SpierRol[];
+};
+
+export type Spier = {
+  id: string;
+  latijn: string;
+  nederlands: string;
+  regio: Regio;
+  status: SpierStatus;
+  /** Basisnamen (zonder .l/.r/.g/.NNN) van de Z-Anatomy-meshes. */
+  meshIds: string[];
+  vorm: string;
+  gewrichten: number;
+  oorsprong: string;
+  aanhechting: string;
+  uitleg: string;
+  rollen: SpierRol[];
+  delen?: SpierDeel[];
+  oefeningen: string[];
+  bronnen: string[];
+  /** Volgorde in de spierlijst: lager = oppervlakkiger. */
+  diepte: number;
+};
+
+export type Selectie = { soort: "spier"; spierId: string } | { soort: "onbekend"; zaNaam: string } | null;

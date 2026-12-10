@@ -1,0 +1,49 @@
+import { bewegingen } from "./bewegingen";
+import { armSpieren } from "./spieren/arm";
+import type { Beweging, Spier, SpierRol } from "./types";
+
+export type { Beweging, Selectie, Spier, SpierDeel, SpierRol, SpierStatus, RigId } from "./types";
+
+export const alleSpieren: Spier[] = [...armSpieren];
+export const alleBewegingen: Beweging[] = bewegingen;
+
+export const getSpier = (id: string) => alleSpieren.find((s) => s.id === id);
+export const getBeweging = (id: string) => alleBewegingen.find((b) => b.id === id);
+
+/** "Brachialis muscle.l" → "Brachialis muscle". Strip .l, .r, .g en .NNN aan het eind. */
+export const basisNaam = (zaNaam: string) => zaNaam.replace(/\.(l|r|g|\d{3})$/, "");
+
+export function spierVoorMesh(zaNaam: string): Spier | undefined {
+  const basis = basisNaam(zaNaam);
+  return alleSpieren.find((s) => meshesVoorSpier(s).includes(basis));
+}
+
+/** Het deel waar de mesh bij hoort, of undefined als de mesh bij de spier zelf hoort. */
+export function deelIdVoorMesh(zaNaam: string): string | undefined {
+  const basis = basisNaam(zaNaam);
+  for (const s of alleSpieren) for (const d of s.delen ?? []) if (d.meshIds.includes(basis)) return d.id;
+  return undefined;
+}
+
+export const meshesVoorSpier = (spier: Spier): string[] => [
+  ...spier.meshIds,
+  ...(spier.delen ?? []).flatMap((d) => d.meshIds),
+];
+
+export type RolMetDeel = SpierRol & { deelId?: string; deelNaam?: string };
+
+export const rollenVan = (spier: Spier): RolMetDeel[] => [
+  ...spier.rollen.map((r) => ({ ...r })),
+  ...(spier.delen ?? []).flatMap((d) => d.rollen.map((r) => ({ ...r, deelId: d.id, deelNaam: d.naam }))),
+];
+
+export type Deelnemer = { spier: Spier; rol: SpierRol["rol"]; deelId?: string; voorwaarde?: string };
+
+export const deelnemers = (bewegingId: string): Deelnemer[] =>
+  alleSpieren.flatMap((spier) =>
+    rollenVan(spier)
+      .filter((r) => r.beweging === bewegingId)
+      .map((r) => ({ spier, rol: r.rol, deelId: r.deelId, voorwaarde: r.voorwaarde })),
+  );
+
+export const rigSpierId = (spierId: string, deelId?: string) => (deelId ? `${spierId}#${deelId}` : spierId);
