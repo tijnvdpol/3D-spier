@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { Foutgrens } from "./componenten/Foutgrens";
 import { Lichaam3D } from "./componenten/Lichaam3D";
 import { SpierLijst } from "./componenten/SpierLijst";
 import { SpierPaneel } from "./componenten/SpierPaneel";
@@ -43,7 +44,15 @@ export default function App() {
   return (
     <div className="grid h-screen grid-cols-[minmax(0,1fr)_minmax(380px,40%)] overflow-hidden bg-[#F7F4EE] text-stone-900">
       <main className="relative min-h-0">
-        <Lichaam3D geselecteerd={geselecteerd} onKlik={opKlik} />
+        <Foutgrens
+          terugval={
+            <div className="flex h-full items-center justify-center p-8 text-center text-stone-600">
+              <p>3D-model kon niet laden — kies een spier in de lijst.</p>
+            </div>
+          }
+        >
+          <Lichaam3D geselecteerd={geselecteerd} onKlik={opKlik} />
+        </Foutgrens>
         <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
           <h1 className="mb-2 text-lg font-semibold text-stone-800">
             Spierfunctie <span className="font-normal text-stone-500">· de arm</span>

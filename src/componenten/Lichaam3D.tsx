@@ -1,21 +1,11 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
-import { Mesh, MeshStandardMaterial, type Object3D } from "three";
+import { Mesh, MeshStandardMaterial } from "three";
 import { kleurVoorMesh } from "./kleuren";
+import { infoVan, spierUitTreffers, type MeshInfo as Info } from "./treffer";
 
 const MODEL = "/models/lichaam.glb";
-
-type Info = { zaNaam: string; systeem: "spier" | "bot" };
-
-/** De GLTFLoader zet extras in userData van de node; bij meerdere primitieven is dat de ouder-groep. */
-function infoVan(obj: Object3D | null): Info | undefined {
-  for (let o = obj; o; o = o.parent) {
-    const { zaNaam, systeem } = o.userData as Partial<Info>;
-    if (zaNaam && (systeem === "spier" || systeem === "bot")) return { zaNaam, systeem };
-  }
-  return undefined;
-}
 
 type Props = { geselecteerd: Set<string>; onKlik: (zaNaam: string) => void };
 
@@ -71,13 +61,8 @@ function Model({ geselecteerd, onKlik }: Props) {
     if (!start) return;
     const verschuiving = Math.hypot(e.nativeEvent.clientX - start.x, e.nativeEvent.clientY - start.y);
     if (verschuiving >= 5) return; // draaien, geen klik
-    for (const hit of e.intersections) {
-      const info = infoVan(hit.object);
-      if (info?.systeem === "spier") {
-        onKlik(info.zaNaam);
-        return;
-      }
-    }
+    const zaNaam = spierUitTreffers(e.intersections);
+    if (zaNaam) onKlik(zaNaam);
   };
 
   return <primitive object={scene} onPointerDown={opNeer} onPointerUp={opOp} />;
