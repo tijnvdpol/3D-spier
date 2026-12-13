@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
-  activatie, ankerPositie, armVoor, armZij, onderarmRotatie, roteer, schouderBoven, schouderbladPose, spierLengte, spierPad, type ArmPose,
+  activatie, ankerPositie, ankerPositie3D, armVoor, armZij, onderarmRotatie, roteer, schouderBoven, schouderbladPose, spierLengte, spierPad,
+  type Anker, type ArmPose, type SpierAnkers,
 } from "../src/rigs/geometrie";
 import { ankersVoor, ankersZij } from "../src/rigs/ankers";
 import { spierLengteInRig } from "../src/rigs/lengte";
@@ -120,16 +121,30 @@ describe("rigs van fase 2a", () => {
   });
   // De algemene richtingstest: elke deelnemer wordt korter bij zijn eigen beweging.
   const gevallen = alleBewegingen.flatMap((b) => deelnemers(b.id).map((d) => [b.id, rigSpierId(d.spier.id, d.deelId)] as const));
-  const wordtKorter = (bewegingId: string, id: string) => {
+  test.each(gevallen)("%s: %s wordt korter", (bewegingId, id) => {
     const b = getBeweging(bewegingId)!;
     const l0 = spierLengteInRig(b.rig, id, b.bereik[0]), l1 = spierLengteInRig(b.rig, id, b.bereik[1]);
     expect(l0, `ankers voor ${id} in ${b.rig}`).toBeDefined();
     expect(l1!).toBeLessThan(l0! - 1); // minstens 1 px: zichtbaar in de rig
-  };
-  // Bekende uitzondering (taak 4): de pectoralis minor trekt het schouderblad naar voren, om de borstkas heen. Die beweging
-  // gaat de diepte in. In het achteraanzicht schuift de ravenbek bij protractie alleen naar lateraal, weg van de ribben 3–5,
-  // die mediaal ervan liggen. Geen anatomisch juist anker maakt hem daar korter. test.fails: wordt rood zodra het wel lukt.
-  const uitzondering = (bewegingId: string, id: string) => bewegingId === "schouderblad-protractie" && id === "pectoralis-minor";
-  test.each(gevallen.filter(([b, id]) => !uitzondering(b, id)))("%s: %s wordt korter", wordtKorter);
-  test.fails.each(gevallen.filter(([b, id]) => uitzondering(b, id)))("%s: %s wordt korter (bekende uitzondering)", wordtKorter);
+  });
+  test("schouderbladPose: bij opwaartse rotatie gaat het acromion omhoog, niet naar mediaal", () => {
+    const rust = schouderbladPose({}), rot = schouderbladPose({ rotatie: 60 });
+    expect(rot.acromion.y).toBeLessThan(rust.acromion.y);
+    expect(rot.acromion.x).toBeGreaterThanOrEqual(rust.acromion.x - 10);
+    expect(rot.angulusInferior.x - rust.angulusInferior.x).toBeLessThan(60); // ≈ 10 cm: tot de zijkant van de borstkas
+  });
+  test("schouderbladPose: bij protractie glijdt het schouderblad om de borstkas naar voren", () => {
+    const ravenbek: Anker = { segment: "schouderblad", t: 0.08, zij: 44, diepte: 55 };
+    const rust = ankerPositie3D(schouderbladPose({}), ravenbek), pro = ankerPositie3D(schouderbladPose({ retractie: -25 }), ravenbek);
+    expect(pro.z).toBeGreaterThan(rust.z + 20);
+    expect(pro.x - rust.x).toBeLessThan(90 * Math.sin((25 * Math.PI) / 180)); // minder lateraal dan de binnenrand
+    expect(ankerPositie3D(schouderbladPose({ retractie: 20 }), ravenbek).z).toBeLessThan(rust.z);
+  });
+  test("spierLengte telt de diepte mee; zonder diepte blijft alles in het vlak", () => {
+    const p = armZij(0, 0);
+    const vlak: SpierAnkers = { oorsprong: { segment: "romp", t: 0, zij: 0 }, aanhechting: { segment: "romp", t: 0.2, zij: 0 } };
+    expect(spierLengte(p, vlak)).toBeCloseTo(30);
+    expect(spierLengte(p, { ...vlak, aanhechting: { ...vlak.aanhechting, diepte: 40 } })).toBeCloseTo(50);
+    expect(ankerPositie(p, { segment: "romp", t: 0.2, zij: 0, diepte: 40 })).toEqual(ankerPositie(p, vlak.aanhechting));
+  });
 });

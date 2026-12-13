@@ -151,24 +151,41 @@ export const ankersBovenHorizontaal: Record<string, SpierAnkers> = {
 //   zij > 0 is lateraal.
 // Schouderblad: t loopt langs de binnenrand van de angulus superior (0) naar de angulus inferior (1, 90 px); zij > 0 is lateraal.
 //   Ter oriëntatie in rust: acromion ≈ (t -0.04, zij 70), wortel van de spina ≈ (t 0.2, zij 3).
-// De pectoralis minor en de serratus anterior liggen aan de voorkant (tussen schouderblad en ribben).
+// diepte > 0 is naar de voorkant van het lichaam (van de kijker af); 0 = het vlak van de binnenrand van het schouderblad en de
+//   doornuitsteeksels. De borstkas is hier ongeveer 13–18 cm diep. Bij protractie glijdt het schouderblad om de borstkas naar
+//   voren (zie schouderbladPose); daarom hebben de ankers aan de voorkant (ravenbek, ribben) een diepte.
 export const ankersSchouderblad: Record<string, SpierAnkers> = {
-  // Nekband en achterhoofd (hoogte C2–C3) → buitenste derde van het sleutelbeen, vlak mediaal van het acromion.
-  "trapezius#descendens": { oorsprong: { segment: "romp", t: 0.05, zij: 8 }, aanhechting: { segment: "schouderblad", t: -0.11, zij: 59 } },
-  // Doornuitsteeksels C7–T3 → acromion en bovenrand van de spina.
-  "trapezius#transversa": { oorsprong: { segment: "romp", t: 0.25, zij: 0 }, aanhechting: { segment: "schouderblad", t: 0.03, zij: 48 } },
+  // Nekband en achterhoofd (hoogte C2–C3) → buitenste derde van het sleutelbeen, vlak mediaal van het acromion (≈ 7 cm naar voren).
+  "trapezius#descendens": {
+    oorsprong: { segment: "romp", t: 0.05, zij: 8 },
+    aanhechting: { segment: "schouderblad", t: -0.11, zij: 59, diepte: 40 },
+  },
+  // Doornuitsteeksels C7–T3 → acromion en bovenrand van de spina (≈ 4 cm naar voren).
+  "trapezius#transversa": {
+    oorsprong: { segment: "romp", t: 0.25, zij: 0 },
+    aanhechting: { segment: "schouderblad", t: 0.03, zij: 48, diepte: 25 },
+  },
   // Doornuitsteeksels T4–T12 (zwaartepunt rond T8) → wortel van de spina scapulae.
   "trapezius#ascendens": { oorsprong: { segment: "romp", t: 0.69, zij: 0 }, aanhechting: { segment: "schouderblad", t: 0.2, zij: 3 } },
   // Doornuitsteeksels C7–T5 → binnenrand van de spina tot de onderpunt.
   rhomboidei: { oorsprong: { segment: "romp", t: 0.31, zij: 0 }, aanhechting: { segment: "schouderblad", t: 0.6, zij: 0 } },
-  // Dwarsuitsteeksels C1–C4, iets naast de wervelkolom → bovenhoek tot de spina.
-  "levator-scapulae": { oorsprong: { segment: "romp", t: 0.03, zij: 22 }, aanhechting: { segment: "schouderblad", t: 0.08, zij: 0 } },
-  // Voorkant: slippen op de zijkant van de ribben 6–8, van achteren gezien op de buitenrand van de borstkas (≈ 18 cm naast
-  // de wervelkolom) → voorkant van de binnenrand, vooral bij de onderpunt. Lateraal genoeg dat de onderpunt er bij
-  // opwaartse rotatie niet voorbij schiet.
-  "serratus-anterior": { oorsprong: { segment: "romp", t: 0.67, zij: 108 }, aanhechting: { segment: "schouderblad", t: 0.85, zij: 2 } },
-  // Voorkant: ribben 3–5 bij het ribkraakbeen (van achteren geprojecteerd, rond T7) → processus coracoideus.
-  "pectoralis-minor": { oorsprong: { segment: "romp", t: 0.63, zij: 54 }, aanhechting: { segment: "schouderblad", t: 0.08, zij: 44 } },
+  // Dwarsuitsteeksels C1–C4, iets naast en voor de doornuitsteeksels → bovenhoek tot de spina.
+  "levator-scapulae": {
+    oorsprong: { segment: "romp", t: 0.03, zij: 22, diepte: 20 },
+    aanhechting: { segment: "schouderblad", t: 0.08, zij: 0 },
+  },
+  // Voorkant: slippen op de zijkant van de ribben 6–8, van achteren gezien op de zijkant van de borstkas (≈ 16 cm naast de
+  // wervelkolom, ≈ 10 cm naar voren) → voorkant van de binnenrand, vooral bij de onderpunt.
+  "serratus-anterior": {
+    oorsprong: { segment: "romp", t: 0.67, zij: 97, diepte: 60 },
+    aanhechting: { segment: "schouderblad", t: 0.85, zij: 2, diepte: 3 },
+  },
+  // Voorkant: ribben 3–5 bij het ribkraakbeen (van achteren geprojecteerd ≈ 9 cm naast het midden, rond T7; ≈ 16 cm naar voren)
+  // → punt van de processus coracoideus (≈ 9 cm naar voren). De spier loopt schuin omhoog naar lateraal en naar achteren.
+  "pectoralis-minor": {
+    oorsprong: { segment: "romp", t: 0.63, zij: 54, diepte: 95 },
+    aanhechting: { segment: "schouderblad", t: 0.08, zij: 44, diepte: 55 },
+  },
 };
 
 /** De ankertabel van een rig; undefined voor de onderarm-rig, die zijn spieren zelf berekent (onderarmSpier). */

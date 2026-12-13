@@ -1,13 +1,23 @@
 // Pure 2D-geometrie voor de SVG-rigs. SVG-coördinaten: x naar rechts, y naar beneden.
+// Een rig mag ook een diepte (z, + = naar de voorkant van het lichaam) meegeven. De tekening is de projectie op het
+// tekenvlak; de spierlengte is de afstand in 3D.
 
 export type Punt = { x: number; y: number };
 export type Segment = "romp" | "bovenarm" | "onderarm" | "schouderblad";
 /** t: fractie langs het segment (0 = proximaal, mag iets buiten 0..1 vallen).
- *  zij: loodrechte afstand in px. Wat "positief" is, hangt af van het aanzicht: zie de ankertabellen. */
-export type Anker = { segment: Segment; t: number; zij: number };
+ *  zij: loodrechte afstand in px. Wat "positief" is, hangt af van het aanzicht: zie de ankertabellen.
+ *  diepte: afstand in px loodrecht op het tekenvlak, + = naar de voorkant van het lichaam (standaard 0). Telt mee in
+ *  spierLengte; in de tekening alleen via de draai van het segment (zie Pose). */
+export type Anker = { segment: Segment; t: number; zij: number; diepte?: number };
 /** segmenten: [begin, eind] van elk bot dat in deze rig meedoet.
- *  kant: richting van de normaal ten opzichte van de segmentrichting (1 standaard, -1 gespiegeld). */
-export type Pose = { segmenten: Partial<Record<Segment, [Punt, Punt]>>; kant?: 1 | -1 };
+ *  kant: richting van de normaal ten opzichte van de segmentrichting (1 standaard, -1 gespiegeld).
+ *  diepte: per segment een verschuiving naar voren (z, px) en een draaiing om de lengteas van het segment (draai, graden;
+ *  + = de zij-kant gaat naar voren). Zonder diepte ligt alles in het tekenvlak, zoals in fase 1. */
+export type Pose = {
+  segmenten: Partial<Record<Segment, [Punt, Punt]>>;
+  kant?: 1 | -1;
+  diepte?: Partial<Record<Segment, { z: number; draai: number }>>;
+};
 export type ArmPose = Pose & { schouder: Punt; elleboog: Punt; pols: Punt };
 export type SpierAnkers = { oorsprong: Anker; aanhechting: Anker };
 
@@ -75,35 +85,57 @@ const SCHOUDERBLAD_RUST = {
   angulusInferior: { x: 198, y: 162 }, // hoogte T7–T8
   acromion: { x: 262, y: 64 },
 };
-/** Draaipunt van de opwaartse rotatie: net onder het midden van de spina scapulae. In werkelijkheid schuift het draaipunt
- *  tijdens de beweging van de wortel van de spina naar het AC-gewricht; dit vaste punt laat de angulus inferior
- *  ongeveer 10 cm naar lateraal gaan en de wortel van de spina zakken (de trekrichting van de trapezius ascendens). */
-export const SCHOUDERBLAD_DRAAIPUNT: Punt = { x: 215, y: 100 };
+/** Het acromion ligt ongeveer 6 cm voor het vlak van de margo medialis (het schouderblad staat schuin op de borstkas). */
+const ACROMION_DIEPTE = 35;
+/** Draaipunt van de opwaartse rotatie: het laterale deel van de spina scapulae, richting het AC-gewricht. In werkelijkheid
+ *  schuift het draaipunt tijdens de beweging van de wortel van de spina naar het AC-gewricht; dit vaste punt houdt het
+ *  acromion op zijn plaats (het gaat iets omhoog) en laat de wortel van de spina zakken (de trekrichting van de
+ *  trapezius ascendens). */
+export const SCHOUDERBLAD_DRAAIPUNT: Punt = { x: 229, y: 71 };
+/** Van achteren gezien lijkt de opwaartse rotatie ongeveer half zo groot als in het vlak van het schouderblad: het
+ *  schouderblad kantelt tegelijk naar achteren en de onderpunt glijdt om de borstkas naar voren. Met de volle hoek
+ *  zou de onderpunt bij 60° ruim 18 cm naar lateraal gaan, voorbij het acromion. Zo komt hij ongeveer 8 cm lateraal,
+ *  bij de zijkant van de borstkas. */
+export const ZICHTBARE_ROTATIE = 0.5;
+/** Een punt van het schouderblad in rust, uitgedrukt als anker op het segment schouderblad. */
+function schouderbladAnker(p: Punt, diepte: number): Anker {
+  const { angulusSuperior: a, angulusInferior: b } = SCHOUDERBLAD_RUST;
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+  const rx = p.x - a.x, ry = p.y - a.y;
+  return { segment: "schouderblad", t: (rx * dx + ry * dy) / (len * len), zij: (rx * dy - ry * dx) / len, diepte };
+}
+const ACROMION_ANKER = schouderbladAnker(SCHOUDERBLAD_RUST.acromion, ACROMION_DIEPTE);
+/** Pro- en retractie: het schouderblad glijdt om de borstkas. Per graad protractie draait het 1° om de margo medialis
+ *  (de laterale kant met het ravenbeksuitsteeksel gaat naar voren) en schuift het 40·sin px naar voren. */
+const GLIJ_NAAR_VOREN = 40;
 
-/** Achteraanzicht van de rechterkant van de rug: lateraal is +x, de wervelkolom staat stil op x = 150.
+/** Achteraanzicht van de rechterkant van de rug: lateraal is +x, de wervelkolom staat stil op x = 150. Diepte + = naar
+ *  de voorkant van het lichaam (van de kijker af), 0 = het vlak van de margo medialis in rust.
  *  Alle waarden in graden. elevatie > 0: omhoog (90·sin px). retractie > 0: naar de wervelkolom (90·sin px),
- *  negatief is protractie. rotatie > 0: opwaarts, de angulus inferior naar lateraal en het acromion omhoog. */
+ *  negatief is protractie; daarbij glijdt het schouderblad ook om de borstkas naar voren (zie GLIJ_NAAR_VOREN).
+ *  rotatie > 0: opwaarts, de angulus inferior naar lateraal en het acromion omhoog. */
 export function schouderbladPose(stand: { elevatie?: number; retractie?: number; rotatie?: number }): Pose & {
   acromion: Punt;
   angulusSuperior: Punt;
   angulusInferior: Punt;
 } {
-  const dx = -90 * Math.sin(rad(stand.retractie ?? 0)), dy = -90 * Math.sin(rad(stand.elevatie ?? 0));
+  const retractie = stand.retractie ?? 0;
+  const dx = -90 * Math.sin(rad(retractie)), dy = -90 * Math.sin(rad(stand.elevatie ?? 0));
   // In SVG-coördinaten (y omlaag) is opwaartse rotatie van de rechterkant, van achteren gezien, tegen de klok in.
-  const zet = (p: Punt) => plus(roteer(p, SCHOUDERBLAD_DRAAIPUNT, -(stand.rotatie ?? 0)), dx, dy);
+  const zet = (p: Punt) => plus(roteer(p, SCHOUDERBLAD_DRAAIPUNT, -ZICHTBARE_ROTATIE * (stand.rotatie ?? 0)), dx, dy);
   const angulusSuperior = zet(SCHOUDERBLAD_RUST.angulusSuperior);
   const angulusInferior = zet(SCHOUDERBLAD_RUST.angulusInferior);
-  const acromion = zet(SCHOUDERBLAD_RUST.acromion);
-  return {
-    acromion,
-    angulusSuperior,
-    angulusInferior,
+  const pose: Pose = {
     kant: 1,
     segmenten: { romp: WERVELKOLOM, schouderblad: [angulusSuperior, angulusInferior] },
+    diepte: { schouderblad: { z: -GLIJ_NAAR_VOREN * Math.sin(rad(retractie)), draai: -retractie } },
   };
+  // Het acromion is een vast punt van het schouderblad: via het segment, zodat het de glijbeweging om de borstkas volgt.
+  return { ...pose, acromion: ankerPositie(pose, ACROMION_ANKER), angulusSuperior, angulusInferior };
 }
 
-export function ankerPositie(pose: Pose, anker: Anker): Punt {
+/** Plaats van een anker in 3D: x en y in het tekenvlak, z de diepte (+ = naar voren). */
+export function ankerPositie3D(pose: Pose, anker: Anker): Punt & { z: number } {
   const segment = pose.segmenten[anker.segment];
   if (!segment) throw new Error(`Segment "${anker.segment}" ontbreekt in deze pose`);
   const [a, b] = segment;
@@ -111,12 +143,23 @@ export function ankerPositie(pose: Pose, anker: Anker): Punt {
   const len = Math.hypot(dx, dy);
   const k = pose.kant ?? 1;
   const n = { x: (k * dy) / len, y: (-k * dx) / len };
-  return { x: a.x + dx * anker.t + n.x * anker.zij, y: a.y + dy * anker.t + n.y * anker.zij };
+  // Draai (zij, diepte) om de lengteas van het segment; zonder diepte is zij ongewijzigd en z = 0.
+  const { z: z0, draai } = pose.diepte?.[anker.segment] ?? { z: 0, draai: 0 };
+  const c = Math.cos(rad(draai)), s = Math.sin(rad(draai)), w = anker.diepte ?? 0;
+  const zij = anker.zij * c - w * s;
+  return { x: a.x + dx * anker.t + n.x * zij, y: a.y + dy * anker.t + n.y * zij, z: z0 + anker.zij * s + w * c };
 }
 
+/** Plaats van een anker in het tekenvlak (de projectie van ankerPositie3D). */
+export function ankerPositie(pose: Pose, anker: Anker): Punt {
+  const { x, y } = ankerPositie3D(pose, anker);
+  return { x, y };
+}
+
+/** Rechte afstand tussen oorsprong en aanhechting, in 3D als de ankers of de pose diepte hebben. */
 export function spierLengte(pose: Pose, a: SpierAnkers): number {
-  const o = ankerPositie(pose, a.oorsprong), i = ankerPositie(pose, a.aanhechting);
-  return Math.hypot(i.x - o.x, i.y - o.y);
+  const o = ankerPositie3D(pose, a.oorsprong), i = ankerPositie3D(pose, a.aanhechting);
+  return Math.hypot(i.x - o.x, i.y - o.y, i.z - o.z);
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
