@@ -1,7 +1,8 @@
 import type { Spier } from "../types";
 
 // Fase 2a, status "concept": oorsprong, aanhechting en rollen nagelezen tegen Kenhub, TeachMeAnatomy,
-// de UW Muscle Atlas en Wikipedia. Wacht op controle door Tijn.
+// de UW Muscle Atlas en Wikipedia. Inhoudscontrole van 13 december 2026 verwerkt
+// (docs/inhoud/2026-12-13-inhoudscontrole-schouder.md). Wacht op controle door Tijn.
 export const schouderSpieren: Spier[] = [
   {
     id: "pectoralis-major",
@@ -28,7 +29,11 @@ export const schouderSpieren: Spier[] = [
         naam: "bovenste deel (pars clavicularis)",
         meshIds: ["Clavicular head of pectoralis major muscle"],
         rollen: [
-          { beweging: "schouder-anteflexie", rol: "hoofdbeweger" },
+          {
+            beweging: "schouder-anteflexie",
+            rol: "hoofdbeweger",
+            voorwaarde: "vooral tot ongeveer schouderhoogte; daarboven neemt zijn aandeel sterk af",
+          },
           { beweging: "schouder-endorotatie", rol: "helper" },
           { beweging: "schouder-horizontale-adductie", rol: "hoofdbeweger" },
         ],
@@ -110,7 +115,7 @@ export const schouderSpieren: Spier[] = [
     aanhechting:
       "Bovenste deel: buitenste derde van het sleutelbeen. Middelste deel: acromion (schouderdak) en de bovenrand van de schouderbladkam. Onderste deel: het binnenste begin van de schouderbladkam.",
     uitleg:
-      "De monnikskapspier ligt plat bovenop de rug, van het achterhoofd tot halverwege de rug; met die van de andere kant vormt hij een ruit. Zijn vezels komen uit drie richtingen naar het schouderblad: de bovenste lopen schuin omlaag, de middelste horizontaal en de onderste schuin omhoog. Elk deel trekt het schouderblad dus naar zijn eigen kant: omhoog, naar de wervelkolom en omlaag. Samen draaien het bovenste en het onderste deel het schouderblad opwaarts, zodat je de arm boven je hoofd kunt heffen.",
+      "De monnikskapspier ligt plat bovenop de rug, van het achterhoofd tot halverwege de rug; met die van de andere kant vormt hij een ruit. Zijn vezels komen uit drie richtingen: de bovenste lopen vanaf de nek vooral dwars naar het sleutelbeen, de middelste horizontaal naar het schouderdak en de onderste schuin omhoog naar de schouderbladkam. Het bovenste deel trekt zo via het sleutelbeen de schouder omhoog, het middelste deel trekt het schouderblad naar de wervelkolom en het onderste deel trekt het omlaag. Samen draaien het bovenste en het onderste deel het schouderblad opwaarts, zodat je de arm boven je hoofd kunt heffen.",
     rollen: [],
     delen: [
       {
@@ -194,14 +199,18 @@ export const schouderSpieren: Spier[] = [
     meshIds: ["Teres major muscle"],
     vorm: "dik en rolrond",
     gewrichten: 1,
-    oorsprong: "Achterkant van de onderpunt (angulus inferior) van het schouderblad.",
+    oorsprong: "Achterkant van de onderpunt (angulus inferior) en het onderste deel van de buitenrand van het schouderblad.",
     aanhechting:
       "Binnenrand (crista tuberculi minoris) van de groeve aan de voorkant van het opperarmbeen, vlak naast de pees van de brede rugspier.",
     uitleg:
-      "De teres major loopt van de onderpunt van het schouderblad naar de voorkant van het opperarmbeen, vlak naast de brede rugspier. Daardoor draait hij de arm naar binnen en helpt hij de brede rugspier de arm naar achteren en omlaag te trekken. Hij hecht niet aan het kapsel van het schoudergewricht en hoort daarom niet bij de rotatorenmanchet.",
+      "De teres major loopt van de onderpunt van het schouderblad naar de voorkant van het opperarmbeen, vlak naast de brede rugspier. Daardoor trekt hij samen met de brede rugspier een geheven arm krachtig omlaag naar de romp, draait hij de arm naar binnen en helpt hij een naar voren geheven arm terug te trekken. Hij hecht niet aan het kapsel van het schoudergewricht en hoort daarom niet bij de rotatorenmanchet.",
     rollen: [
-      { beweging: "schouder-retroflexie", rol: "helper" },
-      { beweging: "schouder-adductie", rol: "helper" },
+      {
+        beweging: "schouder-retroflexie",
+        rol: "helper",
+        voorwaarde: "vooral vanuit een naar voren geheven arm terug naar de romp, nauwelijks verder naar achteren",
+      },
+      { beweging: "schouder-adductie", rol: "hoofdbeweger" },
       { beweging: "schouder-endorotatie", rol: "hoofdbeweger" },
     ],
     oefeningen: [
@@ -247,7 +256,7 @@ export const schouderSpieren: Spier[] = [
       "https://www.kenhub.com/en/library/anatomy/infraspinatus-muscle",
       "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
       "https://rad.uw.edu/muscle-atlas/infraspinatus",
-      "https://en.wikipedia.org/wiki/Fly_(exercise)",
+      "https://en.wikipedia.org/wiki/Infraspinatus_muscle",
     ],
   },
   {
@@ -279,7 +288,7 @@ export const schouderSpieren: Spier[] = [
       "https://www.kenhub.com/en/library/anatomy/teres-minor-muscle",
       "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
       "https://rad.uw.edu/muscle-atlas/teres-minor",
-      "https://en.wikipedia.org/wiki/Fly_(exercise)",
+      "https://en.wikipedia.org/wiki/Teres_minor_muscle",
     ],
   },
   {
@@ -296,7 +305,7 @@ export const schouderSpieren: Spier[] = [
     oorsprong: "Derde tot en met vijfde rib, vlak bij het ribkraakbeen.",
     aanhechting: "Processus coracoideus (ravenbeksuitsteeksel) van het schouderblad.",
     uitleg:
-      "De kleine borstspier ligt onder de grote borstspier en loopt van de ribben schuin omhoog naar het ravenbeksuitsteeksel aan de voorkant van het schouderblad. Daardoor trekt hij het schouderblad naar voren en omlaag, tegen de borstkas aan. Hij komt niet aan het opperarmbeen en beweegt de arm dus alleen via het schouderblad.",
+      "De kleine borstspier ligt onder de grote borstspier en loopt van de ribben schuin omhoog naar het ravenbeksuitsteeksel aan de voorkant van het schouderblad. Daardoor trekt hij de voorkant van het schouderblad naar voren en omlaag: het schouderblad kantelt naar voren en de kom draait iets naar beneden. Hij komt niet aan het opperarmbeen en beweegt de arm dus alleen via het schouderblad.",
     rollen: [
       { beweging: "schouderblad-depressie", rol: "helper" },
       { beweging: "schouderblad-protractie", rol: "helper" },
@@ -327,12 +336,12 @@ export const schouderSpieren: Spier[] = [
     oorsprong: "Fossa supraspinata: de groeve boven de schouderbladkam.",
     aanhechting: "Bovenste facet van het tuberculum majus (grote knobbel) van het opperarmbeen.",
     uitleg:
-      "De bovendoornspier ligt in de groeve boven de schouderbladkam en zijn pees loopt onder het schouderdak door, over de bovenkant van het schoudergewricht. Daardoor heft hij de arm zijwaarts, vooral aan het begin van de beweging en samen met de deltaspier. Als deel van de rotatorenmanchet drukt hij de kop van het opperarmbeen in de kom, zodat de deltaspier de arm kan heffen zonder dat de kop omhoog schuift.",
+      "De bovendoornspier ligt in de groeve boven de schouderbladkam en zijn pees loopt onder het schouderdak door, over de bovenkant van het schoudergewricht. Daardoor heft hij samen met de deltaspier de arm zijwaarts, vanaf het begin van de beweging tot boven schouderhoogte. Als deel van de rotatorenmanchet drukt hij de kop van het opperarmbeen in de kom, zodat de deltaspier de arm kan heffen zonder dat de kop omhoog schuift.",
     rollen: [
       {
         beweging: "schouder-abductie",
-        rol: "helper",
-        voorwaarde: "vooral aan het begin van de beweging, samen met de deltoideus",
+        rol: "hoofdbeweger",
+        voorwaarde: "vanaf het begin en door de hele beweging, samen met de deltoideus",
       },
     ],
     oefeningen: [
@@ -345,6 +354,7 @@ export const schouderSpieren: Spier[] = [
       "https://teachmeanatomy.info/upper-limb/muscles/shoulder/intrinsic/",
       "https://en.wikipedia.org/wiki/Supraspinatus_muscle",
       "https://rad.uw.edu/muscle-atlas/supraspinatus",
+      "https://www.kenhub.com/en/library/anatomy/the-shoulder-joint",
     ],
   },
   {
@@ -363,7 +373,7 @@ export const schouderSpieren: Spier[] = [
       "Kleine ruitvormige spier: nekband en doornuitsteeksels van de zevende halswervel en de eerste borstwervel. Grote ruitvormige spier: doornuitsteeksels van de tweede tot en met vijfde borstwervel.",
     aanhechting: "Binnenrand van het schouderblad, van de hoogte van de schouderbladkam tot de onderpunt.",
     uitleg:
-      "De twee ruitvormige spieren liggen onder de monnikskapspier en lopen schuin omlaag van de wervelkolom naar de binnenrand van het schouderblad. Daardoor trekken ze het schouderblad naar de wervelkolom toe en een beetje omhoog. Zo houden ze het schouderblad tegen de borstkas, als tegenspeler van de voorste zaagspier.",
+      "De twee ruitvormige spieren liggen onder de monnikskapspier en lopen schuin omlaag van de wervelkolom naar de binnenrand van het schouderblad. Daardoor trekken ze het schouderblad naar de wervelkolom toe en een beetje omhoog. Ook draaien ze het schouderblad iets neerwaarts, tegen de opwaartse draaiers (monnikskapspier en voorste zaagspier) in. Zo houden ze het schouderblad tegen de borstkas, als tegenspeler van de voorste zaagspier.",
     rollen: [
       { beweging: "schouderblad-retractie", rol: "hoofdbeweger" },
       { beweging: "schouderblad-elevatie", rol: "helper" },

@@ -156,10 +156,14 @@ describe("inhoud", () => {
     "schouder-retroflexie": [
       "triceps-brachii#lange-kop:helper", `deltoideus#achterste:${H}`, `latissimus-dorsi:${H}`, "teres-major:helper",
     ],
-    "schouder-abductie": [`deltoideus#middelste:${H}`, "deltoideus#voorste:helper", "supraspinatus:helper"],
+    // Brief: supraspinatus helper. Inhoudscontrole schouder (bevinding 13): Kenhub (schoudergewricht) "The prime
+    // abductors of the arm are the supraspinatus and deltoid muscles", EMG en zenuwblokkades idem; de bron wint.
+    "schouder-abductie": [`deltoideus#middelste:${H}`, "deltoideus#voorste:helper", `supraspinatus:${H}`],
     "onderarm-pronatie": [`pronator-teres:${H}`],
     "schouder-adductie": [
-      `pectoralis-major#sternocostalis:${H}`, `latissimus-dorsi:${H}`, "teres-major:helper", "coracobrachialis:helper",
+      // Brief: teres-major helper. Inhoudscontrole schouder (bevinding 5): Ackland 2008 noemt hem een van de
+      // effectiefste adductoren, Kenhub "powerful adductors", UW "Adducts"; de bron wint.
+      `pectoralis-major#sternocostalis:${H}`, `latissimus-dorsi:${H}`, `teres-major:${H}`, "coracobrachialis:helper",
     ],
     "schouder-exorotatie": [`infraspinatus:${H}`, `teres-minor:${H}`, "deltoideus#achterste:helper"],
     "schouder-endorotatie": [
@@ -193,14 +197,17 @@ describe("inhoud", () => {
   test("voorwaarden bij de nieuwe rollen", () => {
     const voorwaarde = (beweging: string, id: string) =>
       deelnemers(beweging).find((d) => rigSpierId(d.spier.id, d.deelId) === id)?.voorwaarde;
+    // Inhoudscontrole schouder (bevinding 21): de supinator is niet "het sterkst" met gestrekte elleboog (Kenhub).
     expect(voorwaarde("onderarm-supinatie", "supinator")).toBe(
-      "het sterkst met gestrekte elleboog of bij langzaam draaien zonder weerstand",
+      "werkt in elke stand van de elleboog; bij langzaam draaien zonder weerstand en met gestrekte elleboog doet hij het vrijwel alleen",
     );
-    // Brief: "over het hele bereik". Kenhub, TeachMeAnatomy, UW en Wikipedia: vooral het begin (0–15°), daarna helpt
-    // hij de deltoideus tot ongeveer 90°. De bron wint.
+    // Inhoudscontrole schouder (bevinding 12): EMG (Reed 2013, Wickham 2010) en zenuwblokkades (Howell 1986) laten
+    // zien dat hij door de hele abductie meewerkt, niet "vooral aan het begin".
     expect(voorwaarde("schouder-abductie", "supraspinatus")).toBe(
-      "vooral aan het begin van de beweging, samen met de deltoideus",
+      "vanaf het begin en door de hele beweging, samen met de deltoideus",
     );
+    expect(voorwaarde("schouder-anteflexie", "pectoralis-major#clavicularis")).toMatch(/^vooral tot ongeveer schouderhoogte/);
+    expect(voorwaarde("schouder-retroflexie", "teres-major")).toMatch(/^vooral vanuit een naar voren geheven arm/);
   });
 
   test("deelnemers van elleboog-flexie", () => {

@@ -20,7 +20,7 @@ export const armSpieren: Spier[] = [
     aanhechting:
       "Tuberositas radii, de knobbel aan de bovenkant van het spaakbeen, en via een peesplaat (aponeurosis bicipitalis) in de fascie van de onderarm.",
     uitleg:
-      "De biceps loopt over de voorkant van schouder én elleboog en hecht aan op het spaakbeen. Daardoor buigt hij de elleboog, en draait hij de onderarm naar buiten: bij een naar binnen gedraaide onderarm ligt zijn pees om het spaakbeen gewikkeld en trekt hij die rol terug. Omdat beide koppen op het schouderblad beginnen, helpt hij ook de arm naar voren te heffen. Bij het naar buiten draaien krijgt hij hulp van de m. supinator, een kleine diepe spier in de onderarm.",
+      "De biceps loopt over de voorkant van schouder én elleboog en hecht aan op het spaakbeen. Daardoor buigt hij de elleboog, en draait hij de onderarm naar buiten: bij een naar binnen gedraaide onderarm ligt zijn pees om het spaakbeen gewikkeld en trekt hij die rol terug. Omdat beide koppen op het schouderblad beginnen, helpt hij ook de arm naar voren te heffen. Bij het naar buiten draaien werkt hij samen met de m. supinator, een kleine diepe spier in de onderarm die rustig draaien zonder weerstand vrijwel alleen doet.",
     rollen: [
       { beweging: "elleboog-flexie", rol: "hoofdbeweger", voorwaarde: "het sterkst met de handpalm naar boven" },
       { beweging: "onderarm-supinatie", rol: "hoofdbeweger", voorwaarde: "vooral krachtig met gebogen elleboog" },
@@ -62,7 +62,7 @@ export const armSpieren: Spier[] = [
     bronnen: [
       "https://www.kenhub.com/en/library/anatomy/brachialis-muscle",
       "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/brachialis-muscle/18221",
-      "https://rad.washington.edu/?p=3702",
+      "https://rad.uw.edu/muscle-atlas/brachialis",
     ],
   },
   {
@@ -154,7 +154,7 @@ export const armSpieren: Spier[] = [
       "Voorste deel: buitenste derde van het sleutelbeen. Middelste deel: acromion (schouderdak). Achterste deel: spina scapulae (schouderbladkam).",
     aanhechting: "Tuberositas deltoidea, halverwege de buitenkant van het opperarmbeen.",
     uitleg:
-      "De deltaspier ligt als een kap over het schoudergewricht en alle drie de delen komen samen op het opperarmbeen. Elk deel trekt de arm naar zijn eigen oorsprong toe: het voorste deel naar voren, het middelste deel zijwaarts omhoog en het achterste deel naar achteren. Bij zijwaarts heffen helpt het voorste deel mee, en samen met het achterste deel houdt het de arm in de juiste baan.",
+      "De deltaspier ligt als een kap over het schoudergewricht en alle drie de delen komen samen op het opperarmbeen. Elk deel trekt de arm naar zijn eigen oorsprong toe: het voorste deel naar voren, het middelste deel zijwaarts omhoog en het achterste deel naar achteren. Bij zijwaarts heffen helpt het voorste deel mee, en samen met het achterste deel houdt het de arm in de juiste baan. Het voorste deel helpt ook de arm naar binnen te draaien en voor de borst langs te brengen; het achterste deel helpt de arm naar buiten te draaien en brengt een geheven arm horizontaal naar achteren.",
     rollen: [],
     delen: [
       {
@@ -222,7 +222,7 @@ export const armSpieren: Spier[] = [
     oorsprong: "Punt van de processus coracoideus (ravenbeksuitsteeksel) van het schouderblad, samen met de korte kop van de biceps.",
     aanhechting: "Binnenkant (mediale zijde) van het opperarmbeen, ongeveer halverwege de schacht.",
     uitleg:
-      "De coracobrachialis loopt vanaf het ravenbeksuitsteeksel, vóór het schoudergewricht, schuin naar de binnenkant van het opperarmbeen. Daardoor trekt hij de arm een beetje naar voren en naar de romp toe. Het is een kleine, zwakke spier: hij helpt de grote spieren bij arm heffen en arm naar binnen trekken, en houdt de arm in de baan als die zijwaarts of naar achteren is gebracht.",
+      "De coracobrachialis loopt vanaf het ravenbeksuitsteeksel, vóór het schoudergewricht, schuin naar de binnenkant van het opperarmbeen. Daardoor trekt hij de arm een beetje naar voren en naar de romp toe. Het is een kleine, zwakke spier: hij helpt de grote spieren bij arm heffen en arm naar binnen trekken, en houdt de arm in de baan als je hem zijwaarts heft.",
     rollen: [
       { beweging: "schouder-anteflexie", rol: "helper" },
       { beweging: "schouder-adductie", rol: "helper" },
@@ -230,7 +230,7 @@ export const armSpieren: Spier[] = [
     ],
     oefeningen: [
       "Cable fly of dumbbell fly (arm voor de borst langs naar binnen)",
-      "Bankdrukken",
+      "Bankdrukken (doet mee; de borstspier en triceps doen het meeste werk)",
       "Front raise",
     ],
     bronnen: [
@@ -243,7 +243,7 @@ export const armSpieren: Spier[] = [
   {
     id: "pronator-teres",
     latijn: "Musculus pronator teres",
-    nederlands: "ronde binnenwaartse draaier",
+    nederlands: "ronde pronator (draait de onderarm naar binnen)",
     regio: "arm",
     status: "concept",
     diepte: 2,
@@ -263,7 +263,7 @@ export const armSpieren: Spier[] = [
     oefeningen: [
       "Pronatie met een hamer of een aan één kant verzwaarde dumbbell, elleboog op de bank",
       "Pronatie aan de kabel",
-      "Reverse curl (handpalm omlaag)",
+      "Pronatie met een elastiek, elleboog 90° gebogen tegen de zij",
     ],
     bronnen: [
       "https://www.kenhub.com/en/library/anatomy/pronator-teres-muscle",
@@ -275,7 +275,7 @@ export const armSpieren: Spier[] = [
   {
     id: "supinator",
     latijn: "Musculus supinator",
-    nederlands: "buitenwaartse draaier",
+    nederlands: "supinator (draait de onderarm naar buiten)",
     regio: "arm",
     status: "concept",
     diepte: 4,
@@ -287,12 +287,12 @@ export const armSpieren: Spier[] = [
       "Laterale epicondylus (buitenste elleboogknobbel) van het opperarmbeen, de banden aan de buitenkant van de elleboog (lig. collaterale radiale en lig. anulare) en de crista supinatoria van de ellepijp.",
     aanhechting: "Buiten-, achter- en voorkant van het bovenste derde van het spaakbeen.",
     uitleg:
-      "De supinator ligt diep in de onderarm en is als een band om de bovenkant van het spaakbeen gewikkeld. Als hij korter wordt, rolt hij het spaakbeen terug en draait de handpalm omhoog. Bij langzaam draaien zonder weerstand doet hij dat vrijwel alleen; bij snel of zwaar draaien met gebogen elleboog neemt de biceps het meeste werk over. Met een gestrekte elleboog kan de biceps nauwelijks draaien en is de supinator de belangrijkste.",
+      "De supinator ligt diep in de onderarm en is als een band om de bovenkant van het spaakbeen gewikkeld. Als hij korter wordt, rolt hij het spaakbeen terug en draait de handpalm omhoog. Bij langzaam draaien zonder weerstand doet hij dat vrijwel alleen; bij snel of zwaar draaien met gebogen elleboog werkt de biceps krachtig mee. Met een gestrekte elleboog kan de biceps nauwelijks draaien en is de supinator de belangrijkste.",
     rollen: [
       {
         beweging: "onderarm-supinatie",
         rol: "hoofdbeweger",
-        voorwaarde: "het sterkst met gestrekte elleboog of bij langzaam draaien zonder weerstand",
+        voorwaarde: "werkt in elke stand van de elleboog; bij langzaam draaien zonder weerstand en met gestrekte elleboog doet hij het vrijwel alleen",
       },
     ],
     oefeningen: [

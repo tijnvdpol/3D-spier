@@ -6,7 +6,7 @@ export const bewegingen: Beweging[] = [
   {
     id: "onderarm-supinatie",
     naam: "onderarm naar buiten draaien (handpalm omhoog)",
-    gewricht: "ellebooggewricht en polsgewrichten tussen spaakbeen en ellepijp",
+    gewricht: "de gewrichten tussen spaakbeen en ellepijp, bij de elleboog en bij de pols",
     rig: "onderarm-rotatie",
     bereik: [0, 160],
   },
@@ -16,7 +16,7 @@ export const bewegingen: Beweging[] = [
   {
     id: "onderarm-pronatie",
     naam: "onderarm naar binnen draaien (handpalm omlaag)",
-    gewricht: "ellebooggewricht en polsgewrichten tussen spaakbeen en ellepijp",
+    gewricht: "de gewrichten tussen spaakbeen en ellepijp, bij de elleboog en bij de pols",
     rig: "onderarm-rotatie",
     bereik: [160, 0],
   },
