@@ -25,4 +25,11 @@ describe("kleurVoorMesh", () => {
     expect(kleurVoorMesh({ zaNaam: "Linea alba", systeem: "overig" }, leeg)).toEqual({ kleur: "#E8E2D4", dekking: 1 });
     expect(kleurVoorMesh({ zaNaam: "Linea alba", systeem: "overig" }, brachialis)).toEqual({ kleur: "#E8E2D4", dekking: 1 });
   });
+
+  test("doorzichtige spier is bijna onzichtbaar, ook als hij geselecteerd is", () => {
+    const m = { zaNaam: "Brachialis muscle.l", systeem: "spier" as const };
+    const doorzichtig = new Set(["Brachialis muscle"]);
+    expect(kleurVoorMesh(m, leeg, doorzichtig)).toEqual({ kleur: "#B5524A", dekking: 0.08 });
+    expect(kleurVoorMesh(m, brachialis, doorzichtig)).toEqual({ kleur: "#B5524A", dekking: 0.08 });
+  });
 });

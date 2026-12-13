@@ -49,4 +49,12 @@ describe("spierUitTreffers", () => {
   test("alleen overig geeft niets", () => {
     expect(spierUitTreffers([{ object: deel("Linea alba", "overig") }])).toBeUndefined();
   });
+
+  test("doorzichtige spieren worden overgeslagen", () => {
+    const doorzichtig = new Set(["Deltoid muscle"]);
+    expect(
+      spierUitTreffers([{ object: deel("Deltoid muscle.r", "spier") }, { object: deel("Supraspinatus muscle.r", "spier") }], doorzichtig),
+    ).toBe("Supraspinatus muscle.r");
+    expect(spierUitTreffers([{ object: deel("Deltoid muscle.r", "spier") }, { object: deel("Humerus.r", "bot") }], doorzichtig)).toBeUndefined();
+  });
 });

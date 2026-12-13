@@ -7,9 +7,22 @@ type Props = {
   /** Het deel waarvan de actieve rol is (bv. "lange-kop"), of undefined voor de spier zelf. */
   actiefDeel?: string;
   onKiesBeweging: (bewegingId: string, deelId?: string) => void;
+  onMaakDoorzichtig?: () => void;
 };
 
-export function SpierPaneel({ selectie, actieveBeweging, actiefDeel, onKiesBeweging }: Props) {
+function DoorzichtigKnop({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="shrink-0 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-sm hover:border-[#D85A30]"
+    >
+      Maak doorzichtig
+    </button>
+  );
+}
+
+export function SpierPaneel({ selectie, actieveBeweging, actiefDeel, onKiesBeweging, onMaakDoorzichtig }: Props) {
   if (!selectie) {
     return (
       <div className="flex h-full items-center justify-center p-8 text-center text-stone-500">
@@ -29,6 +42,11 @@ export function SpierPaneel({ selectie, actieveBeweging, actiefDeel, onKiesBeweg
         {spier && <p className="text-stone-600">{spier.nederlands}</p>}
         {mesh && <p className="text-sm text-stone-500">{mesh.engels}</p>}
         <p className="mt-3 inline-block rounded bg-stone-100 px-2 py-1 text-sm text-stone-600">Nog niet uitgewerkt</p>
+        {onMaakDoorzichtig && (
+          <div className="mt-3">
+            <DoorzichtigKnop onClick={onMaakDoorzichtig} />
+          </div>
+        )}
       </div>
     );
   }
@@ -39,7 +57,10 @@ export function SpierPaneel({ selectie, actieveBeweging, actiefDeel, onKiesBeweg
   return (
     <article className="space-y-3 p-4 text-[15px] leading-snug text-stone-800">
       <header>
-        <h2 className="text-xl font-semibold text-stone-900">{spier.latijn}</h2>
+        <div className="flex items-start justify-between gap-2">
+          <h2 className="text-xl font-semibold text-stone-900">{spier.latijn}</h2>
+          {onMaakDoorzichtig && <DoorzichtigKnop onClick={onMaakDoorzichtig} />}
+        </div>
         <p className="text-stone-600">
           <span>{spier.nederlands}</span>
           <span className="text-stone-400"> — </span>

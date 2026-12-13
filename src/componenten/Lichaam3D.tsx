@@ -1,20 +1,27 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
-import { Mesh, MeshStandardMaterial } from "three";
+import { Box3, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import { basisNaam } from "../data";
+import { cameraDoel, kiesKant, type Focus, type V3 } from "./camera";
 import { kleurVoorMesh } from "./kleuren";
 import { infoVan, spierUitTreffers, type MeshInfo as Info } from "./treffer";
 
 const MODEL = "/models/lichaam.glb";
 
-type Props = { geselecteerd: Set<string>; onKlik: (zaNaam: string) => void };
+type Props = { geselecteerd: Set<string>; doorzichtig: Set<string>; focus: Focus | null; onKlik: (zaNaam: string) => void };
+
+const VLUCHT_SECONDEN = 0.8;
+const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+type Vlucht = { van: { positie: V3; doel: V3 }; naar: { positie: V3; doel: V3 }; t: number };
 
 function Geladen({ onGeladen }: { onGeladen: () => void }) {
   useEffect(onGeladen, [onGeladen]);
   return null;
 }
 
-function Model({ geselecteerd, onKlik }: Props) {
+function Model({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
   const { scene } = useGLTF(MODEL, false, true);
 
   // Eén eigen materiaal per mesh, zodat we elke mesh los kunnen kleuren.
@@ -36,16 +43,61 @@ function Model({ geselecteerd, onKlik }: Props) {
     return lijst;
   }, [scene]);
 
+  const { camera } = useThree();
+  const controls = useThree((st) => st.controls) as OrbitControlsImpl | null;
+  const vlucht = useRef<Vlucht | null>(null);
+
+  // Bij een nieuw volgnummer: bereken de box van de gekozen kant en start de vlucht.
+  const laatsteNr = useRef(0);
+  useEffect(() => {
+    if (!focus || focus.volgnummer === laatsteNr.current || !controls) return;
+    laatsteNr.current = focus.volgnummer;
+    const namen = new Set(focus.basisnamen);
+    const kandidaten = meshes.filter((m) => namen.has(basisNaam(m.info.zaNaam)));
+    const kant = new Set(kiesKant(kandidaten.map((m) => m.info.zaNaam)));
+    const box = new Box3();
+    for (const m of kandidaten) if (kant.has(m.info.zaNaam)) box.expandByObject(m.mesh);
+    if (box.isEmpty()) return;
+    const huidig = {
+      positie: camera.position.toArray() as V3,
+      doel: controls.target.toArray() as V3,
+    };
+    const naar = cameraDoel({ min: box.min.toArray() as V3, max: box.max.toArray() as V3 }, huidig, focus.aanzicht);
+    vlucht.current = { van: huidig, naar, t: 0 };
+  }, [focus, meshes, camera, controls]);
+
+  // De gebruiker pakt de muis: de vlucht stopt.
+  useEffect(() => {
+    if (!controls) return;
+    const stop = () => {
+      vlucht.current = null;
+    };
+    controls.addEventListener("start", stop);
+    return () => controls.removeEventListener("start", stop);
+  }, [controls]);
+
+  useFrame(({ camera: cam }, dt) => {
+    const v = vlucht.current;
+    if (!v || !controls) return;
+    v.t = Math.min(1, v.t + dt / VLUCHT_SECONDEN);
+    const f = ease(v.t);
+    const meng = (a: V3, b: V3) => new Vector3(...a).lerp(new Vector3(...b), f);
+    cam.position.copy(meng(v.van.positie, v.naar.positie));
+    controls.target.copy(meng(v.van.doel, v.naar.doel));
+    controls.update();
+    if (v.t >= 1) vlucht.current = null;
+  });
+
   useEffect(() => {
     for (const { info, mat } of meshes) {
-      const { kleur, dekking } = kleurVoorMesh(info, geselecteerd);
+      const { kleur, dekking } = kleurVoorMesh(info, geselecteerd, doorzichtig);
       mat.color.set(kleur);
       mat.opacity = dekking;
       mat.transparent = dekking < 1;
       mat.depthWrite = dekking === 1;
       mat.needsUpdate = true;
     }
-  }, [meshes, geselecteerd]);
+  }, [meshes, geselecteerd, doorzichtig]);
 
   const neer = useRef<{ x: number; y: number } | null>(null);
 
@@ -61,14 +113,14 @@ function Model({ geselecteerd, onKlik }: Props) {
     if (!start) return;
     const verschuiving = Math.hypot(e.nativeEvent.clientX - start.x, e.nativeEvent.clientY - start.y);
     if (verschuiving >= 5) return; // draaien, geen klik
-    const zaNaam = spierUitTreffers(e.intersections);
+    const zaNaam = spierUitTreffers(e.intersections, doorzichtig);
     if (zaNaam) onKlik(zaNaam);
   };
 
   return <primitive object={scene} onPointerDown={opNeer} onPointerUp={opOp} />;
 }
 
-export function Lichaam3D({ geselecteerd, onKlik }: Props) {
+export function Lichaam3D({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
   const [geladen, setGeladen] = useState(false);
   const klaar = useMemo(() => () => setGeladen(true), []);
   return (
@@ -84,10 +136,10 @@ export function Lichaam3D({ geselecteerd, onKlik }: Props) {
         <directionalLight position={[2, 1, -2]} intensity={0.5} />
         {/* Suspense-fallback binnen het canvas is leeg; de tekst staat als overlay erboven (zie hieronder). */}
         <Suspense fallback={null}>
-          <Model geselecteerd={geselecteerd} onKlik={onKlik} />
+          <Model geselecteerd={geselecteerd} doorzichtig={doorzichtig} focus={focus} onKlik={onKlik} />
           <Geladen onGeladen={klaar} />
         </Suspense>
-        <OrbitControls target={[-0.17, 1.2, 0]} enableDamping minDistance={0.3} maxDistance={4} />
+        <OrbitControls makeDefault target={[-0.17, 1.2, 0]} enableDamping minDistance={0.3} maxDistance={4} />
       </Canvas>
       {!geladen && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

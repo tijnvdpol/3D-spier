@@ -3,8 +3,24 @@ import { describe, expect, test, vi } from "vitest";
 
 // jsdom heeft geen WebGL: vervang het 3D-lichaam door knoppen die een klik op een mesh nabootsen.
 vi.mock("../src/componenten/Lichaam3D", () => ({
-  Lichaam3D: ({ onKlik, geselecteerd }: { onKlik: (z: string) => void; geselecteerd: Set<string> }) => (
-    <div data-testid="lichaam" data-geselecteerd={[...geselecteerd].sort().join("|")}>
+  Lichaam3D: ({
+    onKlik,
+    geselecteerd,
+    doorzichtig,
+    focus,
+  }: {
+    onKlik: (z: string) => void;
+    geselecteerd: Set<string>;
+    doorzichtig: Set<string>;
+    focus: { basisnamen: string[]; volgnummer: number } | null;
+  }) => (
+    <div
+      data-testid="lichaam"
+      data-geselecteerd={[...geselecteerd].sort().join("|")}
+      data-doorzichtig={[...doorzichtig].sort().join("|")}
+      data-focus={focus?.basisnamen.join("|") ?? ""}
+      data-focus-nr={focus?.volgnummer ?? 0}
+    >
       {["Temporalis muscle.l", "Acromial part of deltoid muscle.r", "Brachialis muscle.l"].map((z) => (
         <button key={z} onClick={() => onKlik(z)}>3D: {z}</button>
       ))}
@@ -69,5 +85,55 @@ describe("App", () => {
     expect(screen.getByTestId("lichaam").dataset.geselecteerd).toBe("Temporalis muscle");
     expect(within(lijst()).getAllByRole("button", { pressed: false }).length).toBe(8);
     expect(within(lijst()).queryAllByRole("button", { pressed: true })).toHaveLength(0);
+  });
+
+  describe("doorzichtig maken en focus", () => {
+    const lichaam = () => screen.getByTestId("lichaam");
+    const kiesLat = () => {
+      fireEvent.click(within(lijst()).getByRole("button", { name: /Schouder, borst en bovenrug/ }));
+      kiesInLijst(/^Musculus latissimus dorsi/);
+    };
+
+    test("kiezen in de lijst zet de focus; Maak doorzichtig leegt de selectie", () => {
+      render(<App />);
+      kiesLat();
+      expect(lichaam().dataset.focus).toBe("Latissimus dorsi muscle");
+      fireEvent.click(screen.getByRole("button", { name: "Maak doorzichtig" }));
+      expect(lichaam().dataset.doorzichtig).toBe("Latissimus dorsi muscle");
+      expect(lichaam().dataset.geselecteerd).toBe("");
+      expect(screen.getByText("Klik op een spier om te zien wat hij doet")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Alles zichtbaar (1)" })).toBeInTheDocument();
+    });
+
+    test("kiezen via de zoeker haalt de spier uit doorzichtig en verhoogt het volgnummer", () => {
+      render(<App />);
+      kiesLat();
+      fireEvent.click(screen.getByRole("button", { name: "Maak doorzichtig" }));
+      const nr = Number(lichaam().dataset.focusNr);
+      const zoeker = screen.getByRole("searchbox", { name: "Zoek een spier" });
+      fireEvent.change(zoeker, { target: { value: "lats" } });
+      fireEvent.keyDown(zoeker, { key: "Enter" });
+      expect(lichaam().dataset.doorzichtig).toBe("");
+      expect(Number(lichaam().dataset.focusNr)).toBeGreaterThan(nr);
+      expect(screen.queryByRole("button", { name: /Alles zichtbaar/ })).toBeNull();
+    });
+
+    test("een klik in 3D verandert de focus niet", () => {
+      render(<App />);
+      kiesLat();
+      const nr = lichaam().dataset.focusNr;
+      fireEvent.click(screen.getByRole("button", { name: "3D: Brachialis muscle.l" }));
+      expect(lichaam().dataset.focusNr).toBe(nr);
+    });
+
+    test("onbekende spier kan ook doorzichtig; Alles zichtbaar verdwijnt na gebruik", () => {
+      render(<App />);
+      fireEvent.click(screen.getByRole("button", { name: "3D: Temporalis muscle.l" }));
+      fireEvent.click(screen.getByRole("button", { name: "Maak doorzichtig" }));
+      expect(lichaam().dataset.doorzichtig).toBe("Temporalis muscle");
+      fireEvent.click(screen.getByRole("button", { name: "Alles zichtbaar (1)" }));
+      expect(lichaam().dataset.doorzichtig).toBe("");
+      expect(screen.queryByRole("button", { name: /Alles zichtbaar/ })).toBeNull();
+    });
   });
 });

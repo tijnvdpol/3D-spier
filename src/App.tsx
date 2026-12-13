@@ -1,17 +1,20 @@
 import { useCallback, useMemo, useState } from "react";
 import { Foutgrens } from "./componenten/Foutgrens";
+import type { Focus } from "./componenten/camera";
 import { Lichaam3D } from "./componenten/Lichaam3D";
 import { SpierLijst } from "./componenten/SpierLijst";
 import { SpierZoeker } from "./componenten/SpierZoeker";
 import { SpierPaneel } from "./componenten/SpierPaneel";
 import type { Zoekresultaat } from "./data/zoeken";
-import { basisNaam, deelIdVoorMesh, getSpier, meshesVoorSpier, rollenVan, spierVoorMesh, type Selectie } from "./data";
+import { basisNaam, type Aanzicht, deelIdVoorMesh, getSpier, meshesVoorSpier, rollenVan, spierVoorMesh, type Selectie } from "./data";
 
 type Actief = { bewegingId: string; deelId?: string } | null;
 
 export default function App() {
   const [selectie, setSelectie] = useState<Selectie>(null);
   const [actief, setActief] = useState<Actief>(null);
+  const [doorzichtig, setDoorzichtig] = useState<Set<string>>(() => new Set());
+  const [focus, setFocus] = useState<Focus | null>(null);
 
   const kiesSpier = useCallback((spierId: string, deelId?: string) => {
     const spier = getSpier(spierId);
@@ -21,6 +24,25 @@ export default function App() {
     setSelectie({ soort: "spier", spierId });
     setActief(rol ? { bewegingId: rol.beweging, deelId: rol.deelId } : null);
   }, []);
+
+  /** Kiezen via lijst of zoeker: de camera vliegt erheen en de spier wordt weer zichtbaar. */
+  const kiesMetFocus = useCallback(
+    (basisnamen: string[], aanzicht?: Aanzicht) => {
+      setDoorzichtig((d) => (basisnamen.some((n) => d.has(n)) ? new Set([...d].filter((n) => !basisnamen.includes(n))) : d));
+      setFocus((f) => ({ basisnamen, aanzicht, volgnummer: (f?.volgnummer ?? 0) + 1 }));
+    },
+    [],
+  );
+
+  const kiesUitLijst = useCallback(
+    (spierId: string) => {
+      const spier = getSpier(spierId);
+      if (!spier) return;
+      kiesSpier(spierId);
+      kiesMetFocus(meshesVoorSpier(spier), spier.aanzicht);
+    },
+    [kiesSpier, kiesMetFocus],
+  );
 
   const opKlik = useCallback(
     (zaNaam: string) => {
@@ -36,13 +58,14 @@ export default function App() {
 
   const opZoekKies = useCallback(
     (r: Zoekresultaat) => {
-      if (r.soort === "spier") kiesSpier(r.spierId);
+      if (r.soort === "spier") kiesUitLijst(r.spierId);
       else {
         setSelectie({ soort: "onbekend", zaNaam: r.basisNaam });
         setActief(null);
+        kiesMetFocus([r.basisNaam]);
       }
     },
-    [kiesSpier],
+    [kiesUitLijst, kiesMetFocus],
   );
 
   const geselecteerd = useMemo(() => {
@@ -54,6 +77,13 @@ export default function App() {
     return new Set<string>();
   }, [selectie]);
 
+  const maakDoorzichtig = useCallback(() => {
+    if (geselecteerd.size === 0) return;
+    setDoorzichtig((d) => new Set([...d, ...geselecteerd]));
+    setSelectie(null);
+    setActief(null);
+  }, [geselecteerd]);
+
   return (
     <div className="grid h-screen grid-cols-[minmax(0,1fr)_minmax(380px,40%)] overflow-hidden bg-[#F7F4EE] text-stone-900">
       <main className="relative min-h-0">
@@ -64,7 +94,7 @@ export default function App() {
             </div>
           }
         >
-          <Lichaam3D geselecteerd={geselecteerd} onKlik={opKlik} />
+          <Lichaam3D geselecteerd={geselecteerd} doorzichtig={doorzichtig} focus={focus} onKlik={opKlik} />
         </Foutgrens>
         <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
           <h1 className="mb-2 text-lg font-semibold text-stone-800">
@@ -72,9 +102,18 @@ export default function App() {
           </h1>
           <div className="pointer-events-auto flex max-w-md flex-col gap-2">
             <SpierZoeker onKies={opZoekKies} />
-            <SpierLijst geselecteerdId={selectie?.soort === "spier" ? selectie.spierId : null} onKies={(id) => kiesSpier(id)} />
+            <SpierLijst geselecteerdId={selectie?.soort === "spier" ? selectie.spierId : null} onKies={kiesUitLijst} />
           </div>
         </div>
+        {doorzichtig.size > 0 && (
+          <button
+            type="button"
+            onClick={() => setDoorzichtig(new Set())}
+            className="absolute top-3 right-3 rounded-md border border-stone-300 bg-white/95 px-2.5 py-1.5 text-sm shadow hover:border-[#D85A30]"
+          >
+            Alles zichtbaar ({doorzichtig.size})
+          </button>
+        )}
         <p className="pointer-events-none absolute bottom-2 left-3 text-xs text-stone-500">Bron: Z-Anatomy – CC BY-SA 4.0</p>
         <p className="pointer-events-none absolute right-3 bottom-2 text-xs text-stone-400">slepen = draaien · scrollen = zoomen · klik = spier kiezen</p>
       </main>
@@ -84,6 +123,7 @@ export default function App() {
           actieveBeweging={actief?.bewegingId ?? null}
           actiefDeel={actief?.deelId}
           onKiesBeweging={(bewegingId, deelId) => setActief({ bewegingId, deelId })}
+          onMaakDoorzichtig={maakDoorzichtig}
         />
       </aside>
     </div>
