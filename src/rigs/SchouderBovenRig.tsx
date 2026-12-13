@@ -7,10 +7,11 @@ import { Bot, BOT, BOTRAND, Gewricht, klem, schaal, Spieren, type RigProps } fro
  *  0 = zijwaarts, 90 = naar voren. */
 export function SchouderBovenRig({ as, hoek, uitgelicht, meedoen, fractie }: RigProps & { as: "rotatie" | "horizontaal" }) {
   const rotatie = as === "rotatie";
-  const kop = rotatie ? { x: 210, y: 70 } : { x: 175, y: 45 };
+  // Horizontaal: de gestrekte arm (210 px) op schaal 0,75 loopt van -20° (y ≈ 18) tot 90° (y ≈ 230) en tot x ≈ 308 bij 0°.
+  const kop = rotatie ? { x: 210, y: 70 } : { x: 150, y: 72 };
   const pose = schouderBoven(as, hoek, kop);
-  const punt = rotatie ? (p: { x: number; y: number }) => p : schaal(kop, 0.6);
-  const k = rotatie ? 1 : 0.6;
+  const k = rotatie ? 1 : 0.75;
+  const punt = rotatie ? (p: { x: number; y: number }) => p : schaal(kop, k);
   const f = fractie ?? klem(rotatie ? (hoek >= 0 ? hoek / 60 : -hoek / 80) : hoek / 110);
   const mid = punt({ x: kop.x - 75, y: kop.y });
   const e = punt(pose.segmenten.onderarm?.[0] ?? kop);

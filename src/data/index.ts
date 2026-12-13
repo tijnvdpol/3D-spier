@@ -48,6 +48,11 @@ export function deelIdVoorMesh(zaNaam: string): string | undefined {
   return undefined;
 }
 
+/** Aantal spieren in een verzameling mesh-basisnamen: de meshes van één uitgewerkte spier tellen samen als één,
+ *  elke andere basisnaam telt apart. */
+export const aantalSpieren = (basisnamen: Iterable<string>): number =>
+  new Set([...basisnamen].map((n) => spierVoorMesh(n)?.id ?? `mesh:${n}`)).size;
+
 export const meshesVoorSpier = (spier: Spier): string[] => [
   ...spier.meshIds,
   ...(spier.delen ?? []).flatMap((d) => d.meshIds),

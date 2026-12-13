@@ -126,6 +126,17 @@ describe("App", () => {
       expect(lichaam().dataset.focusNr).toBe(nr);
     });
 
+    test("Alles zichtbaar telt spieren, niet meshes: deltoideus (drie delen) plus een onbekende spier is 2", () => {
+      render(<App />);
+      kiesInLijst(/^Musculus deltoideus/);
+      fireEvent.click(screen.getByRole("button", { name: "Maak doorzichtig" }));
+      expect(lichaam().dataset.doorzichtig.split("|")).toHaveLength(3);
+      expect(screen.getByRole("button", { name: "Alles zichtbaar (1)" })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "3D: Temporalis muscle.l" }));
+      fireEvent.click(screen.getByRole("button", { name: "Maak doorzichtig" }));
+      expect(screen.getByRole("button", { name: "Alles zichtbaar (2)" })).toBeInTheDocument();
+    });
+
     test("onbekende spier kan ook doorzichtig; Alles zichtbaar verdwijnt na gebruik", () => {
       render(<App />);
       fireEvent.click(screen.getByRole("button", { name: "3D: Temporalis muscle.l" }));

@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import meshNamen from "../src/data/meshNamen.json";
 import { latijnseNamen } from "../src/data/namen";
 import {
+  aantalSpieren,
   alleBewegingen,
   alleSpieren,
   basisNaam,
@@ -45,6 +46,12 @@ describe("namen", () => {
   test("elke meshId bestaat in het model", () => {
     const basis = new Set(meshNamen.map((m) => basisNaam(m.naam)));
     for (const s of alleSpieren) for (const id of meshesVoorSpier(s)) expect(basis).toContain(id);
+  });
+
+  test("aantalSpieren telt een spier met delen één keer en een onbekende mesh apart", () => {
+    expect(aantalSpieren([])).toBe(0);
+    expect(aantalSpieren(meshesVoorSpier(getSpier("deltoideus")!))).toBe(1);
+    expect(aantalSpieren([...meshesVoorSpier(getSpier("trapezius")!), "Temporalis muscle", "Masseter muscle"])).toBe(3);
   });
 
   test("meshesVoorSpier bevat spier en delen", () => {

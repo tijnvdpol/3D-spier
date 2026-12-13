@@ -70,7 +70,7 @@ export function Spieren({
   meedoen: RigProps["meedoen"];
   fractie: number;
   punt?: (p: Punt) => Punt;
-  /** rigSpierId's van spieren die vóór het getekende vlak lopen: gestippeld, met "(voorkant)" bij de uitgelichte. */
+  /** rigSpierId's van spieren die vóór het getekende vlak lopen: gestippeld. De rig zet zelf een legenda. */
   gestippeld?: string[];
 }) {
   const lijst = meedoen.some((m) => m.rigSpierId === uitgelicht)
@@ -102,19 +102,6 @@ export function Spieren({
           />
         );
       })}
-      {u && gestippeld.includes(uitgelicht) && (
-        <text
-          x={(punt(ankerPositie(pose, u.oorsprong)).x + punt(ankerPositie(pose, u.aanhechting)).x) / 2 + 10}
-          y={(punt(ankerPositie(pose, u.oorsprong)).y + punt(ankerPositie(pose, u.aanhechting)).y) / 2 - 10}
-          fontSize={11}
-          fill="#7a2e16"
-          stroke="#fff"
-          strokeWidth={3}
-          paintOrder="stroke"
-        >
-          (voorkant)
-        </text>
-      )}
       {u && (
         <>
           <AnkerStip p={punt(ankerPositie(pose, u.oorsprong))} weg={punt(ankerPositie(pose, u.aanhechting))} label="oorsprong" />

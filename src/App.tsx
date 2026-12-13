@@ -6,7 +6,7 @@ import { SpierLijst } from "./componenten/SpierLijst";
 import { SpierZoeker } from "./componenten/SpierZoeker";
 import { SpierPaneel } from "./componenten/SpierPaneel";
 import type { Zoekresultaat } from "./data/zoeken";
-import { basisNaam, type Aanzicht, deelIdVoorMesh, getSpier, meshesVoorSpier, rollenVan, spierVoorMesh, type Selectie } from "./data";
+import { aantalSpieren, basisNaam, type Aanzicht, deelIdVoorMesh, getSpier, meshesVoorSpier, rollenVan, spierVoorMesh, type Selectie } from "./data";
 
 type Actief = { bewegingId: string; deelId?: string } | null;
 
@@ -111,7 +111,7 @@ export default function App() {
             onClick={() => setDoorzichtig(new Set())}
             className="absolute top-3 right-3 rounded-md border border-stone-300 bg-white/95 px-2.5 py-1.5 text-sm shadow hover:border-[#D85A30]"
           >
-            Alles zichtbaar ({doorzichtig.size})
+            Alles zichtbaar ({aantalSpieren(doorzichtig)})
           </button>
         )}
         <p className="pointer-events-none absolute bottom-2 left-3 text-xs text-stone-500">Bron: Z-Anatomy – CC BY-SA 4.0</p>

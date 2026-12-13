@@ -1,6 +1,6 @@
 import { ankersSchouderblad } from "./ankers";
 import { schouderbladPose, WERVELKOLOM } from "./geometrie";
-import { Bot, BOT, BOTRAND, klem, Spieren, type RigProps } from "./gedeeld";
+import { Bot, BOT, BOTRAND, klem, KORAAL, Spieren, type RigProps } from "./gedeeld";
 
 /** Voorzijde van het schouderblad: deze spieren lopen vóór het getekende vlak. */
 const VOORKANT = ["pectoralis-minor", "serratus-anterior"];
@@ -33,6 +33,14 @@ export function SchouderbladRig({ as, hoek, uitgelicht, meedoen, fractie }: RigP
       <polygon points={`${s.x},${s.y} ${i.x},${i.y} ${a.x},${a.y}`} fill={BOT} stroke={BOTRAND} strokeWidth={1.5} strokeLinejoin="round" />
       <line x1={wortel.x} y1={wortel.y} x2={a.x} y2={a.y} stroke={BOTRAND} strokeWidth={3} strokeLinecap="round" />
       <Spieren pose={pose} ankers={ankersSchouderblad} uitgelicht={uitgelicht} meedoen={meedoen} fractie={klem(f)} gestippeld={VOORKANT} />
+      {/* Legenda linksboven (links van de wervelkolom is de tekening leeg), zodat hij niet tussen de ankerlabels staat. */}
+      {VOORKANT.includes(uitgelicht) && (
+        <g data-legenda="voorkant">
+          <line x1={10} y1={15} x2={30} y2={15} stroke={KORAAL} strokeWidth={2} strokeDasharray="4 3" />
+          <text x={35} y={19} fontSize={11} fill="#7a2e16">(voorkant)</text>
+          <text x={10} y={33} fontSize={10} fill="#6b7280">vóór het schouderblad</text>
+        </g>
+      )}
     </svg>
   );
 }

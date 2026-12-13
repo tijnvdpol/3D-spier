@@ -5,8 +5,10 @@ export function SpierZoeker({ onKies }: { onKies: (r: Zoekresultaat) => void }) 
   const id = useId();
   const [term, setTerm] = useState("");
   const [actief, setActief] = useState(0);
+  /** Na het verlaten van het veld (klik elders) is de lijst dicht, tot het veld weer focus krijgt. */
+  const [verlaten, setVerlaten] = useState(false);
   const resultaten = useMemo(() => zoek(term), [term]);
-  const open = term.trim().length >= 2;
+  const open = term.trim().length >= 2 && !verlaten;
 
   const kies = (r: Zoekresultaat) => {
     onKies(r);
@@ -43,7 +45,10 @@ export function SpierZoeker({ onKies }: { onKies: (r: Zoekresultaat) => void }) 
         onChange={(e) => {
           setTerm(e.target.value);
           setActief(0);
+          setVerlaten(false);
         }}
+        onFocus={() => setVerlaten(false)}
+        onBlur={() => setVerlaten(true)}
         onKeyDown={opToets}
         aria-controls={open && resultaten.length ? `${id}-lijst` : undefined}
         aria-activedescendant={open && resultaten.length ? `${id}-${actief}` : undefined}

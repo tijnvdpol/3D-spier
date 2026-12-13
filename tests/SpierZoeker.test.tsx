@@ -40,4 +40,23 @@ describe("SpierZoeker", () => {
     fireEvent.keyDown(veld(), { key: "Escape" });
     expect(veld()).toHaveValue("");
   });
+
+  test("de lijst sluit als het veld de focus verliest en komt terug bij opnieuw focussen", () => {
+    render(<SpierZoeker onKies={() => {}} />);
+    fireEvent.focus(veld());
+    fireEvent.change(veld(), { target: { value: "teres" } });
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    fireEvent.blur(veld());
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(veld()).toHaveValue("teres");
+    fireEvent.focus(veld());
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  test("ook de melding zonder resultaat sluit bij het verlaten van het veld", () => {
+    render(<SpierZoeker onKies={() => {}} />);
+    fireEvent.change(veld(), { target: { value: "xyz" } });
+    fireEvent.blur(veld());
+    expect(screen.queryByText("Geen spier gevonden")).toBeNull();
+  });
 });
