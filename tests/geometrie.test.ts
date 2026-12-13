@@ -1,7 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { activatie, ankerPositie, armVoor, armZij, onderarmRotatie, roteer, spierLengte, spierPad, type ArmPose } from "../src/rigs/geometrie";
+import {
+  activatie, ankerPositie, armVoor, armZij, onderarmRotatie, roteer, schouderBoven, schouderbladPose, spierLengte, spierPad, type ArmPose,
+} from "../src/rigs/geometrie";
 import { ankersVoor, ankersZij } from "../src/rigs/ankers";
-import { alleSpieren, getBeweging, rigSpierId, rollenVan } from "../src/data";
+import { spierLengteInRig } from "../src/rigs/lengte";
+import { alleBewegingen, deelnemers, getBeweging, rigSpierId } from "../src/data";
 
 const L = (id: string, p: ArmPose) => spierLengte(p, ankersZij[id]);
 const dichtbij = (a: { x: number; y: number }, b: { x: number; y: number }) => {
@@ -90,15 +93,43 @@ describe("spieren werken in de juiste richting", () => {
     expect(activatie(1, "helper")).toBe(0.5);
     expect(activatie(0.5, "hoofdbeweger")).toBe(0.5);
   });
+});
 
-  // vervangen door de richtingstest in taak 4
-  test.skip("elke rig-spier heeft ankers in de rig van zijn bewegingen", () => {
-    for (const s of alleSpieren)
-      for (const r of rollenVan(s)) {
-        const rig = getBeweging(r.beweging)!.rig;
-        const id = rigSpierId(s.id, r.deelId);
-        if (rig.startsWith("arm-zij")) expect(ankersZij[id], `${id} zij`).toBeDefined();
-        if (rig === "arm-voor-schouder") expect(ankersVoor[id], `${id} voor`).toBeDefined();
-      }
+describe("rigs van fase 2a", () => {
+  test("schouderBoven: rotatie draait de onderarm naar buiten (+x), horizontaal naar voren (+y)", () => {
+    const r0 = schouderBoven("rotatie", 0), r60 = schouderBoven("rotatie", 60), rMin = schouderBoven("rotatie", -80);
+    expect(r0.hand.x).toBeCloseTo(r0.kop.x); expect(r0.hand.y).toBeGreaterThan(r0.kop.y);
+    expect(r60.hand.x).toBeGreaterThan(r0.kop.x); expect(rMin.hand.x).toBeLessThan(r0.kop.x);
+    const h0 = schouderBoven("horizontaal", 0), h90 = schouderBoven("horizontaal", 90);
+    expect(h0.hand.y).toBeCloseTo(h0.kop.y); expect(h0.hand.x).toBeGreaterThan(h0.kop.x);
+    expect(h90.hand.x).toBeCloseTo(h90.kop.x); expect(h90.hand.y).toBeGreaterThan(h90.kop.y);
   });
+  test("schouderbladPose: elevatie omhoog, retractie mediaal, rotatie draait de angulus inferior lateraal", () => {
+    const rust = schouderbladPose({});
+    expect(schouderbladPose({ elevatie: 30 }).acromion.y).toBeLessThan(rust.acromion.y);
+    expect(schouderbladPose({ retractie: 20 }).angulusInferior.x).toBeLessThan(rust.angulusInferior.x);
+    expect(schouderbladPose({ retractie: -25 }).angulusInferior.x).toBeGreaterThan(rust.angulusInferior.x);
+    const rot = schouderbladPose({ rotatie: 60 });
+    expect(rot.angulusInferior.x).toBeGreaterThan(rust.angulusInferior.x);
+    expect(rot.acromion.y).toBeLessThan(rust.acromion.y);
+  });
+  test("armZij vult de segmenten", () => {
+    const p = armZij(30, 40);
+    expect(p.segmenten.bovenarm).toEqual([p.schouder, p.elleboog]);
+    expect(p.segmenten.onderarm).toEqual([p.elleboog, p.pols]);
+  });
+  // De algemene richtingstest: elke deelnemer wordt korter bij zijn eigen beweging.
+  const gevallen = alleBewegingen.flatMap((b) => deelnemers(b.id).map((d) => [b.id, rigSpierId(d.spier.id, d.deelId)] as const));
+  const wordtKorter = (bewegingId: string, id: string) => {
+    const b = getBeweging(bewegingId)!;
+    const l0 = spierLengteInRig(b.rig, id, b.bereik[0]), l1 = spierLengteInRig(b.rig, id, b.bereik[1]);
+    expect(l0, `ankers voor ${id} in ${b.rig}`).toBeDefined();
+    expect(l1!).toBeLessThan(l0! - 1); // minstens 1 px: zichtbaar in de rig
+  };
+  // Bekende uitzondering (taak 4): de pectoralis minor trekt het schouderblad naar voren, om de borstkas heen. Die beweging
+  // gaat de diepte in. In het achteraanzicht schuift de ravenbek bij protractie alleen naar lateraal, weg van de ribben 3–5,
+  // die mediaal ervan liggen. Geen anatomisch juist anker maakt hem daar korter. test.fails: wordt rood zodra het wel lukt.
+  const uitzondering = (bewegingId: string, id: string) => bewegingId === "schouderblad-protractie" && id === "pectoralis-minor";
+  test.each(gevallen.filter(([b, id]) => !uitzondering(b, id)))("%s: %s wordt korter", wordtKorter);
+  test.fails.each(gevallen.filter(([b, id]) => uitzondering(b, id)))("%s: %s wordt korter (bekende uitzondering)", wordtKorter);
 });

@@ -1,4 +1,4 @@
-import { activatie, ankerPositie, spierPad, type ArmPose, type Punt, type SpierAnkers } from "./geometrie";
+import { activatie, ankerPositie, spierPad, type Pose, type Punt, type SpierAnkers } from "./geometrie";
 
 export type Rol = "hoofdbeweger" | "helper";
 export type RigProps = {
@@ -64,7 +64,7 @@ export function AnkerStip({ p, label, weg }: { p: Punt; label: string; weg?: Pun
 export function Spieren({
   pose, ankers, uitgelicht, meedoen, fractie, punt = (p) => p,
 }: {
-  pose: ArmPose;
+  pose: Pose;
   ankers: Record<string, SpierAnkers>;
   uitgelicht: string;
   meedoen: RigProps["meedoen"];

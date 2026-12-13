@@ -1,24 +1,19 @@
-import { activatie, onderarmRotatie } from "./geometrie";
+import { activatie, onderarmRotatie, onderarmSpier } from "./geometrie";
 import { AnkerStip, Bot, GRIJS, Gewricht, klem, KORAAL, type RigProps } from "./gedeeld";
 
 /** Vooraanzicht van de onderarm. 0 = handpalm omlaag (radius kruist ulna), 160 = handpalm omhoog. */
 export function OnderarmRotatieRig({ hoek, uitgelicht, meedoen, fractie }: RigProps) {
   const { ulna, radius, handpalmZichtbaar } = onderarmRotatie(hoek);
   const f = klem(fractie ?? hoek / 160);
-  const opgerold = 1 - klem(hoek / 160); // hoe ver de bicepspees om het spaakbeen gewikkeld is
   const elleboog = { x: (ulna[0].x + radius[0].x) / 2, y: ulna[0].y - 6 };
   const pols = { x: (ulna[1].x + radius[1].x) / 2, y: ulna[1].y };
 
-  // Tuberositas radii: draait mee met het spaakbeen, van achter (geproneerd) naar voren-mediaal (gesupineerd).
-  const tub = { x: radius[0].x - 4 + 10 * opgerold, y: radius[0].y + 22 };
-  const oorsprong = { x: 176, y: 8 };
+  // Pees naar de tuberositas radii, die met het spaakbeen meedraait (zie onderarmSpier).
+  const { oorsprong, aanhechting: tub, pad: biceps } = onderarmSpier(hoek, "biceps-brachii")!;
   const rol = meedoen.find((m) => m.rigSpierId === "biceps-brachii")?.rol ?? "hoofdbeweger";
   const act = activatie(f, rol);
   const isU = uitgelicht === "biceps-brachii";
   const toon = isU || meedoen.some((m) => m.rigSpierId === "biceps-brachii");
-  const biceps =
-    `M ${oorsprong.x} ${oorsprong.y} C ${oorsprong.x} 40, ${tub.x + 4 + 34 * opgerold} ${tub.y - 30 + 8 * opgerold}, ` +
-    `${tub.x + 30 * opgerold} ${tub.y + 2} S ${tub.x - 10 * opgerold} ${tub.y + 14 * opgerold}, ${tub.x} ${tub.y}`;
 
   return (
     <svg viewBox="0 0 320 260" role="img" aria-label={`Onderarm van voren, ${Math.round(hoek)}° gedraaid`} className="h-full w-full">
