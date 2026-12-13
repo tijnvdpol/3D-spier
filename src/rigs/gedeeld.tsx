@@ -62,7 +62,7 @@ export function AnkerStip({ p, label, weg }: { p: Punt; label: string; weg?: Pun
 
 /** Tekent de deelnemende spieren (grijs) en de uitgelichte spier (koraal) met oorsprong en aanhechting. */
 export function Spieren({
-  pose, ankers, uitgelicht, meedoen, fractie, punt = (p) => p,
+  pose, ankers, uitgelicht, meedoen, fractie, punt = (p) => p, gestippeld = [],
 }: {
   pose: Pose;
   ankers: Record<string, SpierAnkers>;
@@ -70,6 +70,8 @@ export function Spieren({
   meedoen: RigProps["meedoen"];
   fractie: number;
   punt?: (p: Punt) => Punt;
+  /** rigSpierId's van spieren die vóór het getekende vlak lopen: gestippeld, met "(voorkant)" bij de uitgelichte. */
+  gestippeld?: string[];
 }) {
   const lijst = meedoen.some((m) => m.rigSpierId === uitgelicht)
     ? meedoen
@@ -85,6 +87,7 @@ export function Spieren({
         const i = punt(ankerPositie(pose, a.aanhechting));
         const isU = m.rigSpierId === uitgelicht;
         const act = activatie(fractie, m.rol);
+        const stip = gestippeld.includes(m.rigSpierId);
         return (
           <path
             key={m.rigSpierId}
@@ -92,12 +95,26 @@ export function Spieren({
             data-uitgelicht={isU ? "true" : "false"}
             d={spierPad(o, i, act)}
             fill={isU ? KORAAL : GRIJS}
-            fillOpacity={isU ? 0.35 + 0.65 * act : 0.45}
-            stroke={isU ? "#9c3a1a" : "none"}
-            strokeWidth={isU ? 1 : 0}
+            fillOpacity={isU ? (stip ? 0.25 + 0.5 * act : 0.35 + 0.65 * act) : stip ? 0.25 : 0.45}
+            stroke={isU ? "#9c3a1a" : stip ? GRIJS : "none"}
+            strokeWidth={isU || stip ? 1 : 0}
+            strokeDasharray={stip ? "4 3" : undefined}
           />
         );
       })}
+      {u && gestippeld.includes(uitgelicht) && (
+        <text
+          x={(punt(ankerPositie(pose, u.oorsprong)).x + punt(ankerPositie(pose, u.aanhechting)).x) / 2 + 10}
+          y={(punt(ankerPositie(pose, u.oorsprong)).y + punt(ankerPositie(pose, u.aanhechting)).y) / 2 - 10}
+          fontSize={11}
+          fill="#7a2e16"
+          stroke="#fff"
+          strokeWidth={3}
+          paintOrder="stroke"
+        >
+          (voorkant)
+        </text>
+      )}
       {u && (
         <>
           <AnkerStip p={punt(ankerPositie(pose, u.oorsprong))} weg={punt(ankerPositie(pose, u.aanhechting))} label="oorsprong" />

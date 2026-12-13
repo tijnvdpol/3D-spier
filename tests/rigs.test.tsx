@@ -1,5 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
+import { alleBewegingen, deelnemers, rigSpierId } from "../src/data";
+import { RigVoor } from "../src/rigs/RigVoor";
 import { ArmZijRig } from "../src/rigs/ArmZijRig";
 import { ArmVoorRig } from "../src/rigs/ArmVoorRig";
 import { OnderarmRotatieRig } from "../src/rigs/OnderarmRotatieRig";
@@ -51,5 +53,37 @@ describe("rigs", () => {
     rerender(<OnderarmRotatieRig hoek={160} uitgelicht="biceps-brachii" meedoen={[{ rigSpierId: "biceps-brachii", rol: "hoofdbeweger" }]} />);
     expect(screen.getByText("handpalm")).toBeInTheDocument();
     expect(container.querySelector('[data-spier="biceps-brachii"]')!.getAttribute("d")).not.toBe(d0);
+  });
+});
+
+const gevallen = alleBewegingen.flatMap((b) =>
+  deelnemers(b.id).map((d) => ({ naam: `${b.id} / ${rigSpierId(d.spier.id, d.deelId)}`, b, id: rigSpierId(d.spier.id, d.deelId) })),
+);
+
+describe("RigVoor: elke beweging en elke deelnemer", () => {
+  test.each(gevallen)("$naam", ({ b, id }) => {
+    const meedoen = deelnemers(b.id).map((d) => ({ rigSpierId: rigSpierId(d.spier.id, d.deelId), rol: d.rol }));
+    const hoek = (b.bereik[0] + b.bereik[1]) / 2;
+    const { container } = render(<RigVoor rig={b.rig} hoek={hoek} uitgelicht={id} meedoen={meedoen} />);
+    const uit = container.querySelectorAll('[data-uitgelicht="true"]');
+    expect(uit).toHaveLength(1);
+    expect(uit[0]).toHaveAttribute("data-spier", id);
+    expect(screen.getByText("oorsprong")).toBeInTheDocument();
+    expect(screen.getByText("aanhechting")).toBeInTheDocument();
+  });
+
+  test("schouderblad-rig: voorkant-spieren gestippeld en aria-label met de echte hoek", () => {
+    const { container } = render(
+      <RigVoor rig="schouderblad-rotatie" hoek={60} uitgelicht="serratus-anterior" meedoen={[{ rigSpierId: "serratus-anterior", rol: "hoofdbeweger" }]} />,
+    );
+    expect(container.querySelector('[data-spier="serratus-anterior"]')).toHaveAttribute("stroke-dasharray");
+    expect(screen.getByText("(voorkant)")).toBeInTheDocument();
+    expect(container.querySelector("svg")!.getAttribute("aria-label")).toMatch(/^Rug van achteren.*60°/);
+  });
+
+  test("schouder-boven-rig: label en aria-label", () => {
+    const { container } = render(<RigVoor rig="schouder-boven-rotatie" hoek={30} uitgelicht="infraspinatus" meedoen={[]} />);
+    expect(screen.getByText("voren ↓")).toBeInTheDocument();
+    expect(container.querySelector("svg")!.getAttribute("aria-label")).toMatch(/^Schouder van boven/);
   });
 });

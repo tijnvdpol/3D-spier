@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { deelnemers, getBeweging, rigSpierId, type Beweging } from "../data";
-import { ArmVoorRig } from "../rigs/ArmVoorRig";
-import { ArmZijRig } from "../rigs/ArmZijRig";
 import type { RigProps } from "../rigs/gedeeld";
-import { OnderarmRotatieRig } from "../rigs/OnderarmRotatieRig";
+import { RigVoor } from "../rigs/RigVoor";
 
 /** Duur van één richting (start → eind) in ms. */
 const DUUR = 2500;
@@ -69,10 +67,7 @@ function Speler({ beweging, uitgelicht }: { beweging: Beweging; uitgelicht: stri
     <section aria-label="Bewegingsspeler" className="rounded-lg border border-stone-200 bg-white p-2">
       <div className="text-sm font-medium text-stone-700">{beweging.naam}</div>
       <div className="mx-auto aspect-[320/260] w-full max-w-[340px]">
-        {beweging.rig === "arm-zij-elleboog" && <ArmZijRig as="elleboog" {...rigProps} />}
-        {beweging.rig === "arm-zij-schouder" && <ArmZijRig as="schouder" {...rigProps} />}
-        {beweging.rig === "arm-voor-schouder" && <ArmVoorRig {...rigProps} />}
-        {beweging.rig === "onderarm-rotatie" && <OnderarmRotatieRig {...rigProps} />}
+        <RigVoor rig={beweging.rig} {...rigProps} />
       </div>
       <div className="flex items-center gap-2">
         <button
