@@ -2,7 +2,9 @@ import { useCallback, useMemo, useState } from "react";
 import { Foutgrens } from "./componenten/Foutgrens";
 import { Lichaam3D } from "./componenten/Lichaam3D";
 import { SpierLijst } from "./componenten/SpierLijst";
+import { SpierZoeker } from "./componenten/SpierZoeker";
 import { SpierPaneel } from "./componenten/SpierPaneel";
+import type { Zoekresultaat } from "./data/zoeken";
 import { basisNaam, deelIdVoorMesh, getSpier, meshesVoorSpier, rollenVan, spierVoorMesh, type Selectie } from "./data";
 
 type Actief = { bewegingId: string; deelId?: string } | null;
@@ -32,6 +34,17 @@ export default function App() {
     [kiesSpier],
   );
 
+  const opZoekKies = useCallback(
+    (r: Zoekresultaat) => {
+      if (r.soort === "spier") kiesSpier(r.spierId);
+      else {
+        setSelectie({ soort: "onbekend", zaNaam: r.basisNaam });
+        setActief(null);
+      }
+    },
+    [kiesSpier],
+  );
+
   const geselecteerd = useMemo(() => {
     if (selectie?.soort === "spier") {
       const spier = getSpier(selectie.spierId);
@@ -55,9 +68,10 @@ export default function App() {
         </Foutgrens>
         <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
           <h1 className="mb-2 text-lg font-semibold text-stone-800">
-            Spierfunctie <span className="font-normal text-stone-500">· de arm</span>
+            Spierfunctie <span className="font-normal text-stone-500">· schouder en arm</span>
           </h1>
-          <div className="pointer-events-auto">
+          <div className="pointer-events-auto flex max-w-md flex-col gap-2">
+            <SpierZoeker onKies={opZoekKies} />
             <SpierLijst geselecteerdId={selectie?.soort === "spier" ? selectie.spierId : null} onKies={(id) => kiesSpier(id)} />
           </div>
         </div>

@@ -3,19 +3,34 @@ import { describe, expect, test, vi } from "vitest";
 import { SpierLijst } from "../src/componenten/SpierLijst";
 
 describe("SpierLijst", () => {
-  test("toont de acht armspieren van oppervlakkig naar diep", () => {
+  const knoppen = () => screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-pressed"));
+  const latijn = (b: HTMLElement) => b.querySelector("[data-latijn]")?.textContent;
+
+  test("twee regiokoppen; de arm is open met acht spieren van oppervlakkig naar diep", () => {
     render(<SpierLijst geselecteerdId={null} onKies={() => {}} />);
-    const namen = screen.getAllByRole("button").map((b) => b.querySelector("[data-latijn]")?.textContent);
-    expect(namen).toEqual([
-      "Musculus deltoideus",
-      "Musculus biceps brachii",
-      "Musculus triceps brachii",
-      "Musculus brachioradialis",
-      "Musculus pronator teres",
-      "Musculus brachialis",
-      "Musculus coracobrachialis",
-      "Musculus supinator",
-    ]);
+    expect(screen.getByRole("navigation", { name: "Spieren" })).toBeInTheDocument();
+    const kopArm = screen.getByRole("button", { name: /^Arm/ });
+    expect(screen.getByRole("button", { name: /^Schouder, borst en bovenrug/ })).toBeInTheDocument();
+    expect(screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-expanded"))).toHaveLength(2);
+    expect(kopArm).toHaveAttribute("aria-expanded", "true");
+    const namen = knoppen().map(latijn);
+    expect(namen).toHaveLength(8);
+    expect(namen[0]).toBe("Musculus deltoideus");
+  });
+
+  test("klik op de schouderkop opent de schouder en sluit de arm", () => {
+    render(<SpierLijst geselecteerdId={null} onKies={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Schouder, borst en bovenrug/ }));
+    expect(knoppen()).toHaveLength(12);
+    expect(screen.getByRole("button", { name: /^Arm/ })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("een spier uit een andere regio selecteren opent die regio", () => {
+    const { rerender } = render(<SpierLijst geselecteerdId="latissimus-dorsi" onKies={() => {}} />);
+    expect(screen.getByRole("button", { name: /^Arm/ })).toHaveAttribute("aria-expanded", "false");
+    rerender(<SpierLijst geselecteerdId="supinator" onKies={() => {}} />);
+    expect(screen.getByRole("button", { name: /^Arm/ })).toHaveAttribute("aria-expanded", "true");
+    expect(knoppen()).toHaveLength(8);
   });
 
   test("klik op brachialis roept onKies aan en de geselecteerde knop is ingedrukt", () => {

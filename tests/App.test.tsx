@@ -14,7 +14,7 @@ vi.mock("../src/componenten/Lichaam3D", () => ({
 
 import App from "../src/App";
 
-const lijst = () => screen.getByRole("navigation", { name: "Spieren van de arm" });
+const lijst = () => screen.getByRole("navigation", { name: "Spieren" });
 const kiesInLijst = (naam: RegExp) => fireEvent.click(within(lijst()).getByRole("button", { name: naam }));
 const bewegingen = () => screen.getByRole("list", { name: "Bewegingen" });
 const uitgelicht = () => [...document.querySelectorAll('[data-uitgelicht="true"]')].map((e) => e.getAttribute("data-spier"));
@@ -67,6 +67,7 @@ describe("App", () => {
     expect(screen.queryByLabelText("Hoek")).toBeNull();
     expect(document.querySelector('[data-uitgelicht="true"]')).toBeNull();
     expect(screen.getByTestId("lichaam").dataset.geselecteerd).toBe("Temporalis muscle");
-    expect(within(lijst()).getAllByRole("button").every((b) => b.getAttribute("aria-pressed") === "false")).toBe(true);
+    expect(within(lijst()).getAllByRole("button", { pressed: false }).length).toBe(8);
+    expect(within(lijst()).queryAllByRole("button", { pressed: true })).toHaveLength(0);
   });
 });
