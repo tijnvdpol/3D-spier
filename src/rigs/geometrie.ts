@@ -3,6 +3,11 @@
 // tekenvlak; de spierlengte is de afstand in 3D.
 
 export type Punt = { x: number; y: number };
+
+export const klem = (v: number) => Math.max(0, Math.min(1, v));
+
+/** Schaal een punt rond een middelpunt, zodat een lange arm in de viewBox past. */
+export const schaal = (c: Punt, k: number) => (p: Punt): Punt => ({ x: c.x + (p.x - c.x) * k, y: c.y + (p.y - c.y) * k });
 export type Segment = "romp" | "bovenarm" | "onderarm" | "schouderblad";
 /** t: fractie langs het segment (0 = proximaal, mag iets buiten 0..1 vallen).
  *  zij: loodrechte afstand in px. Wat "positief" is, hangt af van het aanzicht: zie de ankertabellen.
@@ -192,7 +197,7 @@ export type OnderarmSpier = { oorsprong: Punt; aanhechting: Punt; pad: string; l
 /** Spieren in het vooraanzicht van onderarmRotatie (hoek 0 = geproneerd, 160 = gesupineerd).
  *  lengte = rechte afstand + 8·θ, met θ de hoek waarover de spier om het spaakbeen gewikkeld is. */
 export function onderarmSpier(hoek: number, id: string): OnderarmSpier | undefined {
-  const f = Math.min(1, Math.max(0, hoek / 160)); // niet klem() uit gedeeld.tsx: die importeert dit bestand
+  const f = klem(hoek / 160);
   const { radius } = onderarmRotatie(hoek);
   const langsRadius = (t: number, lateraal: number): Punt => ({
     x: radius[0].x + (radius[1].x - radius[0].x) * t + lateraal,

@@ -1,6 +1,6 @@
 import { ankersBovenHorizontaal, ankersBovenRotatie } from "./ankers";
-import { schouderBoven } from "./geometrie";
-import { Bot, BOT, BOTRAND, Gewricht, klem, schaal, Spieren, type RigProps } from "./gedeeld";
+import { schouderBoven, klem, schaal } from "./geometrie";
+import { Bot, BOT, BOTRAND, Gewricht, Spieren, type RigProps } from "./gedeeld";
 
 /** Bovenaanzicht van de rechterschouder (voren is omlaag).
  *  as="rotatie": elleboog 90°, 0 = onderarm recht naar voren, + = naar buiten. as="horizontaal": gestrekte arm op 90° abductie,

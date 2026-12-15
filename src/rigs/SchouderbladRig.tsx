@@ -1,6 +1,6 @@
 import { ankersSchouderblad } from "./ankers";
-import { schouderbladPose, WERVELKOLOM } from "./geometrie";
-import { Bot, BOT, BOTRAND, klem, KORAAL, Spieren, type RigProps } from "./gedeeld";
+import { schouderbladPose, WERVELKOLOM, klem } from "./geometrie";
+import { Bot, BOT, BOTRAND, KORAAL, Spieren, type RigProps } from "./gedeeld";
 
 /** Voorzijde van het schouderblad: deze spieren lopen vóór het getekende vlak. */
 const VOORKANT = ["pectoralis-minor", "serratus-anterior"];

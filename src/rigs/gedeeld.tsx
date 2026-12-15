@@ -15,11 +15,6 @@ export const GRIJS = "#9CA3AF";
 export const BOT = "#E8E2D4";
 export const BOTRAND = "#BDB3A0";
 
-export const klem = (v: number) => Math.max(0, Math.min(1, v));
-
-/** Schaal een punt rond een middelpunt, zodat een lange arm in de viewBox past. */
-export const schaal = (c: Punt, k: number) => (p: Punt): Punt => ({ x: c.x + (p.x - c.x) * k, y: c.y + (p.y - c.y) * k });
-
 export function Bot({ van, naar, dik = 10 }: { van: Punt; naar: Punt; dik?: number }) {
   return (
     <g strokeLinecap="round">

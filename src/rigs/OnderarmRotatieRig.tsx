@@ -1,5 +1,5 @@
-import { activatie, onderarmRotatie, onderarmSpier } from "./geometrie";
-import { AnkerStip, Bot, GRIJS, Gewricht, klem, KORAAL, type RigProps } from "./gedeeld";
+import { activatie, onderarmRotatie, onderarmSpier, klem } from "./geometrie";
+import { AnkerStip, Bot, GRIJS, Gewricht, KORAAL, type RigProps } from "./gedeeld";
 
 /** Vooraanzicht van de onderarm. 0 = handpalm omlaag (radius kruist ulna), 160 = handpalm omhoog. */
 export function OnderarmRotatieRig({ hoek, uitgelicht, meedoen, fractie }: RigProps) {

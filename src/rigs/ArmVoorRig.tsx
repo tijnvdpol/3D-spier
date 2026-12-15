@@ -1,6 +1,6 @@
 import { ankersVoor } from "./ankers";
-import { armVoor, type Punt } from "./geometrie";
-import { Bot, BOT, BOTRAND, Gewricht, klem, schaal, Spieren, type RigProps } from "./gedeeld";
+import { armVoor, klem, schaal, type Punt } from "./geometrie";
+import { Bot, BOT, BOTRAND, Gewricht, Spieren, type RigProps } from "./gedeeld";
 
 /** Vooraanzicht van de rechterarm (voor de kijker links). hoek = abductiehoek. */
 export function ArmVoorRig({ hoek, uitgelicht, meedoen, fractie }: RigProps) {

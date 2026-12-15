@@ -16,6 +16,23 @@ const VLUCHT_SECONDEN = 0.8;
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 type Vlucht = { van: { positie: V3; doel: V3 }; naar: { positie: V3; doel: V3 }; t: number };
 
+/** Zet kleur en dekking op de eigen materialen. Los van de component: de materialen zijn three.js-objecten die we
+ *  bewust muteren (een nieuw materiaal per selectie zou elke keer alle shaders opnieuw laten bouwen). */
+function kleurMaterialen(
+  meshes: ReadonlyArray<{ info: Info; mat: MeshStandardMaterial }>,
+  geselecteerd: Set<string>,
+  doorzichtig: Set<string>,
+) {
+  for (const { info, mat } of meshes) {
+    const { kleur, dekking } = kleurVoorMesh(info, geselecteerd, doorzichtig);
+    mat.color.set(kleur);
+    mat.opacity = dekking;
+    mat.transparent = dekking < 1;
+    mat.depthWrite = dekking === 1;
+    mat.needsUpdate = true;
+  }
+}
+
 function Geladen({ onGeladen }: { onGeladen: () => void }) {
   useEffect(onGeladen, [onGeladen]);
   return null;
@@ -88,16 +105,7 @@ function Model({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
     if (v.t >= 1) vlucht.current = null;
   });
 
-  useEffect(() => {
-    for (const { info, mat } of meshes) {
-      const { kleur, dekking } = kleurVoorMesh(info, geselecteerd, doorzichtig);
-      mat.color.set(kleur);
-      mat.opacity = dekking;
-      mat.transparent = dekking < 1;
-      mat.depthWrite = dekking === 1;
-      mat.needsUpdate = true;
-    }
-  }, [meshes, geselecteerd, doorzichtig]);
+  useEffect(() => kleurMaterialen(meshes, geselecteerd, doorzichtig), [meshes, geselecteerd, doorzichtig]);
 
   const neer = useRef<{ x: number; y: number } | null>(null);
 

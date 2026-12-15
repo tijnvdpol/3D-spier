@@ -1,6 +1,6 @@
 import { ankersZij } from "./ankers";
-import { armZij, type Punt } from "./geometrie";
-import { Bot, BOT, BOTRAND, Gewricht, klem, schaal, Spieren, type RigProps } from "./gedeeld";
+import { armZij, klem, schaal, type Punt } from "./geometrie";
+import { Bot, BOT, BOTRAND, Gewricht, Spieren, type RigProps } from "./gedeeld";
 
 /** Zijaanzicht van de arm (voren is rechts). as="elleboog": hoek = elleboogshoek; as="schouder": hoek = schouderhoek. */
 export function ArmZijRig({ as, hoek, uitgelicht, meedoen, fractie }: RigProps & { as: "elleboog" | "schouder" }) {
