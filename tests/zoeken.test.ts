@@ -23,6 +23,15 @@ describe("zoek", () => {
     const namen = zoek("trapezius").filter((r) => r.soort === "naam");
     expect(namen).not.toContainEqual(expect.objectContaining({ basisNaam: "Descending part of trapezius muscle" }));
   });
+  test("TA-naam van een mesh van een uitgewerkte spier vindt die spier", () => {
+    expect(zoek("rhomboideus")[0]).toMatchObject({ soort: "spier", spierId: "rhomboidei" });
+    expect(zoek("musculus rhomboideus major")[0]).toMatchObject({ soort: "spier", spierId: "rhomboidei" });
+    expect(zoek("deltoidei")[0]).toMatchObject({ soort: "spier", spierId: "deltoideus" });
+  });
+  test("naam van een deel (pars …) vindt de spier", () => {
+    expect(spierIds("pars descendens")).toContain("trapezius");
+    expect(spierIds("pars clavicularis")).toEqual(expect.arrayContaining(["pectoralis-major", "deltoideus"]));
+  });
   test("korte termen geven niets en het aantal is begrensd", () => {
     expect(zoek("t")).toEqual([]);
     expect(zoek("")).toEqual([]);

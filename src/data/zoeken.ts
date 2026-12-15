@@ -29,7 +29,17 @@ export function zoek(term: string, max = 8): Zoekresultaat[] {
   const spieren = alleSpieren.flatMap((s) => {
     const meshes = meshesVoorSpier(s);
     meshes.forEach((m) => gedekt.add(m));
-    const sc = score([s.latijn, s.nederlands, ...(s.bijnamen ?? []), ...meshes], t);
+    const velden = [
+      s.latijn,
+      s.nederlands,
+      ...(s.bijnamen ?? []),
+      ...meshes,
+      // De TA-namen van de eigen meshes en de namen van de delen, zodat bv. "rhomboideus" of "pars descendens" de
+      // uitgewerkte spier vindt (die meshes zijn hieronder geen los naamresultaat meer).
+      ...meshes.flatMap((m) => latijnseNamen[m] ?? []),
+      ...(s.delen ?? []).map((d) => d.naam),
+    ];
+    const sc = score(velden, t);
     return sc === null ? [] : [{ sc, r: { soort: "spier" as const, spierId: s.id, latijn: s.latijn, nederlands: s.nederlands } }];
   });
 
