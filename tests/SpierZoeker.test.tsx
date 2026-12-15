@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { SpierZoeker } from "../src/componenten/SpierZoeker";
 
 const veld = () => screen.getByRole("searchbox", { name: "Zoek een spier" });
@@ -58,5 +58,46 @@ describe("SpierZoeker", () => {
     fireEvent.change(veld(), { target: { value: "xyz" } });
     fireEvent.blur(veld());
     expect(screen.queryByText("Geen spier gevonden")).toBeNull();
+  });
+
+  describe("lijst met de muis en het toetsenbord", () => {
+    afterEach(() => {
+      // jsdom kent geen scrollIntoView; de test zet hem soms tijdelijk.
+      delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    });
+
+    test("mousedown in de lijst (bv. op de schuifbalk) houdt de focus in het veld; daarna kiest een klik nog", () => {
+      const onKies = vi.fn();
+      render(<SpierZoeker onKies={onKies} />);
+      fireEvent.focus(veld());
+      fireEvent.change(veld(), { target: { value: "teres" } });
+      const lijst = screen.getByRole("listbox");
+      expect(fireEvent.mouseDown(lijst)).toBe(false); // preventDefault: geen blur
+      const optie = screen.getAllByRole("option")[1];
+      expect(fireEvent.mouseDown(optie)).toBe(false);
+      fireEvent.click(optie);
+      expect(onKies).toHaveBeenCalledTimes(1);
+      expect(veld()).toHaveValue("");
+    });
+
+    test("de actieve optie schuift in beeld", () => {
+      const scroll = vi.fn();
+      (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView = scroll;
+      render(<SpierZoeker onKies={() => {}} />);
+      fireEvent.change(veld(), { target: { value: "muscle" } });
+      scroll.mockClear();
+      fireEvent.keyDown(veld(), { key: "ArrowDown" });
+      fireEvent.keyDown(veld(), { key: "ArrowDown" });
+      const opties = screen.getAllByRole("option");
+      expect(scroll).toHaveBeenLastCalledWith({ block: "nearest" });
+      expect(scroll.mock.contexts.at(-1)).toBe(opties[2]);
+    });
+
+    test("zonder scrollIntoView (jsdom) gaat pijltje omlaag gewoon goed", () => {
+      render(<SpierZoeker onKies={() => {}} />);
+      fireEvent.change(veld(), { target: { value: "muscle" } });
+      fireEvent.keyDown(veld(), { key: "ArrowDown" });
+      expect(screen.getAllByRole("option")[1]).toHaveAttribute("aria-selected", "true");
+    });
   });
 });

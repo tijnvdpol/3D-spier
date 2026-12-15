@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { zoek, type Zoekresultaat } from "../data/zoeken";
 
 export function SpierZoeker({ onKies }: { onKies: (r: Zoekresultaat) => void }) {
@@ -9,6 +9,13 @@ export function SpierZoeker({ onKies }: { onKies: (r: Zoekresultaat) => void }) 
   const [verlaten, setVerlaten] = useState(false);
   const resultaten = useMemo(() => zoek(term), [term]);
   const open = term.trim().length >= 2 && !verlaten;
+  const lijstRef = useRef<HTMLUListElement>(null);
+
+  // De actieve optie in beeld houden bij ↑/↓ (de lijst is lager dan acht resultaten). jsdom kent scrollIntoView niet.
+  useEffect(() => {
+    const optie = lijstRef.current?.children[actief];
+    if (optie && typeof optie.scrollIntoView === "function") optie.scrollIntoView({ block: "nearest" });
+  }, [actief, open, resultaten]);
 
   const kies = (r: Zoekresultaat) => {
     onKies(r);
@@ -58,8 +65,11 @@ export function SpierZoeker({ onKies }: { onKies: (r: Zoekresultaat) => void }) 
         (resultaten.length ? (
           <ul
             id={`${id}-lijst`}
+            ref={lijstRef}
             role="listbox"
             aria-label="Zoekresultaten"
+            // Een mousedown op de schuifbalk of een optie mag het veld de focus niet afnemen (dan sluit de lijst).
+            onMouseDown={(e) => e.preventDefault()}
             className="absolute inset-x-0 top-full z-10 mt-1 max-h-64 overflow-y-auto rounded-md border border-stone-300 bg-white shadow-lg"
           >
             {resultaten.map((r, i) => (
@@ -68,7 +78,6 @@ export function SpierZoeker({ onKies }: { onKies: (r: Zoekresultaat) => void }) 
                 id={`${id}-${i}`}
                 role="option"
                 aria-selected={i === actief}
-                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => kies(r)}
                 className={`cursor-pointer px-2.5 py-1 text-xs ${i === actief ? "bg-[#D85A30]/10" : ""}`}
               >
