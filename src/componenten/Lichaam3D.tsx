@@ -1,20 +1,28 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
-import { Box3, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { Box3, Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { basisNaam } from "../data";
-import { cameraDoel, kiesKant, type Focus, type V3 } from "./camera";
+import { beeldVerschuiving, cameraDoel, kiesKant, zetBeeldVerschuiving, type Focus, type V3 } from "./camera";
 import { kleurVoorMesh } from "./kleuren";
 import { infoVan, spierUitTreffers, type MeshInfo as Info } from "./treffer";
 
 const MODEL = "/models/lichaam.glb";
 
-type Props = { geselecteerd: Set<string>; doorzichtig: Set<string>; focus: Focus | null; onKlik: (zaNaam: string) => void };
+type Props = {
+  geselecteerd: Set<string>;
+  doorzichtig: Set<string>;
+  focus: Focus | null;
+  onKlik: (zaNaam: string) => void;
+  /** Hoe ver (px) de spierlijst vanaf de linkerrand over het canvas ligt. */
+  bedektLinks?: number;
+};
 
 const VLUCHT_SECONDEN = 0.8;
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-type Vlucht = { van: { positie: V3; doel: V3 }; naar: { positie: V3; doel: V3 }; t: number };
+/** aandeelVan: hoeveel van de beeldverschuiving (0–1) er bij het begin van de vlucht al was. */
+type Vlucht = { van: { positie: V3; doel: V3 }; naar: { positie: V3; doel: V3 }; t: number; aandeelVan: number };
 
 /** Zet kleur en dekking op de eigen materialen. Los van de component: de materialen zijn three.js-objecten die we
  *  bewust muteren (een nieuw materiaal per selectie zou elke keer alle shaders opnieuw laten bouwen). */
@@ -38,7 +46,7 @@ function Geladen({ onGeladen }: { onGeladen: () => void }) {
   return null;
 }
 
-function Model({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
+function Model({ geselecteerd, doorzichtig, focus, onKlik, bedektLinks = 0 }: Props) {
   const { scene } = useGLTF(MODEL, false, true);
 
   // Eén eigen materiaal per mesh, zodat we elke mesh los kunnen kleuren.
@@ -61,8 +69,19 @@ function Model({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
   }, [scene]);
 
   const { camera } = useThree();
+  const { width, height } = useThree((st) => st.size);
   const controls = useThree((st) => st.controls) as OrbitControlsImpl | null;
   const vlucht = useRef<Vlucht | null>(null);
+
+  // Na de eerste keuze uit lijst of zoeker staat het draaipunt (de gekozen spier) midden in het vrije deel rechts van
+  // de spierlijst, niet eronder. Het startbeeld blijft zoals het was: de verschuiving groeit mee met de eerste vlucht.
+  const aandeel = useRef(0);
+  const volleDx = beeldVerschuiving(width, bedektLinks);
+  const beeld = useRef({ width, height, volleDx });
+  useLayoutEffect(() => {
+    beeld.current = { width, height, volleDx };
+    if (camera instanceof PerspectiveCamera) zetBeeldVerschuiving(camera, width, height, aandeel.current * volleDx);
+  }, [camera, width, height, volleDx]);
 
   // Bij een nieuw volgnummer: bereken de box van de gekozen kant en start de vlucht.
   const laatsteNr = useRef(0);
@@ -80,7 +99,7 @@ function Model({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
       doel: controls.target.toArray() as V3,
     };
     const naar = cameraDoel({ min: box.min.toArray() as V3, max: box.max.toArray() as V3 }, huidig, focus.aanzicht);
-    vlucht.current = { van: huidig, naar, t: 0 };
+    vlucht.current = { van: huidig, naar, t: 0, aandeelVan: aandeel.current };
   }, [focus, meshes, camera, controls]);
 
   // De gebruiker pakt de muis: de vlucht stopt.
@@ -101,6 +120,9 @@ function Model({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
     const meng = (a: V3, b: V3) => new Vector3(...a).lerp(new Vector3(...b), f);
     cam.position.copy(meng(v.van.positie, v.naar.positie));
     controls.target.copy(meng(v.van.doel, v.naar.doel));
+    aandeel.current = v.aandeelVan + (1 - v.aandeelVan) * f;
+    const b = beeld.current;
+    if (cam instanceof PerspectiveCamera) zetBeeldVerschuiving(cam, b.width, b.height, aandeel.current * b.volleDx);
     controls.update();
     if (v.t >= 1) vlucht.current = null;
   });
@@ -128,7 +150,7 @@ function Model({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
   return <primitive object={scene} onPointerDown={opNeer} onPointerUp={opOp} />;
 }
 
-export function Lichaam3D({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
+export function Lichaam3D({ geselecteerd, doorzichtig, focus, onKlik, bedektLinks = 0 }: Props) {
   const [geladen, setGeladen] = useState(false);
   const klaar = useMemo(() => () => setGeladen(true), []);
   return (
@@ -144,7 +166,7 @@ export function Lichaam3D({ geselecteerd, doorzichtig, focus, onKlik }: Props) {
         <directionalLight position={[2, 1, -2]} intensity={0.5} />
         {/* Suspense-fallback binnen het canvas is leeg; de tekst staat als overlay erboven (zie hieronder). */}
         <Suspense fallback={null}>
-          <Model geselecteerd={geselecteerd} doorzichtig={doorzichtig} focus={focus} onKlik={onKlik} />
+          <Model geselecteerd={geselecteerd} doorzichtig={doorzichtig} focus={focus} onKlik={onKlik} bedektLinks={bedektLinks} />
           <Geladen onGeladen={klaar} />
         </Suspense>
         <OrbitControls makeDefault target={[-0.17, 1.2, 0]} enableDamping minDistance={0.3} maxDistance={4} />

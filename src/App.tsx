@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Foutgrens } from "./componenten/Foutgrens";
 import type { Focus } from "./componenten/camera";
 import { Lichaam3D } from "./componenten/Lichaam3D";
@@ -10,6 +10,24 @@ import { aantalSpieren, basisNaam, type Aanzicht, deelIdVoorMesh, getSpier, mesh
 
 type Actief = { bewegingId: string; deelId?: string } | null;
 
+/** Hoe ver (px) het element `binnen` vanaf de linkerrand van `vak` reikt; volgt het formaat van beide. */
+function useBedektLinks() {
+  const vak = useRef<HTMLElement>(null);
+  const binnen = useRef<HTMLDivElement>(null);
+  const [bedekt, setBedekt] = useState(0);
+  useEffect(() => {
+    const v = vak.current, b = binnen.current;
+    if (!v || !b || typeof ResizeObserver === "undefined") return;
+    const meet = () => setBedekt(Math.round(b.getBoundingClientRect().right - v.getBoundingClientRect().left));
+    const ro = new ResizeObserver(meet);
+    ro.observe(v);
+    ro.observe(b);
+    meet();
+    return () => ro.disconnect();
+  }, []);
+  return { vak, binnen, bedekt };
+}
+
 export default function App() {
   const [selectie, setSelectie] = useState<Selectie>(null);
   const [actief, setActief] = useState<Actief>(null);
@@ -17,6 +35,7 @@ export default function App() {
   const [focus, setFocus] = useState<Focus | null>(null);
   /** Telt elke spierkeuze, zodat de spierlijst ook bij dezelfde spier zijn regio weer opent. */
   const [keuzeNr, setKeuzeNr] = useState(0);
+  const lijstVak = useBedektLinks();
 
   const kiesSpier = useCallback((spierId: string, deelId?: string) => {
     const spier = getSpier(spierId);
@@ -89,7 +108,7 @@ export default function App() {
 
   return (
     <div className="grid h-screen grid-cols-[minmax(0,1fr)_minmax(380px,40%)] overflow-hidden bg-[#F7F4EE] text-stone-900">
-      <main className="relative min-h-0">
+      <main ref={lijstVak.vak} className="relative min-h-0">
         <Foutgrens
           terugval={
             <div className="flex h-full items-center justify-center p-8 text-center text-stone-600">
@@ -97,13 +116,19 @@ export default function App() {
             </div>
           }
         >
-          <Lichaam3D geselecteerd={geselecteerd} doorzichtig={doorzichtig} focus={focus} onKlik={opKlik} />
+          <Lichaam3D
+            geselecteerd={geselecteerd}
+            doorzichtig={doorzichtig}
+            focus={focus}
+            onKlik={opKlik}
+            bedektLinks={lijstVak.bedekt}
+          />
         </Foutgrens>
         <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
           <h1 className="mb-2 text-lg font-semibold text-stone-800">
             Spierfunctie <span className="font-normal text-stone-500">· schouder en arm</span>
           </h1>
-          <div className="pointer-events-auto flex max-w-md flex-col gap-2">
+          <div ref={lijstVak.binnen} className="pointer-events-auto flex max-w-md flex-col gap-2">
             <SpierZoeker onKies={opZoekKies} />
             <SpierLijst
               geselecteerdId={selectie?.soort === "spier" ? selectie.spierId : null}

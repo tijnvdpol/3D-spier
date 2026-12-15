@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { cameraDoel, kiesKant, type V3 } from "../src/componenten/camera";
+import { PerspectiveCamera, Vector3 } from "three";
+import { beeldVerschuiving, cameraDoel, kiesKant, zetBeeldVerschuiving, type V3 } from "../src/componenten/camera";
 
 const norm = (a: V3, b: V3): V3 => {
   const d: V3 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -51,5 +52,30 @@ describe("cameraDoel", () => {
   test("afstand is 2,5 x diagonaal", () => {
     const r = cameraDoel(klein, huidig, "voor");
     expect(afstand(r.positie, r.doel)).toBeCloseTo(2.5 * Math.hypot(0.2, 0.2, 0.2));
+  });
+});
+
+describe("beeldVerschuiving: het draaipunt staat midden in het vrije deel rechts van de spierlijst", () => {
+  test("1280×720: canvas 768 px, lijst tot 460 px → draaipunt op x = 614", () => {
+    expect(beeldVerschuiving(768, 460)).toBe(230);
+    expect(768 / 2 + beeldVerschuiving(768, 460)).toBe((460 + 768) / 2);
+  });
+  test("geen lijst of te weinig vrije ruimte: geen verschuiving", () => {
+    expect(beeldVerschuiving(768, 0)).toBe(0);
+    expect(beeldVerschuiving(600, 460)).toBe(0);
+  });
+  test("zetBeeldVerschuiving: het doel van de camera komt op het scherm op breedte/2 + dx", () => {
+    const camera = new PerspectiveCamera(35, 768 / 720, 0.01, 20);
+    camera.position.set(-1.1, 1.5, 1.3);
+    const doel = new Vector3(-0.17, 1.2, 0);
+    camera.lookAt(doel);
+    camera.updateMatrixWorld();
+    zetBeeldVerschuiving(camera, 768, 720, 230);
+    const p = doel.clone().project(camera); // NDC, -1..1
+    expect(((p.x + 1) / 2) * 768).toBeCloseTo(614);
+    expect(((1 - p.y) / 2) * 720).toBeCloseTo(360);
+    zetBeeldVerschuiving(camera, 768, 720, 0);
+    expect(camera.view?.enabled ?? false).toBe(false);
+    expect(((doel.clone().project(camera).x + 1) / 2) * 768).toBeCloseTo(384);
   });
 });

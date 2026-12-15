@@ -2,7 +2,7 @@
 
 Voorbereiding: open de app in Chrome (live URL, of offline met `npm run build && npm run preview` →
 http://localhost:4173). Wacht tot "Lichaam laden…" weg is. Zet het venster op volledig scherm (F11). Het script is
-nagelopen op 1280×720 (13 december 2026, Playwright met de gebouwde app).
+nagelopen op 1280×720 (15 december 2026, Playwright met de gebouwde app).
 
 1. **Zoek "lats"** (10 s). Typ `lats` in het zoekveld linksboven en druk op Enter. De camera draait naar de rug en
    de brede rugspier licht op. "Je kunt zoeken zoals je in de sportschool praat: lats, traps, rotator cuff."
@@ -11,10 +11,11 @@ nagelopen op 1280×720 (13 december 2026, Playwright met de gebouwde app).
    major."
 3. **Deltaspier doorzichtig, infraspinatus aanklikken** (15 s). Klik in 3D op de schouderkap rechtsboven (de
    deltaspier) en klik rechts in het paneel op *Maak doorzichtig*. Klik daarna op de spier die net onder de
-   schouderbladkam onder de doorzichtige deltaspier vandaan komt, vlak rechts van de spierlijst. Het paneel toont
-   de *Musculus infraspinatus*. "Een spier die je niet ziet, maak je doorzichtig, en dan klik je erdoorheen."
-   - Het doel is klein (op 1280×720 ongeveer 40 × 20 pixels). Klik je iets te laag, dan kies je de teres minor.
-     Die draait de arm ook naar buiten, dus stap 4 werkt dan net zo.
+   schouderbladkam onder de doorzichtige deltaspier vandaan komt: op het rechter schouderblad, rechts in beeld,
+   ongeveer op de hoogte van de bovenste knoppen van de spierlijst. Het paneel toont de *Musculus infraspinatus*. "Een spier die je niet ziet, maak je doorzichtig, en dan klik je erdoorheen."
+   - De camera zet de gekozen spier (hier de lats uit stap 1) rechts van de spierlijst, dus dit doel ligt vrij (op
+     1280×720 ongeveer 60 × 30 pixels). Klik je iets te laag of te ver naar rechts, dan kies je de teres minor. Die
+     draait de arm ook naar buiten, dus stap 4 werkt dan net zo.
    - Mis je helemaal, kies dan in de lijst (regio *Schouder, borst en bovenrug*) *Musculus infraspinatus*. De
      camera draait naar de achterkant van de schouder. De deltaspier blijft doorzichtig, dus je ziet de hele
      infraspinatus tot aan zijn aanhechting op de grote knobbel.
