@@ -33,6 +33,16 @@ describe("SpierLijst", () => {
     expect(knoppen()).toHaveLength(8);
   });
 
+  test("dezelfde spier opnieuw kiezen (nieuw keuzenummer) opent zijn regio weer", () => {
+    const { rerender } = render(<SpierLijst geselecteerdId="supinator" keuzeNr={1} onKies={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Schouder, borst en bovenrug/ }));
+    expect(screen.getByRole("button", { name: /^Arm/ })).toHaveAttribute("aria-expanded", "false");
+    rerender(<SpierLijst geselecteerdId="supinator" keuzeNr={1} onKies={() => {}} />);
+    expect(screen.getByRole("button", { name: /^Arm/ })).toHaveAttribute("aria-expanded", "false");
+    rerender(<SpierLijst geselecteerdId="supinator" keuzeNr={2} onKies={() => {}} />);
+    expect(screen.getByRole("button", { name: /^Arm/ })).toHaveAttribute("aria-expanded", "true");
+  });
+
   test("klik op brachialis roept onKies aan en de geselecteerde knop is ingedrukt", () => {
     const onKies = vi.fn();
     const { rerender } = render(<SpierLijst geselecteerdId={null} onKies={onKies} />);

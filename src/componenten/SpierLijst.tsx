@@ -1,17 +1,26 @@
 import { useMemo, useState } from "react";
 import { getSpier, regios, spierenInRegio, type Regio } from "../data";
 
-export function SpierLijst({ geselecteerdId, onKies }: { geselecteerdId: string | null; onKies: (spierId: string) => void }) {
+export function SpierLijst({
+  geselecteerdId,
+  keuzeNr = 0,
+  onKies,
+}: {
+  geselecteerdId: string | null;
+  /** Telt op bij elke keuze, ook als dezelfde spier opnieuw gekozen wordt (bv. via de zoeker). */
+  keuzeNr?: number;
+  onKies: (spierId: string) => void;
+}) {
   const groepen = useMemo(
     () => regios.map((r) => ({ ...r, spieren: spierenInRegio(r.id) })).filter((r) => r.spieren.length > 0),
     [],
   );
   const [open, setOpen] = useState<Regio>("arm");
-  const [vorigeId, setVorigeId] = useState<string | null>(null);
+  const [vorige, setVorige] = useState<{ id: string | null; nr: number }>({ id: null, nr: 0 });
 
-  // Een selectie in een andere regio opent die regio (tijdens het renderen bijstellen, zonder effect).
-  if (geselecteerdId !== vorigeId) {
-    setVorigeId(geselecteerdId);
+  // Een (nieuwe of herhaalde) keuze in een andere regio opent die regio (tijdens het renderen bijstellen, zonder effect).
+  if (geselecteerdId !== vorige.id || keuzeNr !== vorige.nr) {
+    setVorige({ id: geselecteerdId, nr: keuzeNr });
     const regio = geselecteerdId ? getSpier(geselecteerdId)?.regio : undefined;
     if (regio && regio !== open) setOpen(regio);
   }

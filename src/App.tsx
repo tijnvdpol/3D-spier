@@ -15,6 +15,8 @@ export default function App() {
   const [actief, setActief] = useState<Actief>(null);
   const [doorzichtig, setDoorzichtig] = useState<Set<string>>(() => new Set());
   const [focus, setFocus] = useState<Focus | null>(null);
+  /** Telt elke spierkeuze, zodat de spierlijst ook bij dezelfde spier zijn regio weer opent. */
+  const [keuzeNr, setKeuzeNr] = useState(0);
 
   const kiesSpier = useCallback((spierId: string, deelId?: string) => {
     const spier = getSpier(spierId);
@@ -22,6 +24,7 @@ export default function App() {
     const rollen = rollenVan(spier);
     const rol = (deelId && rollen.find((r) => r.deelId === deelId)) || rollen[0];
     setSelectie({ soort: "spier", spierId });
+    setKeuzeNr((n) => n + 1);
     setActief(rol ? { bewegingId: rol.beweging, deelId: rol.deelId } : null);
   }, []);
 
@@ -102,7 +105,11 @@ export default function App() {
           </h1>
           <div className="pointer-events-auto flex max-w-md flex-col gap-2">
             <SpierZoeker onKies={opZoekKies} />
-            <SpierLijst geselecteerdId={selectie?.soort === "spier" ? selectie.spierId : null} onKies={kiesUitLijst} />
+            <SpierLijst
+              geselecteerdId={selectie?.soort === "spier" ? selectie.spierId : null}
+              keuzeNr={keuzeNr}
+              onKies={kiesUitLijst}
+            />
           </div>
         </div>
         {doorzichtig.size > 0 && (

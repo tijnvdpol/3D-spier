@@ -118,6 +118,19 @@ describe("App", () => {
       expect(screen.queryByRole("button", { name: /Alles zichtbaar/ })).toBeNull();
     });
 
+    test("de geselecteerde spier opnieuw zoeken opent zijn regio weer", () => {
+      render(<App />);
+      kiesLat();
+      const regio = (naam: RegExp) => within(lijst()).getByRole("button", { name: naam });
+      fireEvent.click(regio(/^Arm/));
+      expect(regio(/^Schouder, borst en bovenrug/)).toHaveAttribute("aria-expanded", "false");
+      const zoeker = screen.getByRole("searchbox", { name: "Zoek een spier" });
+      fireEvent.change(zoeker, { target: { value: "lats" } });
+      fireEvent.keyDown(zoeker, { key: "Enter" });
+      expect(regio(/^Schouder, borst en bovenrug/)).toHaveAttribute("aria-expanded", "true");
+      expect(regio(/^Arm/)).toHaveAttribute("aria-expanded", "false");
+    });
+
     test("een klik in 3D verandert de focus niet", () => {
       render(<App />);
       kiesLat();
