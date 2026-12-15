@@ -52,9 +52,12 @@ export const ankersZij: Record<string, SpierAnkers> = {
     aanhechting: { segment: "bovenarm", t: 0.15, zij: 3 },
   },
   // Doornuitsteeksels van de onderste borstwervels, aan de rugzijde → bodem van de sulcus intertubercularis (voorkant).
+  // De spier loopt over de onderpunt van het schouderblad naar de arm; het werkzame oorsprongspunt in dit zijaanzicht
+  // ligt daar net onder (t 0.45, achterkant van de romp). Met een lager punt werd hij in de tweede helft van
+  // "arm naar achteren bewegen" weer langer.
   "latissimus-dorsi": {
-    oorsprong: { segment: "romp", t: 0.55, zij: -34 },
-    aanhechting: { segment: "bovenarm", t: 0.25, zij: 5 },
+    oorsprong: { segment: "romp", t: 0.45, zij: -36 },
+    aanhechting: { segment: "bovenarm", t: 0.25, zij: 8 },
   },
   // Angulus inferior van het schouderblad, achter en onder het gewricht → crista tuberculi minoris (voorkant).
   "teres-major": {
@@ -65,8 +68,9 @@ export const ankersZij: Record<string, SpierAnkers> = {
 
 // Vooraanzicht van de rechterarm: zij > 0 is lateraal.
 export const ankersVoor: Record<string, SpierAnkers> = {
+  // Buitenrand van het acromion: boven de kop en iets lateraal (het acromion hangt over de kop heen).
   "deltoideus#middelste": {
-    oorsprong: { segment: "romp", t: -0.07, zij: 10 },
+    oorsprong: { segment: "romp", t: -0.11, zij: 8 },
     aanhechting: { segment: "bovenarm", t: 0.45, zij: 8 },
   },
   "deltoideus#voorste": {
@@ -87,9 +91,11 @@ export const ankersVoor: Record<string, SpierAnkers> = {
     oorsprong: { segment: "romp", t: 0.0, zij: -14 },
     aanhechting: { segment: "bovenarm", t: 0.5, zij: -4 },
   },
-  // Borstbeen en ribkraakbeen, vlak naast het midden van de borst (zij ≈ -78) → crista tuberculi majoris.
+  // Borstbeen en ribkraakbeen → crista tuberculi majoris. Een geheven arm wordt vooral door de onderste vezels omlaag
+  // getrokken; het werkzame oorsprongspunt ligt daarom laag, bij het ribkraakbeen van rib 5–6 net naast het borstbeen
+  // (het midden van de borst is zij ≈ -78).
   "pectoralis-major#sternocostalis": {
-    oorsprong: { segment: "romp", t: 0.35, zij: -72 },
+    oorsprong: { segment: "romp", t: 0.5, zij: -62 },
     aanhechting: { segment: "bovenarm", t: 0.2, zij: 2 },
   },
   // Onderrug en bekkenkam, van voren geprojecteerd: laag en mediaal → bodem van de sulcus intertubercularis.
@@ -112,7 +118,7 @@ const bovenRomp = {
   sleutelbeenLateraal: { segment: "romp", t: 0.16, zij: 4 }, // voorrand van het buitenste derde van het sleutelbeen
   sleutelbeenMediaal: { segment: "romp", t: 0.67, zij: 10 }, // binnenste helft van het sleutelbeen
   borstbeen: { segment: "romp", t: 0.9, zij: 22 }, // borstbeen en ribkraakbeen, vlak naast het midden
-  spina: { segment: "romp", t: 0.13, zij: -16 }, // onderrand van de schouderbladkam, achter de kop
+  spina: { segment: "romp", t: 0.05, zij: -16 }, // onderrand van het laterale deel van de schouderbladkam, vrijwel recht achter de kop
   infraspinata: { segment: "romp", t: 0.4, zij: -20 }, // fossa infraspinata, achterkant van het schouderblad
   subscapularis: { segment: "romp", t: 0.4, zij: -12 }, // fossa subscapularis, voorkant van het schouderblad
   margoLateralis: { segment: "romp", t: 0.24, zij: -12 }, // bovenste deel van de buitenrand van het schouderblad
@@ -165,8 +171,8 @@ export const ankersSchouderblad: Record<string, SpierAnkers> = {
     oorsprong: { segment: "romp", t: 0.25, zij: 0 },
     aanhechting: { segment: "schouderblad", t: 0.03, zij: 48, diepte: 25 },
   },
-  // Doornuitsteeksels T4–T12 (zwaartepunt rond T8) → wortel van de spina scapulae.
-  "trapezius#ascendens": { oorsprong: { segment: "romp", t: 0.69, zij: 0 }, aanhechting: { segment: "schouderblad", t: 0.2, zij: 3 } },
+  // Doornuitsteeksels T4–T12 (zwaartepunt rond T9, waar de vezels steiler omhoog lopen) → wortel van de spina scapulae.
+  "trapezius#ascendens": { oorsprong: { segment: "romp", t: 0.75, zij: 0 }, aanhechting: { segment: "schouderblad", t: 0.2, zij: 3 } },
   // Doornuitsteeksels C7–T5 → binnenrand van de spina tot de onderpunt.
   rhomboidei: { oorsprong: { segment: "romp", t: 0.31, zij: 0 }, aanhechting: { segment: "schouderblad", t: 0.6, zij: 0 } },
   // Dwarsuitsteeksels C1–C4, iets naast en voor de doornuitsteeksels → bovenhoek tot de spina.

@@ -119,13 +119,52 @@ describe("rigs van fase 2a", () => {
     expect(p.segmenten.bovenarm).toEqual([p.schouder, p.elleboog]);
     expect(p.segmenten.onderarm).toEqual([p.elleboog, p.pols]);
   });
-  // De algemene richtingstest: elke deelnemer wordt korter bij zijn eigen beweging.
+  // De algemene richtingstest: elke deelnemer wordt korter bij zijn eigen beweging, en wordt onderweg niet zichtbaar
+  // (> 1 px) weer langer. We meten op 9 punten van het bereik.
+  //
+  // Uitzonderingen: hier wordt de spier in de rig aan het eind van het bereik weer langer, en dat is met ankers niet
+  // eerlijk op te lossen. Ze moeten wel van begin tot eind korter worden. Weghalen kan pas als het bereik of de rig
+  // verandert (de bereiken in bewegingen.ts zijn een open beslissing voor Tijn; zie beslissing 4).
+  const UITZONDERINGEN: Record<string, string> = {
+    // De rig draait alleen de bovenarm in het schoudergewricht; in het echt draait het schouderblad boven ~90° mee
+    // (scapulohumeraal ritme). Zonder dat meedraaien komen deze aanhechtingen boven ~120° voorbij hun oorsprong.
+    "schouder-anteflexie biceps-brachii": "na ~110° weer langer (125 → 113 → 116 px)",
+    "schouder-anteflexie deltoideus#voorste": "na ~120° weer langer (61 → 32 → 35 px)",
+    "schouder-anteflexie coracobrachialis": "na ~120° weer langer (61 → 41 → 46 px)",
+    // Klopt met de voorwaarde in de data: "vooral tot ongeveer schouderhoogte; daarboven neemt zijn aandeel sterk af".
+    "schouder-anteflexie pectoralis-major#clavicularis": "na ~95° weer langer (38 → 18 → 30 px)",
+    // Klopt met de voorwaarde in de data: "vooral vanuit een naar voren geheven arm terug naar de romp, nauwelijks
+    // verder naar achteren". Het bereik [0, -50] is precies dat "verder naar achteren" (beslissing 4).
+    "schouder-retroflexie teres-major": "na ~-30° weer langer (36 → 31 → 32 px)",
+    // Vanuit 150° abductie ligt de ravenbek (mediaal, op gewrichtshoogte) zo dat de spier tot ~100° eerst langer wordt;
+    // hij adduceert pas onder schouderhoogte. Dat is anatomisch zo; alleen een kleiner bereik lost het op.
+    "schouder-adductie coracobrachialis": "eerst langer tot ~100° (64 → 69 → 56 px)",
+  };
   const gevallen = alleBewegingen.flatMap((b) => deelnemers(b.id).map((d) => [b.id, rigSpierId(d.spier.id, d.deelId)] as const));
   test.each(gevallen)("%s: %s wordt korter", (bewegingId, id) => {
     const b = getBeweging(bewegingId)!;
-    const l0 = spierLengteInRig(b.rig, id, b.bereik[0]), l1 = spierLengteInRig(b.rig, id, b.bereik[1]);
-    expect(l0, `ankers voor ${id} in ${b.rig}`).toBeDefined();
-    expect(l1!).toBeLessThan(l0! - 1); // minstens 1 px: zichtbaar in de rig
+    const N = 8;
+    const l = Array.from({ length: N + 1 }, (_, k) => spierLengteInRig(b.rig, id, b.bereik[0] + ((b.bereik[1] - b.bereik[0]) * k) / N));
+    expect(l[0], `ankers voor ${id} in ${b.rig}`).toBeDefined();
+    const lengtes = l as number[];
+    expect(lengtes[N]).toBeLessThan(lengtes[0] - 1); // minstens 1 px: zichtbaar in de rig
+    if (UITZONDERINGEN[`${bewegingId} ${id}`]) return;
+    expect(lengtes[N / 2], "halverwege al korter").toBeLessThan(lengtes[0]);
+    for (let k = 1; k <= N; k++) {
+      const kortste = Math.min(...lengtes.slice(0, k));
+      expect(lengtes[k], `punt ${k}/${N}: niet zichtbaar weer langer (${lengtes.map((x) => x.toFixed(1)).join(" ")})`).toBeLessThanOrEqual(kortste + 1);
+    }
+  });
+  test("elke uitzondering in de richtingstest bestaat en wordt echt weer langer", () => {
+    const namen = new Set(gevallen.map(([b, id]) => `${b} ${id}`));
+    for (const sleutel of Object.keys(UITZONDERINGEN)) {
+      expect(namen, sleutel).toContain(sleutel);
+      const [bewegingId, id] = sleutel.split(" ");
+      const b = getBeweging(bewegingId)!;
+      const l = Array.from({ length: 9 }, (_, k) => spierLengteInRig(b.rig, id, b.bereik[0] + ((b.bereik[1] - b.bereik[0]) * k) / 8)!);
+      const stijging = Math.max(...l.map((x, k) => (k ? x - Math.min(...l.slice(0, k)) : 0)));
+      expect(stijging, sleutel).toBeGreaterThan(1); // anders hoort hij niet in de lijst
+    }
   });
   test("schouderbladPose: bij opwaartse rotatie gaat het acromion omhoog, niet naar mediaal", () => {
     const rust = schouderbladPose({}), rot = schouderbladPose({ rotatie: 60 });
